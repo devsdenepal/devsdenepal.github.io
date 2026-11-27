@@ -1,0 +1,166 @@
+// ============================================================================
+// Footer — devsdenepal.github.io
+// ============================================================================
+
+.footer {
+  background-color: color(surface);
+  border-top: $border-width $border-style color(border);
+  font-family: $font-family-sans;
+  font-size: $font-size-sm;
+  color: color(text-paragraph);
+  margin-top: space(24);
+}
+
+.footer-container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: space(6) space(4);
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(8);
+  align-items: center;
+  margin-bottom: space(8);
+  border-bottom: $border-width $border-style color(border);
+  padding-bottom: space(6);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  font-weight: $font-bold;
+  font-size: $font-size-2xl;
+  color: color(ink);
+  text-decoration: none;
+
+  img {
+    width: 3rem;
+    height: auto;
+  }
+
+  &-text {
+    display: flex;
+    flex-direction: column;
+    line-height: $line-height-tight;
+  }
+
+  &-username {
+    font-size: $font-size-base;
+    color: color(text-paragraph);
+    font-weight: $font-medium;
+  }
+
+  &:focus-visible {
+    outline: 2px solid color(focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  font-size: $font-size-sm;
+  color: color(text-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: space(4);
+  margin-left: auto;
+
+  a {
+    color: color(text-paragraph);
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: color(primary, base);
+    }
+
+    &:focus-visible {
+      outline: 2px solid color(focus-ring);
+      outline-offset: 2px;
+    }
+
+    svg {
+      display: block;
+      width: 1.5rem;
+      height: 1.5rem;
+      fill: currentColor;
+    }
+  }
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: space(4);
+  padding-top: space(6);
+  border-top: $border-width $border-style color(border);
+  font-size: $font-size-sm;
+  color: color(text-muted);
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(6);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li a {
+      color: color(text-paragraph);
+      text-decoration: none;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: color(primary, base);
+      }
+
+      &:focus-visible {
+        outline: 2px solid color(focus-ring);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .scroll-to-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: $radius-full;
+    background-color: color(primary, base);
+    color: #fff !important;
+    text-decoration: none;
+    transition: background-color $transition-fast, transform $transition-fast;
+    box-shadow: $shadow-md;
+
+    &:hover {
+      background-color: color(primary, hover);
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid color(focus-ring);
+      outline-offset: 2px;
+    }
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: #fff;
+    }
+
+    @include media(sm) {
+      display: none;
+    }
+  }
+}

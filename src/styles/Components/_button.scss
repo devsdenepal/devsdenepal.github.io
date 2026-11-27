@@ -1,48 +1,68 @@
+// ============================================================================
+// Buttons — devsdenepal.github.io
+// ============================================================================
+
 .bton {
-  letter-spacing: 0%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(2);
+  font-family: $font-family-sans;
+  font-size: $font-size-base;
+  font-weight: $font-medium;
+  letter-spacing: 0;
   cursor: pointer;
-  font-size: 18px;
-  margin: 0.5rem;
-  // border: none !important;
-  transition: all 0.2s ease-in-out;
-  border-radius: 0.25rem;
-  font-family: "Poppins", sans-serif;
-  padding: 0.625rem 2rem;
+  border: none;
+  border-radius: $radius-md;
+  padding: space(4) space(10);
+  transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
   text-align: center;
-  @include responsive-for(md) {
-    padding: 0.625rem 1rem;
+  text-decoration: none;
+
+  @include media(md) {
+    padding: space(3) space(8);
+    font-size: $font-size-sm;
   }
-   @include responsive-for(md) {
-    padding: 0.45rem 0.75rem;
-    font-size: 16px;
+
+  &:focus-visible {
+    outline: 2px solid color(focus-ring);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   &-primary {
-    color: white !important ;
-    border: none;
-    background: color(primary, base);
-    &:hover {
+    color: #fff !important;
+    background-color: color(primary, base);
+
+    &:hover:not(:disabled) {
       background-color: color(primary, hover);
-      color: white !important;
     }
   }
-  &-secondary{
-    color:color(primary,base) !important;
-    border: none;
-    background-color: color(secondary,base);
-    font-weight:$font-medium ;
-    &:hover{
-        background-color: color(secondary,tint);
+
+  &-secondary {
+    color: color(secondary, base) !important;
+    background-color: color(secondary, tint);
+    font-weight: $font-medium;
+
+    &:hover:not(:disabled) {
+      background-color: color(secondary, tint);
+      opacity: 0.9;
     }
   }
-  &-tertiary{
+
+  &-tertiary {
     background-color: transparent;
-     color: color(primary,base) !important ;
-    border: 1px solid color(primary,dark);
-    &:hover {
+    color: color(primary, base) !important;
+    border: $border-width $border-style color(primary, dark);
+
+    &:hover:not(:disabled) {
       background-color: color(primary, hover);
-      color: white !important;
-      border: none;
+      color: #fff !important;
+      border-color: transparent;
     }
   }
 }

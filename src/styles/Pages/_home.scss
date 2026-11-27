@@ -1,25 +1,67 @@
+// ============================================================================
+// Home page styles — devsdenepal.github.io
+// ============================================================================
+
 .text-gradient {
-    background: linear-gradient(90deg, #13B0F5 0%, #E70FAA 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-decoration: none; 
-}
-/* width */
-::-webkit-scrollbar {
-  width: 10px; 
+  background: linear-gradient(90deg, color(primary, base) 0%, color(secondary, base) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  font-weight: $font-semi-bold;
 }
 
-/* Track */
-::-webkit-scrollbar-track {
-  background: color(white); 
-}
- 
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: color(secondary, base); 
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  font-size: $font-size-sm;
+  font-weight: $font-medium;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  color: color(primary, base);
+  margin-bottom: space(3);
 }
 
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: color(secondary, dark); 
+.feature-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  font-size: $font-size-sm;
+  font-weight: $font-medium;
+  color: color(text-paragraph);
+  padding: space(2) space(4);
+  border: $border-width $border-style color(border);
+  border-radius: $radius-full;
+  background-color: color(panel);
+  margin-bottom: space(6);
+}
+
+.status-current {
+  color: color(primary, base);
+  font-weight: $font-medium;
+}
+
+.text-muted {
+  color: color(text-muted);
+}
+
+.explore-link {
+  color: color(primary, base);
+  text-decoration: none;
+  font-weight: $font-medium;
+  font-size: $font-size-base;
+  padding: space(4) space(10);
+  border: $border-width $border-style color(primary, base);
+  border-radius: $radius-md;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background-color: color(primary, base);
+    color: #fff !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid color(focus-ring);
+    outline-offset: 2px;
+  }
 }

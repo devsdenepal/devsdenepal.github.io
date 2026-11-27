@@ -4,6 +4,7 @@ import TitleBox from '../components/TitleBox';
 import Workexperience from '../components/Workxperience';
 import identity from '../data/identity.json';
 import experience from '../data/experience.json';
+import Layout from '../components/Layout';
 
 const AboutPage = () => {
   const currentRoles = experience.experiences.filter(
@@ -11,39 +12,40 @@ const AboutPage = () => {
   );
 
   return (
-    <Container>
-      <TitleBox heading="About Me" />
-      <section aria-labelledby="about-intro" className="mb-5">
-        <h2 id="about-intro">{identity.fullName}</h2>
-        <p className="text-gradient" style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1rem' }}>
-          {identity.headline}
-        </p>
-        <p className="mt-3" style={{ fontSize: '1.1rem', lineHeight: '1.6' }}>
-          {identity.bio}
-        </p>
-        <div className="mt-3" style={{ fontSize: '0.95rem', color: '#666666' }}>
-          📍 {identity.location}
+    <Layout>
+      <Container>
+        <TitleBox heading="About Me" />
+        <section aria-labelledby="about-intro" className="mb-5">
+          <h2 id="about-intro">{identity.fullName}</h2>
+          <p className="text-gradient" style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1rem' }}>
+            {identity.headline}
+          </p>
+          <p className="mt-3" style={{ fontSize: '1.1rem', lineHeight: '1.6' }}>
+            {identity.bio}
+          </p>
+          <div className="mt-3" style={{ fontSize: '0.95rem', color: '#666666' }}>
+            📍 {identity.location}
+          </div>
+        </section>
+        <section aria-labelledby="experience-summary" className="mb-4">
+          <h3 id="experience-summary">Professional experience at a glance</h3>
+          <p className="mt-2" style={{ fontSize: '1rem', lineHeight: '1.6' }}>
+            {identity.fullName} currently holds{' '}
+            {currentRoles.map((role, i) => (
+              <span key={i} style={{ fontWeight: 500 }}>
+                {role.role} at {role.organization}
+                {i < currentRoles.length - 1 ? ', ' : ''}
+              </span>
+            ))}. Previous experience spans community technology leadership, DevOps,
+            and content development. Full details below.
+          </p>
+        </section>
+        <div className='mt-4'>
+          <TitleBox heading="Professional Experience" />
+          <Workexperience data={experience.experiences} />
         </div>
-      </section>
-      <section aria-labelledby="experience-summary" className="mb-4">
-        <h3 id="experience-summary">Professional experience at a glance</h3>
-        <p className="mt-2" style={{ fontSize: '1rem', lineHeight: '1.6' }}>
-          {identity.fullName} currently holds{' '}
-          {currentRoles.map((role, i) => (
-            <span key={i} style={{ fontWeight: 500 }}>
-              {role.role} at {role.organization}
-              {i < currentRoles.length - 1 ? ', ' : ''}
-            </span>
-          ))}.{' '}
-          Previous experience spans community technology leadership, DevOps, and
-          content development. Full details below.
-        </p>
-      </section>
-      <div className='mt-4'>
-        <TitleBox heading="Professional Experience" />
-        <Workexperience data={experience.experiences} />
-      </div>
-    </Container>
+      </Container>
+    </Layout>
   );
 }
 export default AboutPage;

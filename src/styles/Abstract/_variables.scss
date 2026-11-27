@@ -1,5 +1,205 @@
-//font-weight
+// ============================================================================
+// Design System Tokens — devsdenepal.github.io
+// Single source of truth for colors, typography, spacing, and motion.
+// ============================================================================
 
+// ----------------------------------------------------------------------------
+// Color palette
+// ----------------------------------------------------------------------------
+$colors: (
+  // Neutral
+  ink:         #1a1a1a,      // near-black for headings / body text
+  surface:     #ffffff,      // page background
+  panel:       #f7f7f9,      // subtle section background
+  border:      #e2e4e8,      // hairlines and dividers
+
+  // Text
+  text-heading:#42446e,      // headings
+  text-paragraph:#666666,    // body text
+  text-muted:  #8a8f98,      // captions, metadata
+
+  // Accent (restrained)
+  primary: (
+    base:   #13B0F5,
+    tint:   #4C6FB4,
+    dark:   #001E66,
+    hover:  #0E45A4,
+  ),
+  secondary: (
+    base:   #E70FAA,
+    tint:   #F1A7C9,
+    dark:   #A500B5,
+    hover:  #D5006D,
+  ),
+
+  // Semantic
+  focus-ring: #13B0F5,
+);
+
+@function color($color-name, $color-variant: null) {
+  @if $color-variant != null {
+    @return map-get(map-get($colors, $color-name), $color-variant);
+  } @else {
+    @return map-get($colors, $color-name);
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Typography
+// ----------------------------------------------------------------------------
+$font-family-sans: "Poppins", sans-serif;
+$font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+// Font weights
+$font-thin:      100;
+$font-light:     300;
+$font-regular:   400;
+$font-medium:    500;
+$font-semi-bold: 600;
+$font-bold:      700;
+
+// Line heights
+$line-height-tight:   1.2;
+$line-height-normal:  1.55;
+$line-height-relaxed: 1.7;
+
+// Fluid typographic scale (px → rem-ready values kept as px for SCSS math)
+$font-size-root: 16px;
+
+$font-size-xs:    0.75rem;   // 12px
+$font-size-sm:    0.875rem;  // 14px
+$font-size-base:  1rem;      // 16px
+$font-size-lg:    1.125rem;  // 18px
+$font-size-xl:    1.25rem;   // 20px
+$font-size-2xl:   1.5rem;    // 24px
+$font-size-3xl:   1.875rem;  // 30px
+$font-size-4xl:   2.25rem;   // 36px
+$font-size-5xl:   3rem;      // 48px
+$font-size-6xl:   3.75rem;   // 60px
+
+// Heading sizes (mapped to the scale above)
+$font-title-6xl: $font-size-6xl;   // 60px
+$font-title-5xl: $font-size-5xl;   // 48px
+$font-title-4xl: $font-size-4xl;   // 36px
+$font-title-3xl: $font-size-3xl;   // 30px
+$font-title-2xl: $font-size-2xl;   // 24px
+$font-title-xl:  $font-size-xl;    // 20px
+$font-title-lg:  $font-size-lg;    // 18px
+$font-title-md:  $font-size-base;  // 16px
+$font-title-sm:  $font-size-sm;    // 14px
+$font-title-xs:  $font-size-xs;    // 12px
+
+// ----------------------------------------------------------------------------
+// Spacing scale
+// ----------------------------------------------------------------------------
+$spacing: (
+  0:   0,
+  1:   0.25rem,   // 4px
+  2:   0.5rem,    // 8px
+  3:   0.75rem,   // 12px
+  4:   1rem,      // 16px
+  5:   1.25rem,   // 20px
+  6:   1.5rem,    // 24px
+  8:   2rem,      // 32px
+  10:  2.5rem,    // 40px
+  12:  3rem,      // 48px
+  16:  4rem,      // 64px
+  20:  5rem,      // 80px
+  24:  6rem,      // 96px
+);
+
+@function space($key) {
+  @return map-get($spacing, $key);
+}
+
+// ----------------------------------------------------------------------------
+// Breakpoints (min-width mobile-first)
+// ----------------------------------------------------------------------------
+$breakpoints: (
+  xs: 480px,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1440px,
+);
+
+@mixin media($breakpoint) {
+  $value: map-get($breakpoints, $breakpoint);
+  @media (min-width: $value) {
+    @content;
+  }
+}
+
+@mixin media-max($breakpoint) {
+  $value: map-get($breakpoints, $breakpoint);
+  @media (max-width: $value) {
+    @content;
+  }
+}
+
+// Backwards-compatible mixin used by existing components
+@mixin responsive-for($size) {
+  $value: map-get($breakpoints, $size);
+  @media all and (max-width: $value) {
+    @content;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Layout
+// ----------------------------------------------------------------------------
+$container-max-width: 1200px;
+$container-padding-x: space(4);   // 1rem
+
+// ----------------------------------------------------------------------------
+// Borders, radius, shadows
+// ----------------------------------------------------------------------------
+$radius-sm: 0.25rem;
+$radius-md: 0.5rem;
+$radius-lg: 0.75rem;
+$radius-full: 9999px;
+
+$border-width: 1px;
+$border-style: solid;
+
+$shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+
+// ----------------------------------------------------------------------------
+// Motion
+// ----------------------------------------------------------------------------
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 350ms ease;
+
+$ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+// Reduced motion preference
+$reduced-motion: "prefers-reduced-motion: reduce";
+
+// ----------------------------------------------------------------------------
+// Z-index scale
+// ----------------------------------------------------------------------------
+$zindex: (
+  hide: -1,
+  base: 0,
+  raised: 10,
+  dropdown: 100,
+  sticky: 300,
+  fixed: 400,
+  modal: 500,
+  popover: 600,
+  tooltip: 700,
+  cursor: 9999,
+);
+
+@function z($name) {
+  @return map-get($zindex, $name);
+}
+
+// Legacy font-size aliases for backwards compatibility with existing components
 $font-thin: 100;
 $font-extra-light: 200;
 $font-light: 300;
@@ -9,55 +209,18 @@ $font-semi-bold: 600;
 $font-bold: 700;
 $font-extra-bold: 800;
 
+$heading: 60px;
+$title: 44px;
+$subtitle: 32px;
+$small-subhead: 28px;
+$text-extraLarge: 24px;
+$text-large: 20px;
+$text-medium: 18px;
+$text-regular: 16px;
+$text-small: 15px;
+$text-extraSmall: 14px;
 
-//font-size
-$heading:60px;
-$title:44px;
-$subtitle:32px;
-$small-subhead:28px;
-$text-extraLarge:24px;
-$text-large:20px;
-$text-medium:18px;
-$text-regular:16px;
-$text-small:15px;
-$text-extraSmall:14px;
-
-//colors
-$colors: (
-black:#666666,
-white:#A7A7A7,
-light: #4D6D97,
-text-paragraph:#666666,
-text-heading:#42446E,
-primary: (
-    base:   #13B0F5,
-    tint:   #4C6FB4,
-    dark:   #001E66,
-    hover:  #0E45A4
-),
-secondary: (
-    base:   #E70FAA,
-    tint:   #F1A7C9,
-    dark:   #A500B5,
-    hover:  #D5006D,
-)
-);
-
-
-@function color($color-name, $color-variant: null) {
-    @if ($color-variant != null) {
-      @return map-get(map-get($colors, $color-name), $color-variant);
-    } @else {
-      @return map-get($colors, $color-name);
-    }
-  }
-
-  //border-radius
-  $radius-large:1.375rem;
-
-
-  //spacing
-  $spacing-scale: (
+$spacing-scale: (
   xxl: 96px,
   xl: 64px,
   lg: 48px,
@@ -67,7 +230,7 @@ secondary: (
 );
 
 $directions: (
-  '': '',        
+  '': '',
   't': '-top',
   'r': '-right',
   'b': '-bottom',
@@ -76,6 +239,6 @@ $directions: (
   'y': ('-top', '-bottom')
 );
 
-*{
-      font-family: "Poppins", sans-serif;
+* {
+  font-family: "Poppins", sans-serif;
 }

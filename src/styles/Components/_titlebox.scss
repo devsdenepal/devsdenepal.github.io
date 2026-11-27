@@ -1,34 +1,45 @@
-.titleBoxContainer { 
-    // text-align: center;
+// ============================================================================
+// TitleBox — devsdenepal.github.io
+// Section heading pattern used across pages.
+// ============================================================================
 
-    &-title {
-        text-transform: uppercase;
-        letter-spacing: 0.05rem;
-        font-weight: $font-semi-bold;
+.titleBoxContainer {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  margin-bottom: space(6);
+
+  @include media(lg) {
+    margin-bottom: space(8);
+  }
+
+  &-title {
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    font-weight: $font-semi-bold;
+    font-size: $font-size-sm;
+    color: color(text-muted);
+    margin: 0;
+  }
+
+  h2, h3, h4 {
+    margin: 0;
+    line-height: $line-height-tight;
+    color: color(text-heading);
+    font-weight: $font-semi-bold;
+  }
+
+  h2 {
+    font-size: $font-title-3xl;
+
+    @include media(lg) {
+      font-size: $font-title-xl;
     }
+  }
 
-    h2 {
-        margin: 0;
-        line-height: 1.1rem;
-    }
-
-    p {
-        margin: 0;
-    }
-
-    &-description {
-        color: color(text-paragraph);
-    }
-
-
-}
-
-@include responsive-for(lg) {
-    .titleBoxContainer {
-        width: 100%;
-
-        &-title {
-            font-size: $title;
-        }
-    }
+  p, &-description {
+    margin: 0;
+    color: color(text-paragraph);
+    font-size: $font-size-base;
+  }
 }
