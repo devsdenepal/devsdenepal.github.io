@@ -1,0 +1,129 @@
+{
+  "experiences": [
+    {
+      "role": "Associate Project Manager",
+      "organization": "Graphilla Technology Private Limited",
+      "involvementType": "employment",
+      "status": "current",
+      "startDate": "Aug 2025",
+      "endDate": null,
+      "responsibilities": [
+        "Developing and maintaining frontend features for web applications."
+      ],
+      "relatedProjects": [],
+      "externalReferences": [],
+      "verificationStatus": "self_reported",
+      "source": "data/data.json workexperience"
+    },
+    {
+      "role": "Frontend Web Developer",
+      "organization": "Graphilla Technology Private Limited",
+      "involvementType": "employment",
+      "status": "historical",
+      "startDate": null,
+      "endDate": null,
+      "responsibilities": [],
+      "relatedProjects": [],
+      "externalReferences": [],
+      "verificationStatus": "self_reported",
+      "note": "Earlier role at the same organization. User-provided records also describe Web Content Writer and Web Optimization Associate responsibilities at Graphilla; these are retained as progression context, not confirmed as separate official titles."
+    },
+    {
+      "role": "Technical Lead",
+      "organization": "NepTech Tribe",
+      "involvementType": "employment",
+      "status": "current",
+      "startDate": "Jul 2024",
+      "endDate": null,
+      "responsibilities": [
+        "Mentoring and organizing cybersecurity awareness sessions."
+      ],
+      "relatedProjects": [],
+      "externalReferences": [],
+      "verificationStatus": "self_reported",
+      "source": "data/data.json workexperience"
+    },
+    {
+      "role": "Executive Board Member",
+      "organization": "NepTech Tribe",
+      "involvementType": "community",
+      "status": "historical",
+      "startDate": "2023",
+      "endDate": null,
+      "responsibilities": [],
+      "relatedProjects": [],
+      "externalReferences": [],
+      "verificationStatus": "self_reported",
+      "note": "Listed in personal annual progress documentation. Represented as a distinct role, not merged into Technical Lead."
+    },
+    {
+      "role": "Social Media Manager",
+      "organization": "NepTech Tribe",
+      "involvementType": "community",
+      "status": "historical",
+      "startDate": null,
+      "endDate": null,
+      "responsibilities": [],
+      "relatedProjects": [],
+      "externalReferences": [],
+      "verificationStatus": "self_reported",
+      "note": "Earlier community role at NepTech Tribe; no verified dates."
+    },
+    {
+      "role": "DevOps Intern",
+      "organization": "Code to Earn (c2e)",
+      "involvementType": "internship",
+      "status": "historical",
+      "startDate": "Jun 2024",
+      "endDate": "Sep 2024",
+      "responsibilities": [
+        "Worked on DevOps, creative problem solving, and research skills."
+      ],
+      "relatedProjects": [],
+      "externalReferences": [],
+      "verificationStatus": "self_reported",
+      "source": "data/data.json workexperience"
+    },
+    {
+      "role": "Content Developer",
+      "organization": "Technology Media",
+      "involvementType": "employment",
+      "status": "historical",
+      "startDate": "May 2023",
+      "endDate": "Apr 2024",
+      "responsibilities": [
+        "Worked remotely on content development."
+      ],
+      "relatedProjects": [],
+      "externalReferences": [],
+      "verificationStatus": "self_reported",
+      "source": "data/data.json workexperience"
+    },
+    {
+      "role": "Community Expert",
+      "organization": "DEV Community Nepal",
+      "involvementType": "community",
+      "status": "historical",
+      "startDate": "2022",
+      "endDate": "2024",
+      "responsibilities": [],
+      "relatedProjects": [],
+      "externalReferences": [],
+      "verificationStatus": "self_reported",
+      "note": "Period 2022–2024 per user-provided records."
+    },
+    {
+      "role": "Founder / Creator / Analyst",
+      "organization": "Krimson Squad",
+      "involvementType": "community",
+      "status": "historical",
+      "startDate": null,
+      "endDate": null,
+      "responsibilities": [],
+      "relatedProjects": [],
+      "externalReferences": [],
+      "verificationStatus": "self_reported",
+      "note": "Founder status represented separately from operational responsibilities; no verified dates."
+    }
+  ]
+}
