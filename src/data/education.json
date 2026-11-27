@@ -1,0 +1,31 @@
+{
+  "education": [
+    {
+      "institution": "Bhairahawa Multiple Campus",
+      "qualification": "BSc. CSIT",
+      "program": "Bachelor of Science in Computer Science and Information Technology",
+      "academicStage": "1st Semester",
+      "status": "current",
+      "startDate": null,
+      "endDate": null,
+      "location": "Bhairahawa (Siddharthanagar), Lumbini Province, Nepal",
+      "description": "Current undergraduate program in Computer Science and Information Technology.",
+      "source": "profile.txt — identity.education.current_program / current_institution",
+      "verificationStatus": "self_reported"
+    },
+    {
+      "institution": "Bhairahawa Model Higher Secondary School",
+      "qualification": "+2",
+      "program": null,
+      "academicStage": null,
+      "status": "completed",
+      "startDate": "2024",
+      "endDate": "2026",
+      "location": "Bhairahawa, Lumbini Province, Nepal",
+      "description": "Higher secondary education (+2) at Bhairahawa Model Higher Secondary School.",
+      "source": "profile.txt — education[] (period_listed 2024-2026); identity.previous_institution",
+      "verificationStatus": "self_reported",
+      "note": "Listed as previous institution in identity block; education block lists period 2024-2026. Dates retained as supplied; completion status inferred from the presence of an end date, not independently verified."
+    }
+  ]
+}

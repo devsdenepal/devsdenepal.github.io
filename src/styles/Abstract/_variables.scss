@@ -4,19 +4,19 @@
 // ============================================================================
 
 // ----------------------------------------------------------------------------
-// Color palette
+// Color palette (dark theme)
 // ----------------------------------------------------------------------------
 $colors: (
-  // Neutral
-  ink:         #1a1a1a,      // near-black for headings / body text
-  surface:     #ffffff,      // page background
-  panel:       #f7f7f9,      // subtle section background
-  border:      #e2e4e8,      // hairlines and dividers
+  // Neutral (dark)
+  ink:         #f4f5f7,      // near-white for headings / body text
+  surface:     #0b0c0e,      // page background
+  panel:       #131418,      // subtle section background
+  border:      #282a30,      // hairlines and dividers
 
   // Text
-  text-heading:#42446e,      // headings
-  text-paragraph:#666666,    // body text
-  text-muted:  #8a8f98,      // captions, metadata
+  text-heading:#ffffff,      // headings
+  text-paragraph:#c4c8d0,    // body text
+  text-muted:  #7a7f8a,      // captions, metadata
 
   // Accent (restrained)
   primary: (

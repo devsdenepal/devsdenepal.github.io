@@ -1,4 +1,5 @@
 import React from 'react';
+import { RiMapPin2Line } from 'react-icons/ri';
 import { Col, Row, Container } from 'react-bootstrap';
 import TitleBox from '../components/TitleBox';
 import HeroImage from '/assets/img.png';
@@ -33,8 +34,9 @@ const Home = () => {
             <p className="mt-3" style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '2rem' }}>
               {identity.bio}
             </p>
-            <div className="mt-4 d-flex gap-3 align-items-center" style={{ fontSize: '0.95rem', color: '#666666' }}>
-              <span>📍 {identity.location}</span>
+            <div className="mt-4 d-flex gap-3 align-items-center" style={{ fontSize: '0.95rem', color: '#8a8f98', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <RiMapPin2Line size={14} style={{ marginTop: '1px' }} />
+              {identity.location}
               <a
                 href={identity.canonicalUrl}
                 target="_blank"
