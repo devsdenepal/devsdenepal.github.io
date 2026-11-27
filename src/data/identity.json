@@ -1,0 +1,20 @@
+{
+  "fullName": "Dev Gautam Kumar",
+  "username": "devsdenepal",
+  "canonicalUrl": "https://devsdenepal.xyz",
+  "headline": "Software Developer | OSINT | Applied AI",
+  "bio": "Software developer building practical products, exploring security and intelligence problems, and experimenting with applied AI.",
+  "location": "Lumbini, Nepal",
+  "profileLinks": [
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/devsdenepal",
+      "icon": "FaGithub"
+    },
+    {
+      "platform": "LinkedIn",
+      "url": "https://linkedin.com/in/devsdenepal",
+      "icon": "FaLinkedin"
+    }
+  ]
+}
