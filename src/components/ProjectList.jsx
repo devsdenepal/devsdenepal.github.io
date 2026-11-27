@@ -1,26 +1,42 @@
-import React from "react";
-import data from '/data/data.json';
+import React from 'react';
+import { Container } from 'react-bootstrap';
+import projects from '../data/projects.json';
+import ProjectCard from './ProjectCard';
+
 const ProjectList = () => {
-    return (
-        <div className="row mt-4 mb-4"  data-aos="fade-up">
-            {data.projects.map((project, index) => (
-                <div className="col-md-4 gy-4" key={index}>
-                    <div className="card h-100 d-flex flex-column" data-aos="fade-up">
-                        <img
-                            src={project.thumb}
-                            className="card-img-top"
-                            alt={project.name}
-                            style={{ height: '15rem', objectFit: 'cover' }}
-                        />
-                        <div className="card-body d-flex flex-column">
-                            <h5 className="card-title">{project.name}</h5>
-                            <p className="card-text flex-grow-1">{project.description}</p>
-                        </div>
-                    </div>
-                </div>
+  const featured = projects.projects.filter((p) => p.featured);
+  const rest = projects.projects.filter((p) => !p.featured);
+
+  return (
+    <Container>
+      {featured.length > 0 && (
+        <section className="page-section" aria-labelledby="featured-heading">
+          <h2 id="featured-heading">Featured Projects</h2>
+          <p style={{ marginBottom: '2rem', color: '#c4c8d0', fontSize: '1rem' }}>
+            A curated selection of strong projects. Not every repository is shown here.
+          </p>
+          <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+            {featured.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
             ))}
-        </div>
-    );
+          </div>
+        </section>
+      )}
+      {rest.length > 0 && (
+        <section className="page-section" aria-labelledby="all-heading">
+          <h2 id="all-heading">Other Projects</h2>
+          <p style={{ marginBottom: '2rem', color: '#c4c8d0', fontSize: '1rem' }}>
+            Additional projects, including experimental, prototype, and archived work.
+          </p>
+          <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+            {rest.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </section>
+      )}
+    </Container>
+  );
 };
 
 export default ProjectList;

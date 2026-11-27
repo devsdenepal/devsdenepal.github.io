@@ -4,14 +4,16 @@ import { Col, Row, Container } from 'react-bootstrap';
 import TitleBox from '../components/TitleBox';
 import HeroImage from '/assets/img.png';
 import TechStack from '../components/TechStack';
-import ProjectList from '../components/ProjectList';
+import ProjectCard from '../components/ProjectCard';
 import identity from '../data/identity.json';
 import experience from '../data/experience.json';
+import projects from '../data/projects.json';
 
 const Home = () => {
   const currentRoles = experience.experiences.filter(
     (role) => role.status === 'current'
   );
+  const featuredProjects = projects.projects.filter((p) => p.featured);
 
   return (
     <>
@@ -94,16 +96,28 @@ const Home = () => {
         </section>
       )}
 
-      {/* Selected projects */}
-      <section id="projects" aria-labelledby="projects-heading" className="page-section">
-        <TitleBox
-          heading="Selected Projects"
-          description="A selection of recent work"
-        />
-        <Container>
-          <ProjectList />
-        </Container>
-      </section>
+      {/* Featured projects */}
+      {featuredProjects.length > 0 && (
+        <section id="projects" aria-labelledby="projects-heading" className="page-section">
+          <TitleBox
+            heading="Featured Projects"
+            description="A curated selection of strong work"
+          />
+          <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+            {featuredProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+          <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+            <a
+              href="/projects"
+              className="explore-link"
+            >
+              View all projects →
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* Tech stack */}
       <section id="tech-stack" aria-labelledby="tech-heading" className="page-section">
