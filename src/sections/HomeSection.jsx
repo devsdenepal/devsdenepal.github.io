@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react'; // eslint-disable-line no-unused-vars
 import { NavLink } from 'react-router-dom';
 import { gsap, ScrollTrigger, SplitText } from '../lib/gsap.js';
 import Magnetic from '../components/fx/Magnetic';
