@@ -1,7 +1,6 @@
 import React from "react";
 import { MotionConfig } from "framer-motion";
 import AboutPage from "./pages/About";
-import ProjectListPage from "./pages/ProjectList";
 import PublicationsPage from "./pages/Publications";
 import ContactPage from "./pages/Contact";
 import WorkPage from "./pages/Work";

@@ -26,7 +26,7 @@ const Footer = () => {
   return (
     <Motion.footer
       className="border-t border-border bg-surface"
-      initial="hidden"
+      initial="visible"
       whileInView="visible"
       viewport={viewport}
       variants={fadeUp}
@@ -42,7 +42,6 @@ const Footer = () => {
           </NavLink>
 
           <div className="flex flex-col gap-1 text-sm text-text-paragraph">
-            <span>+977 98093892xx</span>
             <span>gautamn7822@gmail.com</span>
           </div>
 

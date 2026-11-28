@@ -12,7 +12,7 @@ import experience from '../data/experience.json';
 import projects from '../data/projects.json';
 
 const Home = () => {
-  useDocumentMeta('Dev Gautam Kumar — AI design tools and OSINT tooling');
+  useDocumentMeta('Dev Gautam Kumar - AI design tools and OSINT tooling');
   const [ready, setReady] = useState(() => {
     if (typeof document === 'undefined') return false;
     return document.readyState === 'complete';
@@ -91,7 +91,7 @@ const Home = () => {
           id="current-involvement"
           aria-labelledby="current-heading"
           className="page-section"
-          initial="hidden"
+          initial="visible"
           whileInView="visible"
           viewport={viewport}
           variants={fadeUp}
@@ -136,7 +136,7 @@ const Home = () => {
           id="projects"
           aria-labelledby="projects-heading"
           className="page-section"
-          initial="hidden"
+          initial="visible"
           whileInView="visible"
           viewport={viewport}
           variants={fadeUp}
@@ -161,7 +161,7 @@ const Home = () => {
         id="contact-cta"
         aria-labelledby="contact-cta-heading"
         className="page-section"
-        initial="hidden"
+        initial="visible"
         whileInView="visible"
         viewport={viewport}
         variants={fadeUp}

@@ -8,7 +8,7 @@ import { fadeUp, viewport } from '../lib/motion';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 const WorkPage = () => {
-  useDocumentMeta('Work — Dev Gautam Kumar');
+  useDocumentMeta('Work - Dev Gautam Kumar');
   const featured = projects.projects.filter((project) => project.featured);
   const rest = projects.projects.filter((project) => !project.featured);
 
@@ -18,7 +18,7 @@ const WorkPage = () => {
         <Motion.section
           className="page-section"
           aria-labelledby="work-featured-heading"
-          initial="hidden"
+          initial="visible"
           whileInView="visible"
           viewport={viewport}
           variants={fadeUp}
@@ -33,7 +33,7 @@ const WorkPage = () => {
               <div className="aspect-video w-full overflow-hidden rounded-t-lg">
                 <div className="flex h-full w-full items-center justify-center bg-panel text-sm text-text-muted">
                   {/* TODO: add project screenshot/image. 16:9 slot. */}
-                  {project.name} — image pending
+                  {project.name} - image pending
                 </div>
               </div>
               <div className="p-6">
@@ -80,7 +80,7 @@ const WorkPage = () => {
         <Motion.section
           className="page-section"
           aria-labelledby="work-rest-heading"
-          initial="hidden"
+          initial="visible"
           whileInView="visible"
           viewport={viewport}
           variants={fadeUp}

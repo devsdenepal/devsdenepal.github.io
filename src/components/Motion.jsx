@@ -6,7 +6,7 @@ export const Reveal = ({ children, className = '' }) => (
   <Motion.div
     className={className}
     variants={fadeUp}
-    initial="hidden"
+    initial="visible"
     whileInView="visible"
     viewport={viewport}
   >
@@ -18,7 +18,7 @@ export const StaggerGrid = ({ children, className = '' }) => (
   <Motion.div
     className={className}
     variants={staggerContainer}
-    initial="hidden"
+    initial="visible"
     whileInView="visible"
     viewport={viewport}
   >

@@ -7,7 +7,7 @@ const WorkCaseStudy = () => {
   const { slug } = useParams();
   const project = projects.projects.find((p) => p.slug === slug);
 
-  const title = project ? `${project.name} — Dev Gautam Kumar` : 'Project not found — Dev Gautam Kumar';
+  const title = project ? `${project.name} - Dev Gautam Kumar` : 'Project not found - Dev Gautam Kumar';
   useDocumentMeta(title);
 
   if (!project) {
@@ -25,7 +25,7 @@ const WorkCaseStudy = () => {
 
           {/* TODO: replace with project screenshot. 16:9 image slot. */}
           <div className="mb-6 flex aspect-video w-full items-center justify-center rounded-lg bg-panel text-sm text-text-muted">
-            {project.name} — image pending
+            {project.name} - image pending
           </div>
 
           <div className="mb-6">

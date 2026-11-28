@@ -2,7 +2,7 @@ import React from 'react';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 const ContactPage = () => {
-  useDocumentMeta('Contact — Dev Gautam Kumar');
+  useDocumentMeta('Contact - Dev Gautam Kumar');
 
   return (
     <section className="page-section">
