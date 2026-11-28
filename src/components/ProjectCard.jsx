@@ -81,6 +81,24 @@ const ProjectCard = ({ project }) => {
           Repository →
         </a>
       )}
+      {project.documentationUrl && (
+        <a
+          href={project.documentationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            color: 'var(--color-primary)',
+            textDecoration: 'none',
+            fontSize: '0.85rem',
+            fontWeight: 500,
+          }}
+        >
+          Read more →
+        </a>
+      )}
     </article>
   );
 };

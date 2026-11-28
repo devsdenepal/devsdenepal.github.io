@@ -148,8 +148,8 @@
     {
       "name": "PhantomBlitz",
       "slug": "phantomblitz",
-      "shortDescription": "Python security research framework for reverse TCP sessions and executable payload generation.",
-      "detailedDescription": "PhantomBlitz is a Python-based security research framework that generates configurable executables for reverse TCP sessions and remote command execution. Its toolkit covers OS information collection, clipboard access, screenshots, file serving, LAN traffic analysis, URL downloads, WLAN profiles, and keylogging.",
+      "shortDescription": "Python reverse-shell payload generator producing executables with remote command, OS, clipboard, screenshot, and LAN analysis capabilities.",
+      "detailedDescription": "PhantomBlitz is a Python-based framework that generates configurable executable payloads for reverse TCP sessions and remote command execution. Its toolkit covers CLI command execution, OS information collection, clipboard text management, screenshot capture, LAN traffic analysis, file serving, WLAN profile generation, and keylogging. It was listed 5th in FOSS Post's 'Top 7 Maintained Open Source RAT Tools'.",
       "category": "Cybersecurity",
       "status": "public",
       "startDate": null,
@@ -162,21 +162,25 @@
         "Payload generation"
       ],
       "features": [
+        "Executable .exe payload generation",
         "Reverse TCP connection",
-        "Remote command execution",
+        "CLI command execution",
         "OS information collection",
-        "Clipboard read and write",
+        "Clipboard text management",
         "Screenshot capture",
         "LAN traffic analysis",
+        "File server",
         "WLAN profile generation",
         "Keylogging"
       ],
-      "repositoryUrl": "https://github.com/devsdenepal/PhantomBlitz",
+      "repositoryUrl": "https://github.com/Krimson-Squad/PhantomBlitz",
       "liveDemoUrl": null,
       "screenshots": [],
-      "documentationUrl": null,
+      "documentationUrl": "https://fosspost.org/top-maintained-open-source-rat-tools",
       "relatedPublications": [],
-      "relatedOrganizations": [],
+      "relatedOrganizations": [
+        "Krimson Squad"
+      ],
       "verificationStatus": "publicly_documented",
       "featured": false
     }
