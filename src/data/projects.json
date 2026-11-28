@@ -40,8 +40,17 @@
         "Top 5 Finalist (Frogtoberfest 2026)"
       ],
       "image": "/assets/projects/oovi.png",
-      "problem": null,
-      "decisions": [],
+      "problem": "Most AI design tools output flattened images (PNG/JPG) that cannot be edited after generation. Users cannot adjust text, shapes, or layers once the image is produced.",
+      "decisions": [
+        {
+          "title": "Output editable design JSON instead of flattened images",
+          "why": "So users can keep editing text, shapes, and layers after generation rather than starting over."
+        },
+        {
+          "title": "Use Fabric.js for the canvas engine",
+          "why": "It provides built-in drag/resize/rotate, layer management, and undo/redo for editable design objects."
+        }
+      ],
       "outcome": "Top 5 finalist at Frogtoberfest 2026",
       "links": {
         "repo": "https://github.com/devsdenepal/Oovi",
@@ -219,7 +228,7 @@
         "Krimson Squad"
       ],
       "featured": false,
-      "image": null,
+      "image": "/assets/projects/phantomblitz.png",
       "problem": null,
       "decisions": [],
       "outcome": "Listed #5 by FOSS Post and #16 by MEDevel among maintained open-source RAT tools",

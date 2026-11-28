@@ -35,7 +35,8 @@ const NavBar = () => {
 
         <NavLink to="/" className="flex items-center gap-3" onClick={() => setShow(false)}>
           <img src={logo} alt="Logo" className="h-10 w-10 rounded-md" />
-          <span className="font-mono text-sm text-ink">devsdenepal</span>
+          <span className="font-mono text-sm text-ink">Dev Gautam Kumar</span>
+          <span className="font-mono text-xs text-text-muted">devsdenepal</span>
         </NavLink>
 
         <ul className="hidden items-center gap-6 md:flex">

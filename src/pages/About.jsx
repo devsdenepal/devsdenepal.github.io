@@ -12,7 +12,6 @@ import education from '../data/education.json';
 import credentials from '../data/credentials.json';
 import achievements from '../data/achievements.json';
 import events from '../data/events.json';
-import projects from '../data/projects.json';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 const AboutPage = () => {
@@ -33,15 +32,14 @@ const AboutPage = () => {
     });
   });
 
-  // Group skills by project category, deduplicated.
-  const skillGroups = new Map();
-  projects.projects.forEach((project) => {
-    (project.technologies || []).forEach((tech) => {
-      const list = skillGroups.get(project.category) || [];
-      if (!list.includes(tech)) list.push(tech);
-      skillGroups.set(project.category, list);
-    });
-  });
+  // Group skills by type (not by project category).
+  const skillGroups = [
+    { name: 'Languages', techs: ['Python', 'JavaScript', 'Bash'] },
+    { name: 'Backend', techs: ['FastAPI', 'SQLite', 'Asyncio'] },
+    { name: 'Frontend', techs: ['React', 'Fabric.js'] },
+    { name: 'Security/OSINT', techs: ['DNS/DoH', 'ADB', 'OSINT methods'] },
+    { name: 'Tools', techs: [] },
+  ];
 
   const featuredAchievements = achievements.achievements.filter(
     (a) => a.featured
@@ -90,11 +88,27 @@ const AboutPage = () => {
                 {roles.map((role) => (
                   <li key={`${role.role}-${role.startDate || ''}`}>
                     <span className="font-medium">{role.role}</span>{' '}
-                    {role.startDate && <span className="text-text-muted">({role.startDate})</span>}
+                    {role.startDate ? (
+                      <span className="text-text-muted">({role.startDate})</span>
+                    ) : (
+                      <span className="text-primary">[TODO: date to be supplied]</span>
+                    )}
                     {role.responsibilities && role.responsibilities.length > 0 && (
                       <>
                         <br />
-                        <span className="text-text-muted">{role.responsibilities.join(' ')}</span>
+                        <span className="text-text-muted">
+                          {role.responsibilities.map((r, i) => (
+                            <React.Fragment key={i}>
+                              {r === 'Developing and maintaining frontend features for web applications' && (
+                                <>
+                                  <span className="text-primary">[TODO: this describes developer work, not PM work - review]</span> {' '}
+                                </>
+                              )}
+                              {r}
+                              {i < role.responsibilities.length - 1 && ' '}
+                            </React.Fragment>
+                          ))}
+                        </span>
                       </>
                     )}
                   </li>

@@ -6,9 +6,9 @@ Personal portfolio of Dev Gautam Kumar.
 
 I build AI design tools and OSINT tooling for creatives and researchers. Projects include:
 
-- Oovi — AI-powered editable graphic design system
-- Project Arjuna — Modular OSINT research framework
-- GDNS — Asynchronous DNS resolver with DNS-over-HTTPS
+- Oovi - AI-powered editable graphic design system
+- Project Arjuna - Modular OSINT research framework
+- GDNS - Asynchronous DNS resolver with DNS-over-HTTPS
 
 ## Proof
 

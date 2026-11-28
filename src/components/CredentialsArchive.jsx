@@ -24,9 +24,6 @@ const CredentialCard = ({ credential }) => (
         View credential →
       </a>
     )}
-    {!credential.verificationUrl && (
-      <p className="text-sm text-text-muted">Listed on issuer or platform profile.</p>
-    )}
     {credential.note && <p className="mt-2 text-sm italic text-text-muted">{credential.note}</p>}
   </Motion.article>
 );

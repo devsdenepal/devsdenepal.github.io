@@ -80,10 +80,17 @@ const Home = () => {
           </div>
         </div>
 
-        <p className="mt-8 text-sm text-text-muted">
-          Top 5 Hacktoberfest contributor (i-CES 2025), Top 5 finalist Frogtoberfest 2026,
-          Second Runner-Up Provincial CodeFest 2025.
-        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <span className="badge-label border-primary bg-primary/10 text-primary">
+            Top 5 Hacktoberfest (i-CES 2025)
+          </span>
+          <span className="badge-label border-secondary bg-secondary/10 text-secondary">
+            Top 5 Finalist Frogtoberfest 2026
+          </span>
+          <span className="badge-label border-secondary bg-secondary/10 text-secondary">
+            Runner-Up CodeFest 2025
+          </span>
+        </div>
       </Motion.section>
 
       {currentRoles.length > 0 && (

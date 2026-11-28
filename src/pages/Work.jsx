@@ -36,7 +36,7 @@ const WorkPage = () => {
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-panel text-sm text-text-muted">
                     {/* TODO: add project screenshot/image. 16:9 slot. */}
-                    {project.name} — image pending
+                    {project.name} - image pending
                   </div>
                 )}
               </div>

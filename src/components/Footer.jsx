@@ -36,7 +36,7 @@ const Footer = () => {
           <NavLink to="/" aria-label="Go to homepage" className="flex items-center gap-3">
             <img src={logo} alt="Logo" className="h-10 w-10 rounded-md" loading="lazy" />
             <span className="flex flex-col font-mono text-sm text-ink">
-              <span>{'{403}'}</span>
+              <span>Dev Gautam Kumar</span>
               <span className="text-text-muted">devsdenepal</span>
             </span>
           </NavLink>

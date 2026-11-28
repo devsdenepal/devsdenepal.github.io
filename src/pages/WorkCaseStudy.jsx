@@ -24,12 +24,8 @@ const WorkCaseStudy = () => {
           </p>
 
           {/* TODO: replace with project screenshot. 16:9 image slot. */}
-          {project.image ? (
+          {project.image && (
             <img src={project.image} alt={project.name} className="aspect-video w-full object-cover mb-6" loading="lazy" />
-          ) : (
-            <div className="mb-6 flex aspect-video w-full items-center justify-center rounded-lg bg-panel text-sm text-text-muted">
-              {project.name} — image pending
-            </div>
           )}
 
           <div className="mb-6">
@@ -40,6 +36,32 @@ const WorkCaseStudy = () => {
               <p className="text-sm text-text-muted">TODO: outcome to be supplied.</p>
             )}
           </div>
+
+          {project.problem && (
+            <div className="mb-6">
+              <h3 className="mb-3 font-medium">Problem</h3>
+              <p className="text-text-paragraph">{project.problem}</p>
+            </div>
+          )}
+
+          {project.role && (
+            <div className="mb-6">
+              <h3 className="mb-3 font-medium">My role</h3>
+              <p className="text-text-paragraph">{project.role}</p>
+            </div>
+          )}
+
+          {project.decisions && project.decisions.length > 0 && (
+            <div className="mb-6">
+              <h3 className="mb-3 font-medium">Decisions</h3>
+              {project.decisions.map((d, i) => (
+                <div key={i} className="mb-3">
+                  <p className="mb-1 text-sm font-medium text-text-heading">{d.title}</p>
+                  <p className="text-text-paragraph">{d.why}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
           <div className="mb-6 flex flex-wrap gap-4">
             {project.links?.repo && (
@@ -70,11 +92,28 @@ const WorkCaseStudy = () => {
           </div>
 
           <h3 className="mb-3 mt-8 font-medium">Features</h3>
-          {project.features?.map((f, i) => (
-            <p key={i} className="text-text-paragraph">
-              {f}
-            </p>
-          ))}
+          {project.name === 'PhantomBlitz' ? (
+            <>
+              <p className="text-text-paragraph">
+                Authorized security research tool. Intended for use in lab or authorized
+                testing contexts only. For full details, see the repository.
+              </p>
+              <a
+                href={project.links?.repo || 'https://github.com/Krimson-Squad/PhantomBlitz'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-arrow mt-3"
+              >
+                View repository
+              </a>
+            </>
+          ) : (
+            project.features?.map((f, i) => (
+              <p key={i} className="text-text-paragraph">
+                {f}
+              </p>
+            ))
+          )}
 
           <NavLink to="/work" className="link-arrow mt-8 block">
             Back to work
