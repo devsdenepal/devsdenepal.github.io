@@ -143,7 +143,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary-dark shadow-md transition-[background-color,transform] duration-tactile ease-enter hover:bg-primary-hover active:scale-[0.97];
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary-dark bg-primary shadow-md transition-[background-color,transform] duration-tactile ease-enter hover:bg-primary-hover active:scale-[0.97];
   }
 
   .btn-secondary {
