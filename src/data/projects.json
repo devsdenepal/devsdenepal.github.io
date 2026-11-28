@@ -11,7 +11,13 @@
       "updateDate": null,
       "role": "Creator",
       "contribution": "Creator and maintainer.",
-      "technologies": ["Generative AI APIs", "JavaScript", "Fabric.js", "JSON", "Design DSL"],
+      "technologies": [
+        "Generative AI APIs",
+        "JavaScript",
+        "Fabric.js",
+        "JSON",
+        "Design DSL"
+      ],
       "features": [
         "Prompt-to-design generation",
         "Editable text and shapes",
@@ -40,7 +46,15 @@
       "updateDate": null,
       "role": "Creator",
       "contribution": "Creator and maintainer.",
-      "technologies": ["Python", "FastAPI", "Uvicorn", "SQLite", "Asyncio", "DNS", "DoH"],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Uvicorn",
+        "SQLite",
+        "Asyncio",
+        "DNS",
+        "DoH"
+      ],
       "features": [
         "Asynchronous DNS resolution",
         "DNS-over-HTTPS support",
@@ -51,7 +65,9 @@
       "liveDemoUrl": null,
       "screenshots": [],
       "documentationUrl": null,
-      "relatedPublications": ["Who Can See Your DNS Queries Even Over HTTPS?"],
+      "relatedPublications": [
+        "Who Can See Your DNS Queries Even Over HTTPS?"
+      ],
       "relatedOrganizations": [],
       "verificationStatus": "publicly_documented",
       "featured": true
@@ -67,7 +83,11 @@
       "updateDate": null,
       "role": "Contributor",
       "contribution": "Contributor, associated with Krimson Squad.",
-      "technologies": ["React", "JavaScript", "Vite"],
+      "technologies": [
+        "React",
+        "JavaScript",
+        "Vite"
+      ],
       "features": [
         "Course browsing",
         "Open-source contributions",
@@ -75,10 +95,14 @@
       ],
       "repositoryUrl": "https://github.com/CourseKrimson/courseKrimson.github.io",
       "liveDemoUrl": null,
-      "screenshots": ["/assets/pr1.png"],
+      "screenshots": [
+        "/assets/pr1.png"
+      ],
       "documentationUrl": null,
       "relatedPublications": [],
-      "relatedOrganizations": ["Krimson Squad"],
+      "relatedOrganizations": [
+        "Krimson Squad"
+      ],
       "verificationStatus": "publicly_documented",
       "featured": true
     },
@@ -93,7 +117,9 @@
       "updateDate": null,
       "role": "Creator",
       "contribution": "Creator.",
-      "technologies": ["JavaScript"],
+      "technologies": [
+        "JavaScript"
+      ],
       "features": [
         "Organize research identifiers",
         "Build connection graphs",
@@ -104,63 +130,9 @@
       "liveDemoUrl": null,
       "screenshots": [],
       "documentationUrl": null,
-      "relatedPublications": ["Applied Framework for Modular and Ethical Open-Source Intelligence Research — Project Arjuna"],
-      "relatedOrganizations": [],
-      "verificationStatus": "publicly_documented",
-      "featured": false
-    },
-    {
-      "name": "FocusGuard",
-      "slug": "focusguard",
-      "shortDescription": "AI-powered Chrome extension that helps people with ADHD detect intent drift and reduce digital distractions.",
-      "detailedDescription": "FocusGuard is an AI-powered Chrome extension that supports people with ADHD by detecting intent drift and reducing digital distractions. It reinforces executive functioning with a privacy-conscious architecture that avoids unnecessary data collection.",
-      "category": "AI & Machine Learning",
-      "status": "experimental",
-      "startDate": null,
-      "updateDate": null,
-      "role": "Creator",
-      "contribution": "Creator.",
-      "technologies": ["JavaScript", "Chrome Extension APIs", "AI"],
-      "features": [
-        "Intent drift detection",
-        "Executive functioning support",
-        "Digital distraction reduction",
-        "Privacy-conscious architecture"
+      "relatedPublications": [
+        "Applied Framework for Modular and Ethical Open-Source Intelligence Research — Project Arjuna"
       ],
-      "repositoryUrl": null,
-      "liveDemoUrl": null,
-      "screenshots": [],
-      "documentationUrl": null,
-      "relatedPublications": [],
-      "relatedOrganizations": [],
-      "verificationStatus": "publicly_documented",
-      "featured": false
-    },
-    {
-      "name": "psoovi",
-      "slug": "psoovi",
-      "shortDescription": "AI-assisted marketing template editor that processes PSD files into structured JSON representations.",
-      "detailedDescription": "psoovi is an AI-assisted marketing template editor that converts PSD files into structured JSON for browser-based editing. It preserves editable text layers and rich-text runs, generates template previews, and supports batch template processing.",
-      "category": "AI & Machine Learning",
-      "status": "product",
-      "startDate": null,
-      "updateDate": null,
-      "role": "Creator",
-      "contribution": "Creator.",
-      "technologies": ["Python", "psd-tools", "Pillow", "JavaScript", "Browser rendering"],
-      "features": [
-        "PSD ingestion and processing",
-        "JSON-based design representation",
-        "Editable text layers",
-        "Rich-text run preservation",
-        "Template preview generation",
-        "Batch template processing"
-      ],
-      "repositoryUrl": null,
-      "liveDemoUrl": null,
-      "screenshots": [],
-      "documentationUrl": null,
-      "relatedPublications": [],
       "relatedOrganizations": [],
       "verificationStatus": "publicly_documented",
       "featured": false
@@ -176,7 +148,11 @@
       "updateDate": null,
       "role": "Creator",
       "contribution": "Creator.",
-      "technologies": ["Next.js", "JavaScript", "SEO"],
+      "technologies": [
+        "Next.js",
+        "JavaScript",
+        "SEO"
+      ],
       "features": [
         "Server-side rendering",
         "Dynamic slugs",
@@ -204,7 +180,11 @@
       "updateDate": null,
       "role": "Creator",
       "contribution": "Creator.",
-      "technologies": ["Next.js", "JavaScript", "SEO"],
+      "technologies": [
+        "Next.js",
+        "JavaScript",
+        "SEO"
+      ],
       "features": [
         "Live HTML code editor",
         "Automatic SEO validation",
