@@ -57,7 +57,7 @@ const AboutPage = () => {
         whileInView="visible"
         variants={fadeUp}
       >
-        <h2 id="about-intro">{identity.fullName}</h2>
+        <h1 id="about-intro">{identity.fullName}</h1>
         <p className="mt-2 text-xl font-medium text-primary">
           {identity.headline}
         </p>

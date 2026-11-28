@@ -23,7 +23,7 @@ const WorkPage = () => {
           viewport={viewport}
           variants={fadeUp}
         >
-          <h2 id="work-featured-heading" className="mb-8">Featured Work</h2>
+          <h1 id="work-featured-heading" className="mb-8">Featured Work</h1>
           {featured.map((project) => (
             <Motion.div
               key={project.slug}

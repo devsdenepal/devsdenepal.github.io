@@ -24,7 +24,6 @@ function App() {
           <Route path="/work/:slug" element={<Layout><WorkCaseStudy /></Layout>} />
           <Route path="/writing" element={<Layout><PublicationsPage /></Layout>} />
           <Route path="/contact" element={<Layout><ContactPage /></Layout>} />
-          <Route path="/resume.pdf" element={<Navigate to="/" replace />} />
 
           <Route path="/tech-stack" element={<Navigate to="/about" replace />} />
           <Route path="/organizations" element={<Navigate to="/about" replace />} />
