@@ -6,7 +6,7 @@ import TechStackPage from "./pages/TechStack";
 import OrganizationsPage from "./pages/Organizations";
 import PublicationsPage from "./pages/Publications";
 import AchievementsEventsPage from "./pages/AchievementsEvents";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './styles/index.css'
 import Home from "./pages/Home";
 import NavBar from "./components/Navbar";
@@ -16,7 +16,7 @@ import Layout from "./components/Layout";
 function App() {
   return (
     <MotionConfig reducedMotion="never">
-      <HashRouter>
+      <BrowserRouter>
         <NavBar />
         <Routes>
           <Route path="/" element={<Layout><Home /></Layout>} />
@@ -28,7 +28,7 @@ function App() {
           <Route path="/achievements-events" element={<Layout><AchievementsEventsPage /></Layout>} />
         </Routes>
         <FooterComponent />
-      </HashRouter>
+      </BrowserRouter>
     </MotionConfig>
   )
 }
