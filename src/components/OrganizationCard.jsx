@@ -1,8 +1,10 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
 import { RiMapPin2Line } from 'react-icons/ri';
+import { fadeUp } from '../lib/motion';
 
 const OrganizationCard = ({ org }) => (
-  <article className="card flex h-full flex-col gap-4">
+  <Motion.article className="card flex h-full flex-col gap-4" variants={fadeUp}>
     <h4 className="text-lg">{org.name}</h4>
     <p className="text-base text-text-paragraph">{org.description}</p>
 
@@ -32,7 +34,7 @@ const OrganizationCard = ({ org }) => (
       </a>
     )}
     {org.relationship && <p className="mt-auto text-sm text-text-muted">{org.relationship}</p>}
-  </article>
+  </Motion.article>
 );
 
 export default OrganizationCard;

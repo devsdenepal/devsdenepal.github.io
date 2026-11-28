@@ -1,4 +1,5 @@
 import React from "react";
+import { MotionConfig } from "framer-motion";
 import AboutPage from "./pages/About";
 import ProjectListPage from "./pages/ProjectList";
 import TechStackPage from "./pages/TechStack";
@@ -14,7 +15,7 @@ import Layout from "./components/Layout";
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="never">
       <HashRouter>
         <NavBar />
         <Routes>
@@ -28,7 +29,7 @@ function App() {
         </Routes>
         <FooterComponent />
       </HashRouter>
-    </>
+    </MotionConfig>
   )
 }
 

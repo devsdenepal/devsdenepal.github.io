@@ -8,7 +8,6 @@ import identity from '../data/identity.json';
 import experience from '../data/experience.json';
 import education from '../data/education.json';
 import credentials from '../data/credentials.json';
-import Layout from '../components/Layout';
 
 const AboutPage = () => {
   const currentRoles = experience.experiences.filter(
@@ -16,7 +15,7 @@ const AboutPage = () => {
   );
 
   return (
-    <Layout>
+    <>
       <TitleBox heading="About Me" />
 
       <section aria-labelledby="about-intro" className="mb-12">
@@ -54,7 +53,7 @@ const AboutPage = () => {
 
       <EducationTimeline data={education.education} />
       <CredentialsArchive data={credentials.credentials} />
-    </Layout>
+    </>
   );
 };
 

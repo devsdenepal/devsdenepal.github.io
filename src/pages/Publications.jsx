@@ -2,7 +2,7 @@ import React from 'react';
 import publications from '../data/publications.json';
 import PublicationCard from '../components/PublicationCard';
 import ResearchEntry from '../components/ResearchEntry';
-import Layout from '../components/Layout';
+import { StaggerGrid } from '../components/Motion';
 
 const PublicationsPage = () => {
   const featured = publications.publications.filter((publication) => publication.featured);
@@ -13,17 +13,17 @@ const PublicationsPage = () => {
     return (
       <section className="page-section" aria-labelledby={id}>
         <h2 id={id} className="mb-4">{title}</h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <StaggerGrid className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {items.map((publication) => (
             <PublicationCard key={publication.slug} publication={publication} />
           ))}
-        </div>
+        </StaggerGrid>
       </section>
     );
   };
 
   return (
-    <Layout>
+    <>
       <header className="mb-8">
         <h1 className="mb-3">Publications &amp; Research</h1>
         <p className="text-base leading-relaxed text-text-paragraph">
@@ -49,13 +49,13 @@ const PublicationsPage = () => {
           Research entries with methodology, findings, and limitations. Draft work is
           marked separately from published articles.
         </p>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <StaggerGrid className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {publications.research.map((research) => (
             <ResearchEntry key={research.title} research={research} />
           ))}
-        </div>
+        </StaggerGrid>
       </section>
-    </Layout>
+    </>
   );
 };
 

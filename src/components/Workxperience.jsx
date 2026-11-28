@@ -1,7 +1,10 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
+import { StaggerGrid } from './Motion';
+import { fadeUp } from '../lib/motion';
 
 const RoleCard = ({ job }) => (
-  <article className="card">
+  <Motion.article className="card" variants={fadeUp}>
     <h4 className="flex flex-wrap items-center gap-3">
       {job.role}
       {job.status === 'current' && (
@@ -24,7 +27,7 @@ const RoleCard = ({ job }) => (
         ))}
       </ul>
     )}
-  </article>
+  </Motion.article>
 );
 
 const Workexperience = ({ data }) => {
@@ -37,9 +40,11 @@ const Workexperience = ({ data }) => {
     return (
       <section key={sectionId} aria-labelledby={sectionId} className="mb-8">
         <h3 id={sectionId} className="mb-4">{title}</h3>
-        {roles.map((role) => (
-          <RoleCard key={role.role + role.organization} job={role} />
-        ))}
+        <StaggerGrid className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {roles.map((role) => (
+            <RoleCard key={role.role + role.organization} job={role} />
+          ))}
+        </StaggerGrid>
       </section>
     );
   };

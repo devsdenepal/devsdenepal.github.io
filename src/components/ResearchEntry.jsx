@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
+import { fadeUp } from '../lib/motion';
 
 const Section = ({ label, children }) => (
   <div className="mb-4">
@@ -8,7 +10,7 @@ const Section = ({ label, children }) => (
 );
 
 const ResearchEntry = ({ research }) => (
-  <article className="card flex flex-col gap-3">
+  <Motion.article className="card flex flex-col gap-3" variants={fadeUp}>
     <div className="flex flex-wrap items-baseline justify-between gap-2">
       <span className="badge-label border-secondary bg-secondary/10 text-secondary">
         {research.publicationStatus}
@@ -37,7 +39,7 @@ const ResearchEntry = ({ research }) => (
         </ul>
       </div>
     )}
-  </article>
+  </Motion.article>
 );
 
 export default ResearchEntry;

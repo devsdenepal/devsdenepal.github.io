@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
+import { fadeUp } from '../lib/motion';
 
 const typeConfig = {
   individual: { label: 'Individual', style: 'border-primary bg-primary/10 text-primary' },
@@ -9,7 +11,7 @@ const AchievementCard = ({ achievement }) => {
   const config = typeConfig[achievement.type] || typeConfig.individual;
 
   return (
-    <article className="card flex flex-col gap-3">
+    <Motion.article className="card flex flex-col gap-3" variants={fadeUp}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className={`badge-label ${config.style}`}>{config.label}</span>
       </div>
@@ -33,7 +35,7 @@ const AchievementCard = ({ achievement }) => {
         </a>
       )}
       {achievement.note && <p className="text-xs italic text-text-muted">{achievement.note}</p>}
-    </article>
+    </Motion.article>
   );
 };
 

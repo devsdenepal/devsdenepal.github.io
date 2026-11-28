@@ -1,12 +1,16 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
 import data from '/data/data.json';
+import { StaggerGrid } from './Motion';
+import { fadeUp } from '../lib/motion';
 
 const TechStack = () => (
-  <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+  <StaggerGrid className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
     {data.techStack.map((tech) => (
-      <div
+      <Motion.div
         key={tech.name}
         className="flex flex-col items-center gap-2 rounded-lg border border-border bg-panel p-4 text-center transition-colors duration-state ease-enter hover:border-primary-tint"
+        variants={fadeUp}
       >
         <img
           src={tech.image}
@@ -19,9 +23,9 @@ const TechStack = () => (
         <span className="font-mono text-xs text-text-paragraph capitalize">
           {tech.name}
         </span>
-      </div>
+      </Motion.div>
     ))}
-  </div>
+  </StaggerGrid>
 );
 
 export default TechStack;

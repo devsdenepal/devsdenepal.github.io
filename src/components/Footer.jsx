@@ -2,6 +2,8 @@ import logo from '/assets/logo.png';
 import { FaGithub, FaLinkedin, FaArrowUp } from 'react-icons/fa';
 import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
+import { AnimatePresence, motion as Motion } from 'framer-motion';
+import { EASE_ENTER, fadeUp, viewport } from '../lib/motion';
 
 const footerLinks = [
   { name: 'Home', slug: '/' },
@@ -25,7 +27,13 @@ const Footer = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <footer className="border-t border-border bg-surface">
+    <Motion.footer
+      className="border-t border-border bg-surface"
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewport}
+      variants={fadeUp}
+    >
       <div className="mx-auto w-full max-w-6xl px-6 py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <NavLink to="/" aria-label="Go to homepage" className="flex items-center gap-3">
@@ -78,23 +86,26 @@ const Footer = () => {
             ))}
           </ul>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Scroll to top"
-            aria-hidden={!showScroll}
-            inert={!showScroll ? true : undefined}
-            className={`inline-flex h-10 w-10 items-center justify-center self-end rounded-full bg-primary text-primary-dark shadow-md transition-[opacity,transform,background-color] md:self-auto active:scale-[0.97] ${
-              showScroll
-                ? 'ease-enter duration-state translate-y-0 opacity-100 hover:bg-primary-hover'
-                : 'pointer-events-none ease-exit duration-tactile translate-y-1 opacity-0'
-            }`}
-          >
-            <FaArrowUp />
-          </button>
+          <AnimatePresence>
+            {showScroll && (
+              <Motion.button
+                key="scroll-top"
+                type="button"
+                onClick={scrollToTop}
+                aria-label="Scroll to top"
+                className="inline-flex h-10 w-10 items-center justify-center self-end rounded-full bg-primary text-primary-dark shadow-md transition-colors duration-tactile ease-enter hover:bg-primary-hover active:scale-[0.97] md:self-auto"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.2, ease: EASE_ENTER }}
+              >
+                <FaArrowUp />
+              </Motion.button>
+            )}
+          </AnimatePresence>
         </div>
       </div>
-    </footer>
+    </Motion.footer>
   );
 };
 

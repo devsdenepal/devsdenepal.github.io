@@ -1,5 +1,7 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
 import { RiMapPin2Line } from 'react-icons/ri';
+import { fadeUp } from '../lib/motion';
 
 const typeConfig = {
   event_organization: { label: 'Event Organization', style: 'border-primary bg-primary/10 text-primary' },
@@ -19,7 +21,7 @@ const EventCard = ({ event }) => {
     : 'Undated';
 
   return (
-    <article className="card flex flex-col gap-3">
+    <Motion.article className="card flex flex-col gap-3" variants={fadeUp}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className={`badge-label ${config.style}`}>{config.label}</span>
         <time className="text-xs text-text-muted">{date}</time>
@@ -49,7 +51,7 @@ const EventCard = ({ event }) => {
           Organizations: {event.relatedOrganizations.join(', ')}
         </p>
       )}
-    </article>
+    </Motion.article>
   );
 };
 

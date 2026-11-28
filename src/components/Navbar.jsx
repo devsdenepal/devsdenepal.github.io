@@ -1,7 +1,9 @@
 import logo from '/assets/logo.png';
 import { NavLink } from 'react-router-dom';
 import React, { useState } from 'react';
+import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { RiMenuFill, RiCloseLine } from 'react-icons/ri';
+import { EASE_ENTER } from '../lib/motion';
 
 const NavList = [
   { name: 'Home', slug: '/' },
@@ -17,7 +19,12 @@ const NavBar = () => {
   const [show, setShow] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border bg-surface">
+    <Motion.nav
+      className="sticky top-0 z-50 border-b border-border bg-surface"
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: EASE_ENTER }}
+    >
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
         <button
           type="button"
@@ -53,43 +60,46 @@ const NavBar = () => {
         </ul>
       </div>
 
-      <div
-        className={`fixed inset-0 z-[60] flex origin-top flex-col gap-6 bg-surface p-6 transition-[opacity,transform] md:hidden ${
-          show
-            ? 'ease-enter duration-panel translate-y-0 opacity-100'
-            : 'pointer-events-none ease-exit duration-state -translate-y-1 opacity-0'
-        }`}
-        aria-hidden={!show}
-        inert={!show ? true : undefined}
-      >
-        <button
-          type="button"
-          onClick={() => setShow(false)}
-          aria-label="Close menu"
-          className="icon-button self-end"
-        >
-          <RiCloseLine size={24} />
-        </button>
-        <ul className="flex flex-col gap-4">
-          {NavList.map((item) => (
-            <li key={item.slug}>
-              <NavLink
-                to={item.slug}
-                end={item.slug === '/'}
-                onClick={() => setShow(false)}
-                className={({ isActive }) =>
-                  `block font-mono text-lg transition-colors duration-tactile ease-enter ${
-                    isActive ? 'text-primary' : 'text-text-paragraph hover:text-primary'
-                  }`
-                }
-              >
-                {item.name}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </nav>
+      <AnimatePresence>
+        {show && (
+          <Motion.div
+            key="mobile-menu"
+            className="fixed inset-0 z-[60] flex origin-top flex-col gap-6 bg-surface p-6 md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.22, ease: EASE_ENTER }}
+          >
+            <button
+              type="button"
+              onClick={() => setShow(false)}
+              aria-label="Close menu"
+              className="icon-button self-end"
+            >
+              <RiCloseLine size={24} />
+            </button>
+            <ul className="flex flex-col gap-4">
+              {NavList.map((item) => (
+                <li key={item.slug}>
+                  <NavLink
+                    to={item.slug}
+                    end={item.slug === '/'}
+                    onClick={() => setShow(false)}
+                    className={({ isActive }) =>
+                      `block font-mono text-lg transition-colors duration-tactile ease-enter ${
+                        isActive ? 'text-primary' : 'text-text-paragraph hover:text-primary'
+                      }`
+                    }
+                  >
+                    {item.name}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </Motion.div>
+        )}
+      </AnimatePresence>
+    </Motion.nav>
   );
 };
 

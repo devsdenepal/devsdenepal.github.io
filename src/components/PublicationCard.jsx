@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
+import { fadeUp } from '../lib/motion';
 
 const PublicationCard = ({ publication }) => {
   const date = publication.publicationDate
@@ -8,7 +10,7 @@ const PublicationCard = ({ publication }) => {
     : 'Undated';
 
   return (
-    <article className="card flex flex-col gap-3">
+    <Motion.article className="card flex flex-col gap-3" variants={fadeUp}>
       <time className="text-xs text-text-muted">{date}</time>
       <h4 className="text-lg">{publication.title}</h4>
       <p className="text-base text-text-paragraph">{publication.summary}</p>
@@ -25,7 +27,7 @@ const PublicationCard = ({ publication }) => {
         </a>
       </div>
       {publication.note && <p className="text-xs italic text-text-muted">{publication.note}</p>}
-    </article>
+    </Motion.article>
   );
 };
 

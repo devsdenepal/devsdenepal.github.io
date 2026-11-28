@@ -1,7 +1,10 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
+import { StaggerGrid } from './Motion';
+import { fadeUp } from '../lib/motion';
 
 const CredentialCard = ({ credential }) => (
-  <article className="card">
+  <Motion.article className="card" variants={fadeUp}>
     <h4 className="mb-2">{credential.name}</h4>
     <h5 className="mb-2 text-sm text-text-muted">{credential.issuingOrganization}</h5>
     <p className="mb-3 text-base text-text-paragraph">
@@ -25,7 +28,7 @@ const CredentialCard = ({ credential }) => (
       <p className="text-sm text-text-muted">Listed on issuer or platform profile.</p>
     )}
     {credential.note && <p className="mt-2 text-sm italic text-text-muted">{credential.note}</p>}
-  </article>
+  </Motion.article>
 );
 
 const CredentialsArchive = ({ data }) => (
@@ -34,11 +37,11 @@ const CredentialsArchive = ({ data }) => (
     <p className="mb-8 text-base text-text-paragraph">
       Recognitions and certifications across security, cloud, and professional development.
     </p>
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <StaggerGrid className="grid grid-cols-1 gap-6 md:grid-cols-2">
       {data.map((credential) => (
         <CredentialCard key={credential.name} credential={credential} />
       ))}
-    </div>
+    </StaggerGrid>
   </section>
 );
 

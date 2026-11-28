@@ -3,12 +3,12 @@ import achievements from '../data/achievements.json';
 import events from '../data/events.json';
 import AchievementCard from '../components/AchievementCard';
 import EventCard from '../components/EventCard';
-import Layout from '../components/Layout';
+import { StaggerGrid } from '../components/Motion';
 
 const renderGrid = (items, renderItem) => (
-  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+  <StaggerGrid className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
     {items.map(renderItem)}
-  </div>
+  </StaggerGrid>
 );
 
 const AchievementsEventsPage = () => {
@@ -18,7 +18,7 @@ const AchievementsEventsPage = () => {
   const otherEvents = events.events.filter((event) => !event.featured);
 
   return (
-    <Layout>
+    <>
       <header className="mb-8">
         <h1 className="mb-3">Achievements &amp; Events</h1>
         <p className="text-base leading-relaxed text-text-paragraph">
@@ -63,7 +63,7 @@ const AchievementsEventsPage = () => {
           ))}
         </section>
       )}
-    </Layout>
+    </>
   );
 };
 

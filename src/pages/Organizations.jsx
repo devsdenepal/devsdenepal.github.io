@@ -1,10 +1,10 @@
 import React from 'react';
 import organizations from '../data/organizations.json';
 import OrganizationCard from '../components/OrganizationCard';
-import Layout from '../components/Layout';
+import { StaggerGrid } from '../components/Motion';
 
 const OrganizationsPage = () => (
-  <Layout>
+  <>
     <header className="mb-8">
       <h1 className="mb-3">Organizations &amp; Community</h1>
       <p className="text-base leading-relaxed text-text-paragraph">
@@ -16,13 +16,13 @@ const OrganizationsPage = () => (
 
     <section className="page-section" aria-labelledby="organizations-list-heading">
       <h2 id="organizations-list-heading" className="mb-8">Organizations</h2>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <StaggerGrid className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
         {organizations.organizations.map((organization) => (
           <OrganizationCard key={organization.slug} org={organization} />
         ))}
-      </div>
+      </StaggerGrid>
     </section>
-  </Layout>
+  </>
 );
 
 export default OrganizationsPage;

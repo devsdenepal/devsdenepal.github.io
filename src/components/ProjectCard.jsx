@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
+import { fadeUp } from '../lib/motion';
 
 const statusVariant = {
   product: 'border-primary bg-primary/10 text-primary',
@@ -6,7 +8,7 @@ const statusVariant = {
 };
 
 const ProjectCard = ({ project }) => (
-  <article className="card flex flex-col gap-4">
+  <Motion.article className="card flex flex-col gap-4" variants={fadeUp}>
     <div className="flex flex-wrap items-baseline justify-between gap-2">
       <h4 className="text-xl">{project.name}</h4>
       <span className={`badge-label ${statusVariant[project.status] || statusVariant.public}`}>
@@ -33,7 +35,7 @@ const ProjectCard = ({ project }) => (
         Read more →
       </a>
     )}
-  </article>
+  </Motion.article>
 );
 
 export default ProjectCard;

@@ -1,11 +1,6 @@
 import React from 'react';
 import ProjectList from '../components/ProjectList';
-import Layout from '../components/Layout';
 
-const ProjectListPage = () => (
-  <Layout>
-    <ProjectList />
-  </Layout>
-);
+const ProjectListPage = () => <ProjectList />;
 
 export default ProjectListPage;
