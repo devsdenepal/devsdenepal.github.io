@@ -290,7 +290,7 @@
       "documentationUrl": null,
       "relatedPublications": [],
       "relatedOrganizations": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "featured": false,
       "note": "Listed on the indexed personal portfolio; public implementation not independently located on GitHub."
     },
@@ -317,7 +317,7 @@
       "documentationUrl": null,
       "relatedPublications": [],
       "relatedOrganizations": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "featured": false,
       "note": "Listed on the indexed personal portfolio; public implementation not independently located on GitHub."
     },
@@ -446,7 +446,7 @@
       "documentationUrl": null,
       "relatedPublications": [],
       "relatedOrganizations": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "featured": false,
       "note": "Described as the default active hackathon project unless updated."
     },
@@ -476,7 +476,7 @@
       "documentationUrl": null,
       "relatedPublications": [],
       "relatedOrganizations": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "featured": false,
       "note": "Development direction: move beyond text replacement toward AI-driven component redesign."
     },

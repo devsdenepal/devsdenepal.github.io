@@ -36,7 +36,7 @@ const SkipLink = () => (
 );
 
 function colorPrimary() {
-  return '#13B0F5';
+  return 'var(--color-primary)';
 }
 
 export default SkipLink;

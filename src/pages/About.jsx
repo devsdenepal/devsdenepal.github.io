@@ -22,13 +22,13 @@ const AboutPage = () => {
         <TitleBox heading="About Me" />
         <section aria-labelledby="about-intro" className="mb-5">
           <h2 id="about-intro">{identity.fullName}</h2>
-          <p className="text-gradient" style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1rem' }}>
+          <p className="text-accent" style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1rem' }}>
             {identity.headline}
           </p>
           <p className="mt-3" style={{ fontSize: '1.1rem', lineHeight: '1.6' }}>
             {identity.bio}
           </p>
-          <div className="mt-3" style={{ fontSize: '0.95rem', color: '#8a8f98', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div className="mt-3" style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <RiMapPin2Line size={14} style={{ marginTop: '1px' }} />
             {identity.location}
           </div>

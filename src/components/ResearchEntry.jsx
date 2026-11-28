@@ -9,10 +9,10 @@ const ResearchEntry = ({ research }) => {
             fontSize: '0.7rem',
             padding: '0.15rem 0.5rem',
             border: '1px solid',
-            borderColor: '#E70FAA',
+            borderColor: 'var(--color-secondary)',
             borderRadius: '9999px',
-            color: '#E70FAA',
-            background: '#1b0a1a',
+            color: 'var(--color-secondary)',
+            background: 'var(--color-secondary-wash)',
             textTransform: 'uppercase',
             letterSpacing: '0.05rem',
           }}
@@ -24,10 +24,10 @@ const ResearchEntry = ({ research }) => {
             fontSize: '0.7rem',
             padding: '0.15rem 0.5rem',
             border: '1px solid',
-            borderColor: '#13B0F5',
+            borderColor: 'var(--color-primary)',
             borderRadius: '9999px',
-            color: '#13B0F5',
-            background: '#0b1a26',
+            color: 'var(--color-primary)',
+            background: 'var(--color-primary-wash)',
             textTransform: 'uppercase',
             letterSpacing: '0.05rem',
           }}
@@ -35,58 +35,58 @@ const ResearchEntry = ({ research }) => {
           {research.verificationStatus.replace('_', ' ')}
         </span>
       </div>
-      <h4 style={{ margin: 0, fontSize: '1.125rem', color: '#f4f5f7', lineHeight: 1.3 }}>
+      <h4 style={{ margin: 0, fontSize: '1.125rem', color: 'var(--color-ink)', lineHeight: 1.3 }}>
         {research.title}
       </h4>
       <div style={{ marginBottom: '1rem' }}>
-        <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: '#7a7f8a', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
+        <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
           Research question
         </h5>
-        <p style={{ margin: 0, fontSize: '0.9rem', color: '#c4c8d0', lineHeight: 1.55 }}>
+        <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
           {research.researchQuestion}
         </p>
       </div>
       <div style={{ marginBottom: '1rem' }}>
-        <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: '#7a7f8a', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
+        <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
           Summary
         </h5>
-        <p style={{ margin: 0, fontSize: '0.9rem', color: '#c4c8d0', lineHeight: 1.55 }}>
+        <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
           {research.summary}
         </p>
       </div>
       {research.methodology && (
         <div style={{ marginBottom: '1rem' }}>
-          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: '#7a7f8a', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
+          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
             Methodology
           </h5>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: '#c4c8d0', lineHeight: 1.55 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
             {research.methodology}
           </p>
         </div>
       )}
       {research.findings && (
         <div style={{ marginBottom: '1rem' }}>
-          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: '#7a7f8a', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
+          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
             Findings
           </h5>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: '#c4c8d0', lineHeight: 1.55 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
             {research.findings}
           </p>
         </div>
       )}
       {research.limitations && (
         <div style={{ marginBottom: '1rem' }}>
-          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: '#7a7f8a', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
+          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
             Limitations
           </h5>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: '#c4c8d0', lineHeight: 1.55 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
             {research.limitations}
           </p>
         </div>
       )}
       {research.references && research.references.length > 0 && (
         <div style={{ marginBottom: '1rem' }}>
-          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: '#7a7f8a', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
+          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>
             References
           </h5>
           <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
@@ -96,7 +96,7 @@ const ResearchEntry = ({ research }) => {
                   href={ref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#13B0F5', textDecoration: 'none', fontSize: '0.85rem' }}
+                  style={{ color: 'var(--color-primary)', textDecoration: 'none', fontSize: '0.85rem' }}
                 >
                   {ref}
                 </a>

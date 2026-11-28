@@ -30,20 +30,20 @@ const Home = () => {
             <h1 id="home-heading">
               {identity.fullName}
             </h1>
-            <p className="text-gradient" style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1.5rem' }}>
+            <p className="text-accent" style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1.5rem' }}>
               {identity.headline}
             </p>
             <p className="mt-3" style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '2rem' }}>
               {identity.bio}
             </p>
-            <div className="mt-4 d-flex gap-3 align-items-center" style={{ fontSize: '0.95rem', color: '#8a8f98', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div className="mt-4 d-flex gap-3 align-items-center" style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <RiMapPin2Line size={14} style={{ marginTop: '1px' }} />
               {identity.location}
               <a
                 href={identity.canonicalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: '#13B0F5', textDecoration: 'none' }}
+                style={{ color: 'var(--color-primary)', textDecoration: 'none' }}
               >
                 → {new URL(identity.canonicalUrl).hostname}
               </a>

@@ -1,2 +1,2 @@
-@import './variables';
-@import './mixin';
+@forward 'variables';
+@forward 'mixin';

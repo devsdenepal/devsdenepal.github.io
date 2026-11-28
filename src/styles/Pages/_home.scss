@@ -1,11 +1,10 @@
+@use '../Abstract/variables' as *;
 // ============================================================================
 // Home page styles — devsdenepal.github.io
 // ============================================================================
 
-.text-gradient {
-  background: linear-gradient(90deg, color(primary, base) 0%, color(secondary, base) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.text-accent {
+  color: color(primary, base);
   text-decoration: none;
   font-weight: $font-semi-bold;
 }

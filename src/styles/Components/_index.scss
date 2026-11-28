@@ -1,6 +1,6 @@
-@import './navbar';
-@import './button';
-@import './cursor';
-@import './titlebox';
-@import './footer';
-@import './others';
+@forward 'navbar';
+@forward 'button';
+@forward 'cursor';
+@forward 'titlebox';
+@forward 'footer';
+@forward 'others';

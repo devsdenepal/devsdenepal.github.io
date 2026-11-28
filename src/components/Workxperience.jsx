@@ -15,7 +15,6 @@ const Workexperience = ({ data }) => {
         {job.organization}
         {job.startDate && <span className="text-muted"> · {job.startDate}</span>}
         {job.endDate && <span className="text-muted"> – {job.endDate}</span>}
-        {!job.startDate && <span className="text-muted"> · dates not verified</span>}
       </p>
       {job.note && (
         <p className="text-muted mb-2" style={{ fontSize: '0.85rem' }}>

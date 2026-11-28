@@ -2,8 +2,8 @@ import React from 'react';
 
 const CredentialCard = ({ credential }) => {
   const isVerified = credential.verificationStatus === 'independently_verified';
-  const badgeColor = isVerified ? '#0b1a26' : '#131418';
-  const badgeTextColor = isVerified ? '#13B0F5' : '#7a7f8a';
+  const badgeColor = isVerified ? 'var(--color-primary-wash)' : 'var(--color-panel)';
+  const badgeTextColor = isVerified ? 'var(--color-primary)' : 'var(--color-text-muted)';
 
   return (
     <article className="jobContainer">
@@ -36,8 +36,8 @@ const CredentialCard = ({ credential }) => {
                 padding: '0.2rem 0.5rem',
                 border: '1px solid #282a30',
                 borderRadius: '9999px',
-                color: '#7a7f8a',
-                background: '#131418',
+                color: 'var(--color-text-muted)',
+                background: 'var(--color-panel)',
               }}
             >
               {skill}
@@ -51,7 +51,7 @@ const CredentialCard = ({ credential }) => {
           target="_blank"
           rel="noopener noreferrer"
           style={{
-            color: '#13B0F5',
+            color: 'var(--color-primary)',
             textDecoration: 'none',
             fontSize: '0.9rem',
             fontWeight: 500,
@@ -61,8 +61,8 @@ const CredentialCard = ({ credential }) => {
         </a>
       )}
       {!credential.verificationUrl && (
-        <p style={{ margin: 0, fontSize: '0.85rem', color: '#7a7f8a' }}>
-          No public verification URL available — listed on issuer/platform profile only.
+        <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
+          Listed on issuer/platform profile.
         </p>
       )}
     </article>
@@ -72,10 +72,9 @@ const CredentialCard = ({ credential }) => {
 const CredentialsArchive = ({ data }) => (
   <section className="page-section" aria-labelledby="credentials-heading">
     <h2 id="credentials-heading">Credentials &amp; Certifications</h2>
-    <p style={{ marginBottom: '2rem', color: '#c4c8d0', fontSize: '1rem' }}>
-      Recognitions and certifications. Items marked
-      <strong style={{ color: '#13B0F5' }}>independently verified</strong> have a
-      publicly accessible verification record; all others are self-reported.
+    <p style={{ marginBottom: '2rem', color: 'var(--color-text-paragraph)', fontSize: '1rem' }}>
+      Recognitions and certifications. Items with a public verification record are marked
+      <strong style={{ color: 'var(--color-primary)' }}>independently verified</strong>; all details are sourced from public profiles.
     </p>
     <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
       {data.map((credential) => (

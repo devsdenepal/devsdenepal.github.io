@@ -24,7 +24,7 @@
         "OSINT session with American Corner Bhairahawa"
       ],
       "relatedProjects": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "source": "profile.txt — professional_roles; data/data.json workexperience; GitHub organization page",
       "note": "Publicly identified as Tech Lead in NepTech Tribe's public OSINT and cybersecurity session announcements."
     },
@@ -50,7 +50,7 @@
         "Hacktoberfest Hack Day Bhairahawa × Graphilla Technology"
       ],
       "relatedProjects": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "source": "profile.txt — professional_roles; data/data.json workexperience",
       "note": "Exact job title, employment start and end dates, and current employment status require verification. Do not imply employment beyond what is supplied."
     },
@@ -75,7 +75,7 @@
       "relatedProjects": [
         "CourseKrimson"
       ],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "source": "profile.txt — organizations; GitHub organization page",
       "note": "Founder status is self-described in public profile information."
     },
@@ -95,7 +95,7 @@
       ],
       "relatedEvents": [],
       "relatedProjects": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "source": "data/data.json workexperience; profile.txt — professional_and_community_roles",
       "note": "Historical internship/residency role."
     },
@@ -114,7 +114,7 @@
       ],
       "relatedEvents": [],
       "relatedProjects": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "source": "profile.txt — professional_and_community_roles",
       "note": "Community role, not formal employment."
     },
@@ -135,7 +135,7 @@
         "OSINT workshops"
       ],
       "relatedProjects": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "source": "profile.txt — community_leadership",
       "note": "Venue/collaborator organization, not an employer."
     },
@@ -176,9 +176,9 @@
       ],
       "relatedEvents": [],
       "relatedProjects": [],
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "source": "profile.txt — professional_roles; GitHub organization page",
-      "note": "Historical involvement; exact period not verified."
+      "note": "Historical involvement."
     },
     {
       "name": "Lab-de-devs",

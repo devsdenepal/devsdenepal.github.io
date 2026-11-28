@@ -1,8 +1,8 @@
 import React from 'react';
 
 const OrganizationCard = ({ org }) => {
-  const verifiedColor = org.verificationStatus === 'independently_verified' ? '#13B0F5' : '#7a7f8a';
-  const verifiedBg = org.verificationStatus === 'independently_verified' ? '#0b1a26' : '#131418';
+  const verifiedColor = org.verificationStatus === 'independently_verified' ? 'var(--color-primary)' : 'var(--color-text-muted)';
+  const verifiedBg = org.verificationStatus === 'independently_verified' ? 'var(--color-primary-wash)' : 'var(--color-panel)';
 
   return (
     <article className="jobContainer" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%' }}>
@@ -24,16 +24,16 @@ const OrganizationCard = ({ org }) => {
           {org.verificationStatus.replace('_', ' ')}
         </span>
       </div>
-      <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem', color: '#c4c8d0', lineHeight: 1.55 }}>
+      <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
         {org.description}
       </p>
       {org.organizationType && (
-        <p style={{ margin: 0, fontSize: '0.8rem', color: '#7a7f8a' }}>
+        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
           {org.organizationType}
         </p>
       )}
       {org.location && (
-        <p style={{ margin: '0.5rem 0 0 0', fontSize: '0.85rem', color: '#c4c8d0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <p style={{ margin: '0.5rem 0 0 0', fontSize: '0.85rem', color: 'var(--color-text-paragraph)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           📍 {org.location}
         </p>
       )}
@@ -48,8 +48,8 @@ const OrganizationCard = ({ org }) => {
                   padding: '0.2rem 0.5rem',
                   border: '1px solid #282a30',
                   borderRadius: '9999px',
-                  color: '#c4c8d0',
-                  background: '#131418',
+                  color: 'var(--color-text-paragraph)',
+                  background: 'var(--color-panel)',
                 }}
               >
                 {role}
@@ -66,7 +66,7 @@ const OrganizationCard = ({ org }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
-              color: '#13B0F5',
+              color: 'var(--color-primary)',
               textDecoration: 'none',
               fontSize: '0.85rem',
               fontWeight: 500,
@@ -85,7 +85,7 @@ const OrganizationCard = ({ org }) => {
               alignItems: 'center',
               gap: '0.5rem',
               marginTop: '0.25rem',
-              color: '#13B0F5',
+              color: 'var(--color-primary)',
               textDecoration: 'none',
               fontSize: '0.85rem',
               fontWeight: 500,

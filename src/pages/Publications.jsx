@@ -27,9 +27,19 @@ const PublicationsPage = () => {
     <Layout>
       <Container>
         <h1 style={{ marginBottom: '0.5rem' }}>Publications &amp; Research</h1>
-        <p style={{ marginBottom: '2rem', color: '#c4c8d0', fontSize: '1rem', lineHeight: 1.55 }}>
+        <p style={{ marginBottom: '1rem', color: 'var(--color-text-paragraph)', fontSize: '1rem', lineHeight: 1.55 }}>
           A structured archive of technical writing, OSINT research, cybersecurity articles, and educational material.
-          Original source links and dates are preserved where verified.
+          The full writing archive is published on Medium.
+        </p>
+        <p style={{ marginBottom: '2rem', fontSize: '1rem' }}>
+          <a
+            href={publications.authorProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: 500 }}
+          >
+            Read all articles on Medium →
+          </a>
         </p>
 
         {renderSection('Featured', featured)}
@@ -37,7 +47,7 @@ const PublicationsPage = () => {
 
         <section className="page-section" aria-labelledby="research-heading">
           <h2 id="research-heading">Research Archive</h2>
-          <p style={{ marginBottom: '1.5rem', color: '#c4c8d0', fontSize: '1rem', lineHeight: 1.55 }}>
+          <p style={{ marginBottom: '1.5rem', color: 'var(--color-text-paragraph)', fontSize: '1rem', lineHeight: 1.55 }}>
             Dedicated research entries with methodology, findings, and limitations. Unpublished or in-progress research
             is clearly distinguished from published work.
           </p>

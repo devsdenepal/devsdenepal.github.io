@@ -4,14 +4,14 @@ import React from 'react';
 // rather than a generic thumbnail-first grid.
 const ProjectCard = ({ project }) => {
   const statusVariant = {
-    public: { label: 'Public', color: '#13B0F5', bg: '#0b1a26' },
-    described: { label: 'Described', color: '#13B0F5', bg: '#0b1a26' },
-    listed: { label: 'Listed', color: '#7a7f8a', bg: '#131418' },
-    under_development: { label: 'Under development', color: '#E70FAA', bg: '#1b0a1a' },
-    prototype: { label: 'Prototype', color: '#E70FAA', bg: '#1b0a1a' },
-    experimental: { label: 'Experimental', color: '#7a7f8a', bg: '#131418' },
-    archived: { label: 'Archived', color: '#7a7f8a', bg: '#131418' },
-    product: { label: 'Product', color: '#13B0F5', bg: '#0b1a26' },
+    public: { label: 'Public', color: 'var(--color-primary)', bg: 'var(--color-primary-wash)' },
+    described: { label: 'Described', color: 'var(--color-primary)', bg: 'var(--color-primary-wash)' },
+    listed: { label: 'Listed', color: 'var(--color-text-muted)', bg: 'var(--color-panel)' },
+    under_development: { label: 'Under development', color: 'var(--color-secondary)', bg: 'var(--color-secondary-wash)' },
+    prototype: { label: 'Prototype', color: 'var(--color-secondary)', bg: 'var(--color-secondary-wash)' },
+    experimental: { label: 'Experimental', color: 'var(--color-text-muted)', bg: 'var(--color-panel)' },
+    archived: { label: 'Archived', color: 'var(--color-text-muted)', bg: 'var(--color-panel)' },
+    product: { label: 'Product', color: 'var(--color-primary)', bg: 'var(--color-primary-wash)' },
   };
 
   const variant = statusVariant[project.status] || statusVariant.listed;
@@ -37,11 +37,11 @@ const ProjectCard = ({ project }) => {
           {variant.label}
         </span>
       </div>
-      <p style={{ margin: 0, fontSize: '0.95rem', color: '#c4c8d0', lineHeight: 1.55 }}>
+      <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
         {project.shortDescription}
       </p>
       {project.note && (
-        <p style={{ margin: 0, fontSize: '0.8rem', color: '#7a7f8a', fontStyle: 'italic' }}>
+        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--color-text-muted)', fontStyle: 'italic' }}>
           {project.note}
         </p>
       )}
@@ -54,8 +54,8 @@ const ProjectCard = ({ project }) => {
               padding: '0.2rem 0.5rem',
               border: '1px solid #282a30',
               borderRadius: '9999px',
-              color: '#c4c8d0',
-              background: '#131418',
+              color: 'var(--color-text-paragraph)',
+              background: 'var(--color-panel)',
             }}
           >
             {tech}
@@ -72,7 +72,7 @@ const ProjectCard = ({ project }) => {
             alignItems: 'center',
             gap: '0.5rem',
             marginTop: '0.75rem',
-            color: '#13B0F5',
+            color: 'var(--color-primary)',
             textDecoration: 'none',
             fontSize: '0.85rem',
             fontWeight: 500,

@@ -3,6 +3,8 @@
 // Single source of truth for colors, typography, spacing, and motion.
 // ============================================================================
 
+@use 'sass:map';
+
 // ----------------------------------------------------------------------------
 // Color palette (dark theme)
 // ----------------------------------------------------------------------------
@@ -38,10 +40,40 @@ $colors: (
 
 @function color($color-name, $color-variant: null) {
   @if $color-variant != null {
-    @return map-get(map-get($colors, $color-name), $color-variant);
+    @return map.get(map.get($colors, $color-name), $color-variant);
   } @else {
-    @return map-get($colors, $color-name);
+    @return map.get($colors, $color-name);
   }
+}
+
+// ----------------------------------------------------------------------------
+// CSS custom properties — shared by SCSS and JSX inline styles.
+// Inline styles reference these variables instead of hard-coded hex values so
+// text/background pairs cannot drift apart.
+// ----------------------------------------------------------------------------
+:root {
+  --color-ink: #{color(ink)};
+  --color-surface: #{color(surface)};
+  --color-panel: #{color(panel)};
+  --color-border: #{color(border)};
+  --color-text-heading: #{color(text-heading)};
+  --color-text-paragraph: #{color(text-paragraph)};
+  --color-text-muted: #{color(text-muted)};
+  --color-primary: #{color(primary, base)};
+  --color-primary-tint: #{color(primary, tint)};
+  --color-primary-dark: #{color(primary, dark)};
+  --color-primary-hover: #{color(primary, hover)};
+  --color-secondary: #{color(secondary, base)};
+  --color-secondary-tint: #{color(secondary, tint)};
+  --color-secondary-dark: #{color(secondary, dark)};
+  --color-secondary-hover: #{color(secondary, hover)};
+  --color-focus-ring: #{color(focus-ring)};
+
+  // Badge surface palettes (kept alongside their matching foregrounds)
+  --color-primary-wash: #0b1a26;
+  --color-secondary-wash: #1b0a1a;
+  --color-tint-wash: #0c1a2a;
+  --color-tint-text: #8ab4f8;
 }
 
 // ----------------------------------------------------------------------------
@@ -109,7 +141,7 @@ $spacing: (
 );
 
 @function space($key) {
-  @return map-get($spacing, $key);
+  @return map.get($spacing, $key);
 }
 
 // ----------------------------------------------------------------------------
@@ -125,23 +157,15 @@ $breakpoints: (
 );
 
 @mixin media($breakpoint) {
-  $value: map-get($breakpoints, $breakpoint);
+  $value: map.get($breakpoints, $breakpoint);
   @media (min-width: $value) {
     @content;
   }
 }
 
 @mixin media-max($breakpoint) {
-  $value: map-get($breakpoints, $breakpoint);
+  $value: map.get($breakpoints, $breakpoint);
   @media (max-width: $value) {
-    @content;
-  }
-}
-
-// Backwards-compatible mixin used by existing components
-@mixin responsive-for($size) {
-  $value: map-get($breakpoints, $size);
-  @media all and (max-width: $value) {
     @content;
   }
 }
@@ -196,7 +220,7 @@ $zindex: (
 );
 
 @function z($name) {
-  @return map-get($zindex, $name);
+  @return map.get($zindex, $name);
 }
 
 // Legacy font-size aliases for backwards compatibility with existing components

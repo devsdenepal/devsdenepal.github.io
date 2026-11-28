@@ -1,9 +1,4 @@
-*{
-     font-family: "Open Sans", sans-serif;
-   
-}
-
-@import './Abstract/index';
-@import './Base/index';
-@import './Components/index';
-@import './Pages/index';
+@use './Abstract/index' as abstract;
+@use './Base/index' as base;
+@use './Components/index' as components;
+@use './Pages/index' as pages;

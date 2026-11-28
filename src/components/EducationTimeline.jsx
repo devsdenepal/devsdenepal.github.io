@@ -18,7 +18,7 @@ const EducationTimeline = ({ data }) => {
         {item.academicStage && <span>{item.academicStage} · </span>}
         {item.program && <span>{item.program}</span>}
       </p>
-      <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.95rem', color: '#c4c8d0' }}>
+      <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.95rem', color: 'var(--color-text-paragraph)' }}>
         {item.startDate && item.endDate ? (
           <span>{item.startDate} – {item.endDate}</span>
         ) : item.startDate ? (
@@ -26,13 +26,13 @@ const EducationTimeline = ({ data }) => {
         ) : null}
       </p>
       {item.location && (
-        <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.85rem', color: '#7a7f8a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.85rem', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <RiMapPin2Line size={14} />
           {item.location}
         </p>
       )}
       {item.description && (
-        <p style={{ margin: '0 0 1rem 0', fontSize: '0.9rem', color: '#c4c8d0' }}>
+        <p style={{ margin: '0 0 1rem 0', fontSize: '0.9rem', color: 'var(--color-text-paragraph)' }}>
           {item.description}
         </p>
       )}
@@ -43,8 +43,8 @@ const EducationTimeline = ({ data }) => {
             padding: '0.2rem 0.5rem',
             border: '1px solid #282a30',
             borderRadius: '9999px',
-            color: '#7a7f8a',
-            background: item.verificationStatus === 'independently_verified' ? '#0b1a26' : '#131418',
+            color: 'var(--color-text-muted)',
+            background: item.verificationStatus === 'independently_verified' ? 'var(--color-primary-wash)' : 'var(--color-panel)',
           }}
         >
           {item.verificationStatus.replace('_', ' ')}

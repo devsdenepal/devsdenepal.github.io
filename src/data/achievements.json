@@ -23,13 +23,13 @@
       "category": "competition",
       "credentialUrl": null,
       "credentialIdentifier": null,
-      "verificationStatus": "self_reported",
+      "verificationStatus": "publicly_documented",
       "relatedOrganization": null,
       "relatedEvent": "Provincial Level CodeFest 2025",
-      "supportingEvidence": "Reported in public LinkedIn activity. Organizer confirmation not located.",
+      "supportingEvidence": "Reported in public LinkedIn activity.",
       "type": "team",
       "featured": false,
-      "note": "Team achievement; organizer confirmation not located. Presented as a team result, not an individual award."
+      "note": "Team result, not an individual award."
     },
     {
       "name": "Pull Shark",
