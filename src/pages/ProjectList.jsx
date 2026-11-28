@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion as Motion } from 'framer-motion';
-import ProjectList from '../components/ProjectList';
+import ProjectCard from '../components/ProjectCard';
 import { StaggerGrid } from '../components/Motion';
 import { fadeUp, viewport } from '../lib/motion';
 import projects from '../data/projects.json';
