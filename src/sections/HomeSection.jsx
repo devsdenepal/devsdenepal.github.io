@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react'; // eslint-disable-line no-unused-vars
+import { motion } from 'motion/react';
 import { NavLink } from 'react-router-dom';
 import { gsap, ScrollTrigger, SplitText } from '../lib/gsap.js';
 import Magnetic from '../components/fx/Magnetic';
@@ -16,7 +16,6 @@ export default function HomeSection() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    // Ensure content is visible before JS; only hide after fonts load
     document.fonts.ready.then(() => {
       setReady(true);
     });
@@ -31,16 +30,17 @@ export default function HomeSection() {
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // SplitText reveal for name
+    // SplitText reveal for name - words then chars, no mid-word break
     const nameEl = nameRef.current;
     if (nameEl && !prefersReduced) {
-      const split = new SplitText(nameEl, { type: 'chars' });
+      const split = new SplitText(nameEl, { type: 'words,chars' });
+      gsap.set(split.words, { display: 'inline-block', whiteSpace: 'nowrap' });
       gsap.set(split.chars, { opacity: 0, y: '100%', transformOrigin: '0% 100%' });
       gsap.to(split.chars, {
         opacity: 1,
         y: 0,
         duration: 0.8,
-        stagger: 0.04,
+        stagger: 0.03,
         ease: 'power3.out',
       });
     }
@@ -113,16 +113,24 @@ export default function HomeSection() {
   return (
     <section
       id="home"
-      className="page-section relative min-h-screen flex items-center justify-center px-6 pt-20"
+      className="page-section relative min-h-screen flex flex-col px-6 pt-20"
       style={{ backgroundColor: 'var(--color-bg)' }}
     >
-        <div className="max-w-6xl mx-auto w-full grid items-center gap-10 lg:grid-cols-2">
-          <div className="flex flex-col items-start z-10">
+      <div className="max-w-6xl mx-auto w-full z-10">
+        {/* Desktop: 2-column grid | Mobile: single column */}
+        <div
+          className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12"
+        >
+          <div className="flex flex-col items-start lg:items-start">
             <span className="section-label">Hello, I'm</span>
             <h1
               ref={nameRef}
               id="home-heading"
               className="mb-4 font-bold tracking-tighter"
+              style={{
+                fontSize: 'clamp(3rem, 8vw, 7.5rem)',
+                lineHeight: 0.95,
+              }}
             >
               {identity.fullName}
             </h1>
@@ -133,12 +141,11 @@ export default function HomeSection() {
               {identity.headline}
             </p>
             <p className="mt-4 text-lg leading-relaxed text-text-muted">
-              {/* TODO: review this sentence. It should read as "I build [what] for [whom]". */}
               I build AI design tools and OSINT tooling for creatives and researchers.
             </p>
             <div ref={buttonsRef} className="mt-6 flex flex-wrap gap-3">
               <Magnetic>
-                <NavLink to="/work" className="btn-primary">
+                <NavLink to="/#work" className="btn-primary">
                   View work
                 </NavLink>
               </Magnetic>
@@ -150,7 +157,7 @@ export default function HomeSection() {
               >
                 Resume
               </a>
-              <NavLink to="/contact" className="btn-secondary">
+              <NavLink to="/#contact" className="btn-secondary">
                 Contact
               </NavLink>
             </div>
@@ -158,7 +165,7 @@ export default function HomeSection() {
 
           <div className="flex justify-center z-10">
             <div className="relative w-full max-w-[400px]">
-              <div className="absolute inset-0 border-[2px] border-accent/30 rounded-full animate-[spin_10s_linear_infinite]" />
+              <div className="absolute inset-0 border-[2px] border-accent rounded-full" />
               <img
                 ref={photoRef}
                 src="/assets/img.png"
@@ -168,21 +175,14 @@ export default function HomeSection() {
                 height={400}
                 loading="lazy"
               />
-              <div className="absolute -right-4 -bottom-4 flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1">
-                <span className="text-xs font-mono text-accent">OSINT</span>
-                <span className="text-xs font-mono text-accent">·</span>
-                <span className="text-xs font-mono text-accent">AI</span>
-                <span className="text-xs font-mono text-accent">·</span>
-                <span className="text-xs font-mono text-accent">SECURITY</span>
-              </div>
             </div>
           </div>
         </div>
 
-        {/* Stat row */}
-        <div ref={statRef} className="mt-12 flex flex-wrap justify-between items-end w-full border-t border-border pt-8">
+        {/* Stat row - below both columns, full width */}
+        <div ref={statRef} className="mt-12 w-full border-t border-border pt-8 flex flex-wrap justify-between items-end">
           {stats.map((stat, i) => (
-            <div key={i} className="text-center md:text-left">
+            <div key={i} className="text-center md:text-left mb-4 md:mb-0">
               <span data-stat={stat.value} className="text-2xl md:text-3xl font-mono font-bold text-accent">
                 0
               </span>
@@ -190,9 +190,11 @@ export default function HomeSection() {
             </div>
           ))}
         </div>
+      </div>
 
-        {/* Scroll hint */}
-        <div className="mt-8 flex items-center gap-2">
+      {/* Scroll hint - centered at bottom of hero */}
+      <div className="mt-8 flex justify-center items-end">
+        <div className="flex items-center gap-2">
           <span className="text-xs font-mono text-text-muted uppercase tracking-wider">Scroll down</span>
           <motion.div
             animate={{ y: [0, 6, 0] }}
@@ -200,6 +202,7 @@ export default function HomeSection() {
             className="w-1 h-3 bg-accent rounded-full"
           />
         </div>
-      </section>
+      </div>
+    </section>
   );
 }

@@ -1,22 +1,43 @@
 import logo from '/assets/logo.png';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react'; // eslint-disable-line no-unused-vars
 import { RiMenuFill, RiCloseLine } from 'react-icons/ri';
+import { scrollTo } from '../lib/smoothScroll.js';
 
 const NavList = [
-  { name: 'Work', slug: '/work' },
+  { name: 'Work', slug: '/#work' },
   { name: 'Writing', slug: '/writing' },
-  { name: 'About', slug: '/about' },
-  { name: 'Contact', slug: '/contact' },
+  { name: 'About', slug: '/#about' },
+  { name: 'Contact', slug: '/#contact' },
 ];
 
-const NavBar = ({ onScrollTo }) => {
+const NavBar = () => {
   const [show, setShow] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const handleNavClick = (slug) => {
+  const handleNavClick = (slug, e) => {
+    e.preventDefault();
     setShow(false);
-    if (onScrollTo) onScrollTo(slug);
+    const isHome = location.pathname === '/';
+    if (isHome) {
+      scrollTo(slug, { immediate: false });
+    } else {
+      navigate('/');
+      // Scroll to hash after mount
+      const handleScroll = () => {
+        const hash = slug.startsWith('/') ? slug.slice(1) : slug;
+        if (hash) {
+          const el = document.getElementById(hash);
+          if (el) {
+            scrollTo(`#${hash}`, { immediate: false });
+          }
+        }
+      };
+      window.addEventListener('load', handleScroll, { once: true });
+      setTimeout(handleScroll, 500);
+    }
   };
 
   return (
@@ -49,7 +70,7 @@ const NavBar = ({ onScrollTo }) => {
               <NavLink
                 to={item.slug}
                 end={item.slug === '/'}
-                onClick={() => handleNavClick(item.slug)}
+                onClick={(e) => handleNavClick(item.slug, e)}
                 className={({ isActive }) =>
                   `font-mono text-sm transition-colors ${
                     isActive ? 'text-accent' : 'text-text-paragraph hover:text-accent'
@@ -97,7 +118,7 @@ const NavBar = ({ onScrollTo }) => {
                   <NavLink
                     to={item.slug}
                     end={item.slug === '/'}
-                    onClick={() => handleNavClick(item.slug)}
+                    onClick={(e) => handleNavClick(item.slug, e)}
                     className={({ isActive }) =>
                       `block font-mono text-lg transition-colors ${
                         isActive ? 'text-accent' : 'text-text-paragraph hover:text-accent'
