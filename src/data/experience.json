@@ -114,24 +114,10 @@
       "endDate": null,
       "responsibilities": [
         "Launched the Shadow Cipher CLI tool under the Krimson Squad GitHub organization.",
-        "Collaborated with TechnologyMedia and Zeroday Exploit on Krimson Squad projects."
+        "Collaborated with TechnologyMedia on Krimson Squad projects."
       ],
       "relatedProjects": [],
       "externalReferences": []
-    },
-    {
-      "role": "Moderator and Community Manager",
-      "organization": "0d4y3xploit (Zeroday Exploit)",
-      "involvementType": "community",
-      "status": "historical",
-      "startDate": "2023",
-      "endDate": null,
-      "responsibilities": [
-        "Moderated community channels and managed community operations."
-      ],
-      "relatedProjects": [],
-      "externalReferences": [],
-      "source": "LinkedIn year-in-review (2023)"
     }
   ]
 }

@@ -12,6 +12,7 @@ import education from '../data/education.json';
 import credentials from '../data/credentials.json';
 import achievements from '../data/achievements.json';
 import events from '../data/events.json';
+import projects from '../data/projects.json';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 const AboutPage = () => {
@@ -32,14 +33,43 @@ const AboutPage = () => {
     });
   });
 
-  // Group skills by type (not by project category).
+  // Group skills by type, built from technologies used in projects.json.
+  const allTechs = new Set();
+  projects.projects.forEach((project) => {
+    (project.technologies || []).forEach((tech) => allTechs.add(tech));
+  });
+
+  const categoryMap = {
+    Languages: ['Python', 'JavaScript', 'Bash', 'Shell'],
+    Backend: ['FastAPI', 'SQLite', 'Asyncio', 'Uvicorn', 'Generative AI APIs', 'Design DSL', 'AI-guided search'],
+    Frontend: ['Fabric.js', 'React Flow'],
+    'Security/OSINT': ['DNS', 'DoH', 'ADB', 'Networking', 'Payload generation'],
+  };
+
   const skillGroups = [
-    { name: 'Languages', techs: ['Python', 'JavaScript', 'Bash'] },
-    { name: 'Backend', techs: ['FastAPI', 'SQLite', 'Asyncio'] },
-    { name: 'Frontend', techs: ['React', 'Fabric.js'] },
-    { name: 'Security/OSINT', techs: ['DNS/DoH', 'ADB', 'OSINT methods'] },
+    { name: 'Languages', techs: [] },
+    { name: 'Backend', techs: [] },
+    { name: 'Frontend', techs: [] },
+    { name: 'Security/OSINT', techs: [] },
     { name: 'Tools', techs: [] },
   ];
+
+  allTechs.forEach((tech) => {
+    let placed = false;
+    for (const group of skillGroups) {
+      const expected = categoryMap[group.name];
+      if (expected && expected.includes(tech)) {
+        group.techs.push(tech);
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) {
+      skillGroups.find((g) => g.name === 'Tools').techs.push(tech);
+    }
+  });
+
+  skillGroups.forEach((g) => g.techs.sort());
 
   const featuredAchievements = achievements.achievements.filter(
     (a) => a.featured

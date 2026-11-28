@@ -5,7 +5,6 @@ import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 // Articles to keep reachable via Medium only (not featured on this page).
 const HIDDEN_ARTICLE_TITLES = new Set([
-  'Hunt Down Your Colleagues with OSINT',
   'Disappear from Social Life Using This Bash Script',
   'Brute Forcing Web Logins Anonymously: Xupa-Rustam',
 ]);

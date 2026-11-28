@@ -157,27 +157,6 @@
       "note": "Credential independently verifiable via Certopus."
     },
     {
-      "name": "0d4y3xploit (Zeroday Exploit)",
-      "slug": "zeroday-exploit",
-      "description": "Organization associated with technology content creation and moderation.",
-      "organizationType": "organization",
-      "website": null,
-      "socialLinks": {
-        "github": "https://github.com/0d4y3xploit"
-      },
-      "logo": null,
-      "location": null,
-      "relationship": "Moderator and Community Manager from 2023, alongside technology content creation.",
-      "relatedRoles": [
-        "Moderator",
-        "Community Manager",
-        "Technology Content Creator"
-      ],
-      "relatedEvents": [],
-      "relatedProjects": [],
-      "source": "profile.txt (professional_roles; GitHub organization page)"
-    },
-    {
       "name": "Lab-de-devs",
       "slug": "lab-de-devs",
       "description": "GitHub organization associated with devsdenepal.",
