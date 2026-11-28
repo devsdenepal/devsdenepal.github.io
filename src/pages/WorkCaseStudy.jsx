@@ -63,6 +63,17 @@ const WorkCaseStudy = () => {
             </div>
           )}
 
+          {project.process && project.process.length > 0 && (
+            <div className="mb-6">
+              <h3 className="mb-3 font-medium">Process</h3>
+              <ul className="list-disc list-inside space-y-2 text-base text-text-paragraph">
+                {project.process.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="mb-6 flex flex-wrap gap-4">
             {project.links?.repo && (
               <a href={project.links.repo} target="_blank" rel="noopener noreferrer" className="link-arrow">

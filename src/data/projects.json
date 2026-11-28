@@ -51,6 +51,14 @@
           "why": "It provides built-in drag/resize/rotate, layer management, and undo/redo for editable design objects."
         }
       ],
+      "process": [
+        "Researched existing AI design tools and found they all output flattened images.",
+        "Designed an editable design JSON structure as the core data model.",
+        "Built the canvas engine with Fabric.js for drag, resize, and rotate interactions.",
+        "Added prompt-to-design generation using generative AI APIs.",
+        "Implemented layer management, undo/redo, and structured design validation.",
+        "Shipped and demoed at Frogtoberfest 2026, placing Top 5 finalist."
+      ],
       "outcome": "Top 5 finalist at Frogtoberfest 2026",
       "links": {
         "repo": "https://github.com/devsdenepal/Oovi",
