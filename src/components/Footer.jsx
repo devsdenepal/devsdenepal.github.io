@@ -23,6 +23,7 @@ const Footer = () => {
     { name: 'Tech Stack', slug: '/tech-stack' },
     { name: 'Projects', slug: '/projects' },
     { name: 'Organizations', slug: '/organizations' },
+    { name: 'Publications', slug: '/publications' },
   ];
 
   return (

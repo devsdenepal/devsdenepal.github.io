@@ -1,0 +1,139 @@
+{
+  "publications": [
+    {
+      "title": "Applied Framework for Modular and Ethical Open-Source Intelligence Research — Project Arjuna",
+      "slug": "project-arjuna-osint-framework",
+      "summary": "A modular and ethical framework for open-source intelligence research, centralizing information discovery, collection, verification, and contextual analysis.",
+      "contentType": "article",
+      "topic": "OSINT",
+      "publicationDate": "2025-10-27",
+      "originalUrl": "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf",
+      "platform": "LinkedIn",
+      "featuredImage": null,
+      "relatedProjects": ["project-arjuna"],
+      "relatedTechnologies": ["SQLite", "Python", "AI-guided search"],
+      "relatedOrganizations": [],
+      "author": "Dev Gautam Kumar",
+      "verificationStatus": "publicly_documented",
+      "featured": true
+    },
+    {
+      "title": "Who Can See Your DNS Queries Even Over HTTPS?",
+      "slug": "dns-queries-over-https",
+      "summary": "An exploration of DNS-over-HTTPS privacy, query logging, and network monitoring — examining what remains visible even when DNS queries are encrypted.",
+      "contentType": "article",
+      "topic": "Cybersecurity",
+      "publicationDate": "2025-10-21",
+      "originalUrl": "https://www.linkedin.com/pulse/who-can-see-your-dns-queries-even-over-https-dev-gautam-kumar-183nf",
+      "platform": "LinkedIn",
+      "featuredImage": null,
+      "relatedProjects": ["gdns"],
+      "relatedTechnologies": ["DNS", "DoH", "Python", "FastAPI"],
+      "relatedOrganizations": [],
+      "author": "Dev Gautam Kumar",
+      "verificationStatus": "publicly_documented",
+      "featured": true
+    },
+    {
+      "title": "Kreptons: The Rising Hacktivist Group Amid Indo-Bangladesh Cyber Tensions",
+      "slug": "kreptons-hacktivist-group",
+      "summary": "A cybersecurity and OSINT investigation into the Kreptons hacktivist group amid Indo-Bangladesh cyber tensions.",
+      "contentType": "article",
+      "topic": "OSINT",
+      "publicationDate": "2024-12-10",
+      "originalUrl": "https://medium.com/@devgautamkumar/kreptons-the-rising-hacktivist-group-amid-indo-bangladesh-cyber-tensions-fc4374fe081d",
+      "platform": "Medium",
+      "featuredImage": null,
+      "relatedProjects": [],
+      "relatedTechnologies": ["OSINT", "Cybersecurity"],
+      "relatedOrganizations": [],
+      "author": "Dev Gautam Kumar",
+      "verificationStatus": "publicly_documented",
+      "featured": false
+    },
+    {
+      "title": "Hunt Down Your Colleagues with OSINT",
+      "slug": "hunt-down-colleagues-osint",
+      "summary": "Practical OSINT research on locating colleagues using open-source intelligence techniques.",
+      "contentType": "article",
+      "topic": "OSINT",
+      "publicationDate": "2024-11-22",
+      "originalUrl": "https://medium.com/@devgautamkumar",
+      "platform": "Medium",
+      "featuredImage": null,
+      "relatedProjects": [],
+      "relatedTechnologies": ["OSINT"],
+      "relatedOrganizations": [],
+      "author": "Dev Gautam Kumar",
+      "verificationStatus": "publicly_documented",
+      "featured": false
+    },
+    {
+      "title": "GitHub Actions: Beginner's Insight into Streamlining Workflows",
+      "slug": "github-actions-beginners-insight",
+      "summary": "A beginner's guide to streamlining CI/CD workflows using GitHub Actions.",
+      "contentType": "article",
+      "topic": "Software Engineering",
+      "publicationDate": null,
+      "originalUrl": null,
+      "platform": "Towards Dev",
+      "featuredImage": null,
+      "relatedProjects": [],
+      "relatedTechnologies": ["GitHub Actions", "CI/CD"],
+      "relatedOrganizations": [],
+      "author": "Dev Gautam Kumar",
+      "verificationStatus": "self_reported",
+      "featured": false,
+      "note": "Publication date and URL not independently verified."
+    },
+    {
+      "title": "Inside Dev",
+      "slug": "inside-dev-newsletter",
+      "summary": "A newsletter about learning, building, and exploring the technology industry. Advertised as biweekly.",
+      "contentType": "newsletter",
+      "topic": "Developer Education",
+      "publicationDate": null,
+      "originalUrl": "https://www.linkedin.com/newsletters/inside-dev-7386222767244754944",
+      "platform": "LinkedIn",
+      "featuredImage": null,
+      "relatedProjects": [],
+      "relatedTechnologies": [],
+      "relatedOrganizations": [],
+      "author": "Dev Gautam Kumar",
+      "verificationStatus": "publicly_documented",
+      "featured": false
+    }
+  ],
+  "research": [
+    {
+      "title": "Project Arjuna — OSINT Research Framework",
+      "researchQuestion": "How can open-source intelligence discovery, collection, verification, and contextual analysis be centralized in a modular, ethical framework?",
+      "summary": "Research into building a modular OSINT toolkit with local-first architecture, SQLite storage, flexible API design, and AI-guided search and inference.",
+      "methodology": "Modular architecture with local-first data storage; AI-guided search and inference for contextual analysis.",
+      "findings": null,
+      "references": [
+        "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf"
+      ],
+      "limitations": "Public source repository not located; research described in a LinkedIn article only.",
+      "publicationStatus": "described",
+      "relatedProjects": ["project-arjuna"],
+      "verificationStatus": "publicly_documented",
+      "featured": false
+    },
+    {
+      "title": "DNS-over-HTTPS Privacy Research",
+      "researchQuestion": "What remains visible about DNS queries even when they are encrypted over HTTPS?",
+      "summary": "Research into DNS-over-HTTPS privacy, query logging, and network monitoring capabilities.",
+      "methodology": "Network analysis of DNS query visibility over DoH.",
+      "findings": null,
+      "references": [
+        "https://www.linkedin.com/pulse/who-can-see-your-dns-queries-even-over-https-dev-gautam-kumar-183nf"
+      ],
+      "limitations": "Detailed findings published in a LinkedIn article; raw research data not independently available.",
+      "publicationStatus": "published",
+      "relatedProjects": ["gdns"],
+      "verificationStatus": "publicly_documented",
+      "featured": false
+    }
+  ]
+}
