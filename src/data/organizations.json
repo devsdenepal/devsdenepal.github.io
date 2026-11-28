@@ -1,0 +1,241 @@
+{
+  "organizations": [
+    {
+      "name": "NepTech Tribe",
+      "slug": "neptech-tribe",
+      "description": "Non-profit technology community focused on digital literacy, student-focused technology tools, community learning, and technology education.",
+      "organizationType": "non-profit technology community",
+      "website": "https://www.linkedin.com/company/neptechtribe",
+      "socialLinks": {
+        "github": "https://github.com/NepTechTribe"
+      },
+      "logo": null,
+      "location": "Bhairahawa, Lumbini Province, Nepal",
+      "relationship": "Dev Gautam Kumar holds the role of Technical Lead at NepTech Tribe, mentoring and organizing cybersecurity awareness sessions. Previously served as Executive Board Member and Social Media Manager.",
+      "relatedRoles": [
+        "Technical Lead",
+        "Executive Board Member",
+        "Social Media Manager"
+      ],
+      "relatedEvents": [
+        "Gathering Info with OSINT (2024-12-31)",
+        "Behind the Screen: Cyber Safety Unfolded",
+        "Command-line interface session mentorship (2024)",
+        "OSINT session with American Corner Bhairahawa"
+      ],
+      "relatedProjects": [],
+      "verificationStatus": "self_reported",
+      "source": "profile.txt — professional_roles; data/data.json workexperience; GitHub organization page",
+      "note": "Publicly identified as Tech Lead in NepTech Tribe's public OSINT and cybersecurity session announcements."
+    },
+    {
+      "name": "Graphilla Technology Private Limited",
+      "slug": "graphilla-technology",
+      "description": "Technology company where Dev Gautam Kumar has held roles including Associate Project Manager, Frontend Web Developer, Web Content Writer, Web Optimization Associate, SEO, and Quality Assurance.",
+      "organizationType": "private technology company",
+      "website": null,
+      "socialLinks": {},
+      "logo": null,
+      "location": null,
+      "relationship": "Professional affiliation. Role progression includes Web Content Writer, Web Optimization Associate, Frontend Developer, SEO, Quality Assurance, and Associate Project Manager. Current role: Associate Project Manager (Aug 2025 – Present).",
+      "relatedRoles": [
+        "Associate Project Manager",
+        "Frontend Web Developer",
+        "Web Content Writer",
+        "Web Optimization Associate",
+        "SEO",
+        "Quality Assurance"
+      ],
+      "relatedEvents": [
+        "Hacktoberfest Hack Day Bhairahawa × Graphilla Technology"
+      ],
+      "relatedProjects": [],
+      "verificationStatus": "self_reported",
+      "source": "profile.txt — professional_roles; data/data.json workexperience",
+      "note": "Exact job title, employment start and end dates, and current employment status require verification. Do not imply employment beyond what is supplied."
+    },
+    {
+      "name": "Krimson Squad",
+      "slug": "krimson-squad",
+      "description": "Technology-oriented group. Dev Gautam Kumar is described as Founder / Creator / Analyst.",
+      "organizationType": "technology-oriented group",
+      "website": null,
+      "socialLinks": {
+        "github": "https://github.com/Krimson-Squad"
+      },
+      "logo": null,
+      "location": null,
+      "relationship": "Founder / Creator / Analyst, depending on available evidence. Founder status represented separately from operational responsibilities.",
+      "relatedRoles": [
+        "Founder",
+        "Creator",
+        "Analyst"
+      ],
+      "relatedEvents": [],
+      "relatedProjects": [
+        "CourseKrimson"
+      ],
+      "verificationStatus": "self_reported",
+      "source": "profile.txt — organizations; GitHub organization page",
+      "note": "Founder status is self-described in public profile information."
+    },
+    {
+      "name": "Code to Earn (c2e)",
+      "slug": "code-to-earn",
+      "description": "Organization where Dev Gautam Kumar served as DevOps Resident / Platform Lab participant.",
+      "organizationType": "organization",
+      "website": null,
+      "socialLinks": {},
+      "logo": null,
+      "location": null,
+      "relationship": "DevOps Resident at Code To Earn (c2e) - Platform Lab (Jun 2024 – Sep 2024). Historical involvement.",
+      "relatedRoles": [
+        "DevOps Resident",
+        "Platform Lab"
+      ],
+      "relatedEvents": [],
+      "relatedProjects": [],
+      "verificationStatus": "self_reported",
+      "source": "data/data.json workexperience; profile.txt — professional_and_community_roles",
+      "note": "Historical internship/residency role."
+    },
+    {
+      "name": "DEV Community Nepal",
+      "slug": "dev-community-nepal",
+      "description": "Technology community in Nepal. Dev Gautam Kumar served as Community Expert (2022–2024).",
+      "organizationType": "technology community",
+      "website": null,
+      "socialLinks": {},
+      "logo": null,
+      "location": null,
+      "relationship": "Community Expert at DEV Community Nepal (2022–2024). Historical community involvement.",
+      "relatedRoles": [
+        "Community Expert"
+      ],
+      "relatedEvents": [],
+      "relatedProjects": [],
+      "verificationStatus": "self_reported",
+      "source": "profile.txt — professional_and_community_roles",
+      "note": "Community role, not formal employment."
+    },
+    {
+      "name": "American Corner Bhairahawa",
+      "slug": "american-corner-bhairahawa",
+      "description": "Venue and collaborator for OSINT and cybersecurity sessions organized by NepTech Tribe.",
+      "organizationType": "community venue",
+      "website": null,
+      "socialLinks": {},
+      "logo": null,
+      "location": "Bhairahawa, Lumbini Province, Nepal",
+      "relationship": "Collaboration venue for NepTech Tribe events including OSINT sessions and cybersecurity awareness sessions.",
+      "relatedRoles": [],
+      "relatedEvents": [
+        "Gathering Info with OSINT (2024-12-31)",
+        "Behind the Screen: Cyber Safety Unfolded",
+        "OSINT workshops"
+      ],
+      "relatedProjects": [],
+      "verificationStatus": "self_reported",
+      "source": "profile.txt — community_leadership",
+      "note": "Venue/collaborator organization, not an employer."
+    },
+    {
+      "name": "i-CES",
+      "slug": "ices",
+      "description": "Innovative Computer Engineering Students' Society. Issuer of the Top 5 Contributor — Hacktoberfest 2025 credential.",
+      "organizationType": "students' society",
+      "website": null,
+      "socialLinks": {},
+      "logo": null,
+      "location": null,
+      "relationship": "Issuing organization for the Top 5 Contributor — i-CES Hacktoberfest 2025 recognition.",
+      "relatedRoles": [],
+      "relatedEvents": [
+        "i-CES Hacktoberfest 2025"
+      ],
+      "relatedProjects": [],
+      "verificationStatus": "independently_verified",
+      "source": "profile.txt — achievements_and_credentials; Certopus credential page",
+      "note": "Credential independently verifiable via Certopus."
+    },
+    {
+      "name": "0d4y3xploit (Zeroday Exploit)",
+      "slug": "zeroday-exploit",
+      "description": "Organization associated with technology content creation and moderation.",
+      "organizationType": "organization",
+      "website": null,
+      "socialLinks": {
+        "github": "https://github.com/0d4y3xploit"
+      },
+      "logo": null,
+      "location": null,
+      "relationship": "Technology Content Creator and Moderator (historical involvement, 2023 onwards).",
+      "relatedRoles": [
+        "Technology Content Creator",
+        "Moderator"
+      ],
+      "relatedEvents": [],
+      "relatedProjects": [],
+      "verificationStatus": "self_reported",
+      "source": "profile.txt — professional_roles; GitHub organization page",
+      "note": "Historical involvement; exact period not verified."
+    },
+    {
+      "name": "Lab-de-devs",
+      "slug": "lab-de-devs",
+      "description": "GitHub organization associated with devsdenepal.",
+      "organizationType": "organization",
+      "website": null,
+      "socialLinks": {
+        "github": "https://github.com/Lab-de-devs"
+      },
+      "logo": null,
+      "location": null,
+      "relationship": "GitHub organization membership.",
+      "relatedRoles": [],
+      "relatedEvents": [],
+      "relatedProjects": [],
+      "verificationStatus": "publicly_documented",
+      "source": "GitHub organizations list",
+      "note": "Organization membership visible on GitHub profile."
+    },
+    {
+      "name": "communityprojects81",
+      "slug": "communityprojects81",
+      "description": "GitHub organization associated with devsdenepal.",
+      "organizationType": "organization",
+      "website": null,
+      "socialLinks": {
+        "github": "https://github.com/communityprojects81"
+      },
+      "logo": null,
+      "location": null,
+      "relationship": "GitHub organization membership.",
+      "relatedRoles": [],
+      "relatedEvents": [],
+      "relatedProjects": [],
+      "verificationStatus": "publicly_documented",
+      "source": "GitHub organizations list",
+      "note": "Organization membership visible on GitHub profile."
+    },
+    {
+      "name": "KodetNepal",
+      "slug": "kodet-nepal",
+      "description": "GitHub organization associated with devsdenepal.",
+      "organizationType": "organization",
+      "website": null,
+      "socialLinks": {
+        "github": "https://github.com/KodetNepal"
+      },
+      "logo": null,
+      "location": null,
+      "relationship": "GitHub organization membership.",
+      "relatedRoles": [],
+      "relatedEvents": [],
+      "relatedProjects": [],
+      "verificationStatus": "publicly_documented",
+      "source": "GitHub organizations list",
+      "note": "Organization membership visible on GitHub profile."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ function NavBar() {
     { name: 'About', slug: '/about' },
     { name: 'Tech Stack', slug: '/tech-stack' },
     { name: 'Projects', slug: '/projects' },
+    { name: 'Organizations', slug: '/organizations' },
   ];
 
   return (
