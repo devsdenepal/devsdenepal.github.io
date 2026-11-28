@@ -36,6 +36,44 @@
       "featured": true
     },
     {
+      "name": "Project Arjuna",
+      "slug": "project-arjuna",
+      "shortDescription": "Modular OSINT research framework that centralizes discovery, collection, verification, and contextual analysis.",
+      "detailedDescription": "Project Arjuna is a modular OSINT research framework that centralizes information discovery, collection, verification, and contextual analysis. It pairs a node-based identifier graph with map-based location analysis, SQLite-backed local storage, flexible API design, and AI-guided search and inference. Its public source repository is ArjunaMapping.",
+      "category": "OSINT",
+      "status": "public",
+      "startDate": null,
+      "updateDate": null,
+      "role": "Creator",
+      "contribution": "Creator and maintainer.",
+      "technologies": [
+        "JavaScript",
+        "React Flow",
+        "SQLite",
+        "OpenStreetMap",
+        "Google Maps",
+        "AI-guided search"
+      ],
+      "features": [
+        "Modular OSINT architecture",
+        "Identifier and connection graphs",
+        "Map pinning with OpenStreetMap and Google Maps",
+        "Local-first data storage",
+        "AI-guided search and inference",
+        "JSON project import and export"
+      ],
+      "repositoryUrl": "https://github.com/devsdenepal/ArjunaMapping",
+      "liveDemoUrl": null,
+      "screenshots": [],
+      "documentationUrl": "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf",
+      "relatedPublications": [
+        "Applied Framework for Modular and Ethical Open-Source Intelligence Research — Project Arjuna"
+      ],
+      "relatedOrganizations": [],
+      "verificationStatus": "publicly_documented",
+      "featured": true
+    },
+    {
       "name": "GDNS",
       "slug": "gdns",
       "shortDescription": "Asynchronous DNS resolver supporting traditional DNS and DNS-over-HTTPS, with query logging and a browser-based analytics dashboard.",
@@ -73,93 +111,67 @@
       "featured": true
     },
     {
-      "name": "CourseKrimson",
-      "slug": "coursekrimson",
-      "shortDescription": "Beginner-friendly open-source web resource for browsing courses, encouraging contributions and collaboration, especially for new developers.",
-      "detailedDescription": "CourseKrimson is a beginner-friendly open-source web resource built with React and JavaScript that makes contributing to open source approachable. Hosted on GitHub Pages under the MIT license, it helps new developers learn through real, collaborative contributions.",
-      "category": "Open Source",
-      "status": "public",
-      "startDate": null,
-      "updateDate": null,
-      "role": "Contributor",
-      "contribution": "Contributor, associated with Krimson Squad.",
-      "technologies": [
-        "React",
-        "JavaScript",
-        "Vite"
-      ],
-      "features": [
-        "Course browsing",
-        "Open-source contributions",
-        "Community engagement for new developers"
-      ],
-      "repositoryUrl": "https://github.com/CourseKrimson/courseKrimson.github.io",
-      "liveDemoUrl": null,
-      "screenshots": [
-        "/assets/pr1.png"
-      ],
-      "documentationUrl": null,
-      "relatedPublications": [],
-      "relatedOrganizations": [
-        "Krimson Squad"
-      ],
-      "verificationStatus": "publicly_documented",
-      "featured": true
-    },
-    {
-      "name": "ArjunaMapping",
-      "slug": "arjuna-mapping",
-      "shortDescription": "Open-source OSINT research-mapping tool to organize identifiers, build connections, and pin locations — entirely local-first.",
-      "detailedDescription": "ArjunaMapping is an open-source OSINT research-mapping tool that helps organize identifiers, build connection graphs, and pin locations for any research target. Its local-first architecture keeps research data on the user's device.",
-      "category": "OSINT",
+      "name": "andro-predom",
+      "slug": "andro-predom",
+      "shortDescription": "Shell-based Android security testing toolkit built on ADB, with no root access required.",
+      "detailedDescription": "andro-predom is a Bash-based Android security testing toolkit that interacts through the Android Debug Bridge. It provides wireless ADB workflows, screen capture and recording, SMS and call actions, running-package inspection, lock-screen testing, and a suite of device assessment features without requiring root access.",
+      "category": "Cybersecurity",
       "status": "public",
       "startDate": null,
       "updateDate": null,
       "role": "Creator",
-      "contribution": "Creator.",
+      "contribution": "Creator and maintainer.",
       "technologies": [
-        "JavaScript"
+        "Bash",
+        "ADB",
+        "Shell"
       ],
       "features": [
-        "Organize research identifiers",
-        "Build connection graphs",
-        "Pin locations for research targets",
-        "Local-first architecture"
+        "No root access required",
+        "Wireless ADB connectivity",
+        "Screenshot and screen recording",
+        "SMS and call actions",
+        "Running-package inspection",
+        "Lock-screen testing"
       ],
-      "repositoryUrl": "https://github.com/devsdenepal/ArjunaMapping",
+      "repositoryUrl": "https://github.com/devsdenepal/andro-predom",
       "liveDemoUrl": null,
       "screenshots": [],
       "documentationUrl": null,
       "relatedPublications": [
-        "Applied Framework for Modular and Ethical Open-Source Intelligence Research — Project Arjuna"
+        "Android-Predom: Bash Based ADB Exploiting Tool with Brute-Force Features"
       ],
       "relatedOrganizations": [],
       "verificationStatus": "publicly_documented",
       "featured": false
     },
     {
-      "name": "zenithrank",
-      "slug": "zenithrank",
-      "shortDescription": "Interactive, hands-on SEO learning sandbox built with Next.js.",
-      "detailedDescription": "zenithrank is an interactive SEO learning sandbox built with Next.js. Users write real HTML in a live editor and an automatic validator grades it against a rule engine with real-time search-result previews. Each module teaches one core on-page SEO concept.",
-      "category": "Developer Tools",
+      "name": "PhantomBlitz",
+      "slug": "phantomblitz",
+      "shortDescription": "Python security research framework for reverse TCP sessions and executable payload generation.",
+      "detailedDescription": "PhantomBlitz is a Python-based security research framework that generates configurable executables for reverse TCP sessions and remote command execution. Its toolkit covers OS information collection, clipboard access, screenshots, file serving, LAN traffic analysis, URL downloads, WLAN profiles, and keylogging.",
+      "category": "Cybersecurity",
       "status": "public",
       "startDate": null,
       "updateDate": null,
       "role": "Creator",
-      "contribution": "Creator.",
+      "contribution": "Creator and maintainer.",
       "technologies": [
-        "Next.js",
-        "JavaScript",
-        "SEO"
+        "Python",
+        "Networking",
+        "Payload generation"
       ],
       "features": [
-        "Live HTML code editor",
-        "Automatic SEO validation",
-        "Real-time search-result previews",
-        "On-page SEO concept modules"
+        "Reverse TCP connection",
+        "Remote command execution",
+        "OS information collection",
+        "Clipboard read and write",
+        "Screenshot capture",
+        "LAN traffic analysis",
+        "WLAN profile generation",
+        "Keylogging"
       ],
-      "repositoryUrl": "https://github.com/devsdenepal/zenithrank",
+      "repositoryUrl": "https://github.com/devsdenepal/PhantomBlitz",
       "liveDemoUrl": null,
       "screenshots": [],
       "documentationUrl": null,

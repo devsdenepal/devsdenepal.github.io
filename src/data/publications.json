@@ -11,7 +11,7 @@
       "originalUrl": "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf",
       "platform": "LinkedIn",
       "featuredImage": null,
-      "relatedProjects": ["arjuna-mapping"],
+      "relatedProjects": ["project-arjuna"],
       "relatedTechnologies": ["SQLite", "Python", "AI-guided search"],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
@@ -182,7 +182,7 @@
       "originalUrl": "https://medium.com/@devgautamkumar/android-predom-bash-based-adb-exploiting-tool-with-features-like-brute-force-58530354c089",
       "platform": "Medium",
       "featuredImage": null,
-      "relatedProjects": [],
+      "relatedProjects": ["andro-predom"],
       "relatedTechnologies": ["Bash", "ADB", "Security Research"],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
@@ -219,7 +219,7 @@
         "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf"
       ],
       "publicationStatus": "described",
-      "relatedProjects": ["arjuna-mapping"],
+      "relatedProjects": ["project-arjuna"],
       "verificationStatus": "publicly_documented",
       "featured": false
     },
