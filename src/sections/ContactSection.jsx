@@ -1,5 +1,7 @@
 import React from 'react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { NavLink } from 'react-router-dom';
+import Magnetic from '../components/fx/Magnetic';
 
 export default function ContactSection() {
   return (
@@ -7,25 +9,27 @@ export default function ContactSection() {
       <div className="max-w-3xl mx-auto px-6 text-center">
         <span className="section-label">Get in touch</span>
         <h2 className="mb-6">Let's talk</h2>
-        <p className="mb-8 text-base text-text-muted leading-relaxed">
-          Email{' '}
-          <a href="mailto:gautamn7822@gmail.com" className="text-accent hover:text-accent-2">
-            gautamn7822@gmail.com
-          </a>
-          &nbsp;|&nbsp;
-          GitHub{' '}
-          <a href="https://github.com/devsdenepal" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-accent-2">
-            github.com/devsdenepal
-          </a>
-          &nbsp;|&nbsp;
-          LinkedIn{' '}
-          <a href="https://linkedin.com/in/devsdenepal" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-accent-2">
-            linkedin.com/in/devsdenepal
-          </a>
-        </p>
+        <div className="flex flex-col items-center justify-center gap-4 mb-8">
+          <Magnetic>
+            <a href="mailto:gautamn7822@gmail.com" className="btn-primary inline-flex items-center gap-2">
+              gautamn7822@gmail.com
+            </a>
+          </Magnetic>
+          <div className="flex gap-4">
+            <Magnetic>
+              <a href="https://github.com/devsdenepal" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-button">
+                <FaGithub size={22} />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a href="https://linkedin.com/in/devsdenepal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-button">
+                <FaLinkedin size={22} />
+              </a>
+            </Magnetic>
+          </div>
+        </div>
         <p className="text-base text-text-muted">
           I am open to internships, freelance work, and collaboration.
-          {/* TODO: review this line - confirm what you are open to before publishing. */}
         </p>
       </div>
     </section>

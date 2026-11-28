@@ -1,5 +1,6 @@
 import React from 'react';
 import publications from '../data/publications.json';
+import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 const HIDDEN_ARTICLE_TITLES = new Set([
   'Disappear from Social Life Using This Bash Script',
@@ -7,6 +8,7 @@ const HIDDEN_ARTICLE_TITLES = new Set([
 ]);
 
 export default function WritingSection() {
+  useDocumentMeta('Writing - Dev Gautam Kumar');
   const featured = publications.publications.filter((p) => p.featured);
   const otherArticles = publications.publications.filter(
     (p) =>

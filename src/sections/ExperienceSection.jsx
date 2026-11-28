@@ -97,9 +97,7 @@ export default function ExperienceSection() {
                     <span className="font-medium text-text-heading">{role.role}</span>{' '}
                     {role.startDate ? (
                       <span className="text-text-muted">({role.startDate})</span>
-                    ) : (
-                      <span className="text-accent">[TODO: date]</span>
-                    )}
+                    ) : null}
                     {role.responsibilities && role.responsibilities.length > 0 && (
                       <>
                         <br />
