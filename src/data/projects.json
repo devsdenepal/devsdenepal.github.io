@@ -138,38 +138,6 @@
       "featured": false
     },
     {
-      "name": "seoexample",
-      "slug": "seoexample",
-      "shortDescription": "Production-style Nepali news and geopolitical analysis site demonstrating modern SEO patterns.",
-      "detailedDescription": "seoexample is a production-style Nepali news and geopolitical analysis site built with Next.js App Router. It demonstrates modern SEO patterns including server-side rendering, dynamic slugs, sitemap.xml, robots.txt, Open Graph meta tags, and category-based routing.",
-      "category": "Web Applications",
-      "status": "public",
-      "startDate": null,
-      "updateDate": null,
-      "role": "Creator",
-      "contribution": "Creator.",
-      "technologies": [
-        "Next.js",
-        "JavaScript",
-        "SEO"
-      ],
-      "features": [
-        "Server-side rendering",
-        "Dynamic slugs",
-        "sitemap.xml and robots.txt",
-        "Open Graph meta tags",
-        "Category-based routing"
-      ],
-      "repositoryUrl": "https://github.com/devsdenepal/seoexample",
-      "liveDemoUrl": null,
-      "screenshots": [],
-      "documentationUrl": null,
-      "relatedPublications": [],
-      "relatedOrganizations": [],
-      "verificationStatus": "publicly_documented",
-      "featured": false
-    },
-    {
       "name": "zenithrank",
       "slug": "zenithrank",
       "shortDescription": "Interactive, hands-on SEO learning sandbox built with Next.js.",
