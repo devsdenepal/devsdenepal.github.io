@@ -141,4 +141,12 @@
   .icon-button {
     @apply inline-flex items-center justify-center rounded-md p-2 text-text-paragraph transition-[color,transform] duration-tactile ease-enter hover:text-primary active:scale-[0.97];
   }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary-dark shadow-md transition-[background-color,transform] duration-tactile ease-enter hover:bg-primary-hover active:scale-[0.97];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-border px-4 py-2 text-sm font-medium text-text-paragraph transition-[color,border-color,transform] duration-tactile ease-enter hover:border-primary-tint hover:text-primary active:scale-[0.97];
+  }
 }
