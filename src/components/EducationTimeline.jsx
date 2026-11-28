@@ -10,15 +10,15 @@ const EducationTimeline = ({ data }) => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.5rem' }}>
         <h4 style={{ margin: 0 }}>{item.qualification}</h4>
         {item.status === 'current' && (
-          <span className="status-current" style={{ fontSize: '0.85rem' }}>Current</span>
+          <span className="status-current" style={{ fontSize: 'var(--text-sm)' }}>Current</span>
         )}
       </div>
       <h5 style={{ margin: '0 0 0.25rem 0' }}>{item.institution}</h5>
-      <p className="text-muted" style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem' }}>
+      <p className="text-muted" style={{ margin: '0 0 0.75rem 0', fontSize: 'var(--text-base)' }}>
         {item.academicStage && <span>{item.academicStage} · </span>}
         {item.program && <span>{item.program}</span>}
       </p>
-      <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.95rem', color: 'var(--color-text-paragraph)' }}>
+      <p style={{ margin: '0 0 0.75rem 0', fontSize: 'var(--text-base)', color: 'var(--color-text-paragraph)' }}>
         {item.startDate && item.endDate ? (
           <span>{item.startDate} – {item.endDate}</span>
         ) : item.startDate ? (
@@ -26,13 +26,13 @@ const EducationTimeline = ({ data }) => {
         ) : null}
       </p>
       {item.location && (
-        <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.85rem', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <p style={{ margin: '0 0 0.75rem 0', fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <RiMapPin2Line size={14} />
           {item.location}
         </p>
       )}
       {item.description && (
-        <p style={{ margin: '0 0 1rem 0', fontSize: '0.9rem', color: 'var(--color-text-paragraph)' }}>
+        <p style={{ margin: '0 0 1rem 0', fontSize: 'var(--text-base)', color: 'var(--color-text-paragraph)' }}>
           {item.description}
         </p>
       )}

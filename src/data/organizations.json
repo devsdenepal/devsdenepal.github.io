@@ -24,7 +24,7 @@
         "OSINT session with American Corner Bhairahawa"
       ],
       "relatedProjects": [],
-      "source": "profile.txt — professional_roles; data/data.json workexperience; GitHub organization page",
+      "source": "profile.txt (professional_roles; data/data.json workexperience; GitHub organization page)",
       "note": "Publicly identified as Tech Lead in NepTech Tribe's public OSINT and cybersecurity session announcements."
     },
     {
@@ -50,7 +50,7 @@
         "Provincial Level CodeFest 2025"
       ],
       "relatedProjects": [],
-      "source": "profile.txt — professional_roles; data/data.json workexperience",
+      "source": "profile.txt (professional_roles; data/data.json workexperience)",
       "note": "Progressive roles across content, frontend development, SEO, QA, and project management."
     },
     {
@@ -74,7 +74,7 @@
       "relatedProjects": [
         "PhantomBlitz"
       ],
-      "source": "profile.txt — organizations; GitHub organization page"
+      "source": "profile.txt (organizations; GitHub organization page)"
     },
     {
       "name": "Code to Earn (c2e)",
@@ -92,7 +92,7 @@
       ],
       "relatedEvents": [],
       "relatedProjects": [],
-      "source": "data/data.json workexperience; profile.txt — professional_and_community_roles",
+      "source": "data/data.json workexperience; profile.txt (professional_and_community_roles)",
       "note": "Completed the Product Engineer Bootcamp and served as a DevOps Resident / Platform Lab participant."
     },
     {
@@ -113,11 +113,11 @@
       ],
       "relatedEvents": [
         "Dev Community Nepal Mentors Programme 2023",
-        "Virtual Mentors Meetup — Skill Sharing Series",
-        "Young Tech Minds: Inspiring Journeys and Success Stories"
+        "Virtual Mentors Meetup (Skill Sharing Series)",
+        "Young Tech Minds"
       ],
       "relatedProjects": [],
-      "source": "profile.txt — professional_and_community_roles"
+      "source": "profile.txt (professional_and_community_roles)"
     },
     {
       "name": "American Corner Bhairahawa",
@@ -136,24 +136,24 @@
         "OSINT workshops"
       ],
       "relatedProjects": [],
-      "source": "profile.txt — community_leadership"
+      "source": "profile.txt (community_leadership)"
     },
     {
       "name": "i-CES",
       "slug": "ices",
-      "description": "Innovative Computer Engineering Students' Society. Issuer of the Top 5 Contributor — Hacktoberfest 2025 credential.",
+      "description": "i-CES. Issuer of the Top 5 Contributor (Hacktoberfest 2025) credential.",
       "organizationType": "students' society",
       "website": null,
       "socialLinks": {},
       "logo": null,
       "location": null,
-      "relationship": "Issuing organization for the Top 5 Contributor — i-CES Hacktoberfest 2025 recognition.",
+      "relationship": "Issuing organization for the Top 5 Contributor (i-CES Hacktoberfest 2025) recognition.",
       "relatedRoles": [],
       "relatedEvents": [
         "i-CES Hacktoberfest 2025"
       ],
       "relatedProjects": [],
-      "source": "profile.txt — achievements_and_credentials; Certopus credential page",
+      "source": "profile.txt (achievements_and_credentials; Certopus credential page)",
       "note": "Credential independently verifiable via Certopus."
     },
     {
@@ -175,7 +175,7 @@
       ],
       "relatedEvents": [],
       "relatedProjects": [],
-      "source": "profile.txt — professional_roles; GitHub organization page"
+      "source": "profile.txt (professional_roles; GitHub organization page)"
     },
     {
       "name": "Lab-de-devs",
@@ -246,7 +246,7 @@
         "Frogtoberfest 2026"
       ],
       "relatedProjects": [],
-      "source": "LinkedIn post — Frogtoberfest 2026"
+      "source": "LinkedIn post (Frogtoberfest 2026)"
     }
   ]
 }

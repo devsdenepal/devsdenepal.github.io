@@ -17,26 +17,23 @@ const Home = () => {
 
   return (
     <>
-      {/* Hero / Identity section — clear professional identity first */}
+      {/* Hero and identity */}
       <section className="page-section" id="home" aria-labelledby="home-heading">
         <Row className="align-items-center">
           <Col
             lg={6}
             className="d-flex flex-column justify-content-center align-items-start"
-            data-aos="fade-right">
-            <div className="section-kicker">
-              {identity.username}
-            </div>
+           >
             <h1 id="home-heading">
               {identity.fullName}
             </h1>
-            <p className="text-accent" style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1.5rem' }}>
+            <p className="text-accent" style={{ fontSize: 'var(--text-xl)', fontWeight: 500, marginBottom: '1.5rem' }}>
               {identity.headline}
             </p>
-            <p className="mt-3" style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '2rem' }}>
+            <p className="mt-3" style={{ fontSize: 'var(--text-lg)', lineHeight: '1.6', marginBottom: '2rem' }}>
               {identity.bio}
             </p>
-            <div className="mt-4 d-flex gap-3 align-items-center" style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div className="mt-4 d-flex gap-3 align-items-center" style={{ fontSize: 'var(--text-base)', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <RiMapPin2Line size={14} style={{ marginTop: '1px' }} />
               {identity.location}
               <a
@@ -52,7 +49,7 @@ const Home = () => {
           <Col
             lg={6}
             className="d-flex justify-content-center align-items-center"
-            data-aos="fade-left">
+           >
             <img
               src={HeroImage}
               alt={identity.fullName}
@@ -76,7 +73,7 @@ const Home = () => {
                 <div className="jobContainer">
                   <h4>
                     {role.role}
-                    <span className="status-current" style={{ marginLeft: '0.5rem', fontSize: '0.85rem' }}>Current</span>
+                    <span className="status-current" style={{ marginLeft: '0.5rem', fontSize: 'var(--text-sm)' }}>Current</span>
                   </h4>
                   <p className="mb-2">
                     {role.organization}
@@ -103,7 +100,7 @@ const Home = () => {
             heading="Featured Projects"
             description="A curated selection of strong work"
           />
-          <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+          <div className="project-grid">
             {featuredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
@@ -111,7 +108,7 @@ const Home = () => {
           <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
             <a
               href="/projects"
-              className="explore-link"
+              className="archive-link"
             >
               View all projects →
             </a>
@@ -130,19 +127,19 @@ const Home = () => {
         </Container>
       </section>
 
-      {/* Navigation into the wider archive */}
-      <section id="explore" aria-labelledby="explore-heading" className="page-section" style={{ textAlign: 'center', marginTop: '4rem' }}>
-        <h2 id="explore-heading">Explore further</h2>
+      {/* Links to the rest of the site */}
+      <section id="more" aria-labelledby="more-heading" className="page-section" style={{ textAlign: 'center', marginTop: '4rem' }}>
+        <h2 id="more-heading">More on this site</h2>
         <div className="d-flex justify-content-center gap-4 flex-wrap" style={{ marginTop: '2rem' }}>
           <a
             href="/about"
-            className="explore-link"
+            className="archive-link"
           >
             About me
           </a>
           <a
             href="/projects"
-            className="explore-link"
+            className="archive-link"
           >
             View projects
           </a>

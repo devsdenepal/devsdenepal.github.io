@@ -9,29 +9,14 @@ import { HashRouter, Routes, Route } from "react-router-dom";
 import './styles/App.scss'
 import Home from "./pages/Home";
 import NavBar from "./components/Navbar";
-import Cursor from "./components/cursor";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { useEffect } from "react";
 import FooterComponent from "./components/Footer";
 import Layout from "./components/Layout";
 
 function App() {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      easing: "ease-in-out",
-      once: true,
-      offset: 100,
-    });
-    AOS.refresh();
-  }, []);
-
   return (
     <>
       <HashRouter>
         <NavBar />
-        <Cursor />
         <Routes>
           <Route path="/" element={<Layout><Home /></Layout>} />
           <Route path="/about" element={<Layout><AboutPage /></Layout>} />

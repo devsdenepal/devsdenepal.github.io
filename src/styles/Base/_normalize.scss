@@ -1,6 +1,6 @@
 @use '../Abstract/variables' as *;
 // ============================================================================
-// Base Normalize — devsdenepal.github.io
+// Base Normalize devsdenepal.github.io
 // Element-level resets and defaults using design system tokens.
 // ============================================================================
 
@@ -11,18 +11,18 @@ html {
 
 body {
   margin: 0;
-  font-family: $font-family-sans;
+  font-family: $font-family-body;
   font-size: $font-size-base;
   color: color(text-paragraph);
   background-color: color(surface);
   line-height: $line-height-normal;
 }
 h1 {
+  font-family: $font-family-heading;
   font-size: $font-title-6xl;
   font-weight: $font-bold;
   line-height: $line-height-tight;
   color: color(text-heading);
-  letter-spacing: -0.02rem;
   margin: 0 0 space(4) 0;
 
   @include media(lg) {
@@ -34,11 +34,11 @@ h1 {
 }
 
 h2 {
+  font-family: $font-family-heading;
   font-size: $font-title-4xl;
   font-weight: $font-bold;
   line-height: $line-height-tight;
   color: color(text-heading);
-  letter-spacing: -0.01rem;
   margin: 0 0 space(5) 0;
 
   @include media(lg) {
@@ -50,6 +50,7 @@ h2 {
 }
 
 h3 {
+  font-family: $font-family-heading;
   font-size: $font-title-3xl;
   font-weight: $font-semi-bold;
   line-height: $line-height-tight;
@@ -65,6 +66,7 @@ h3 {
 }
 
 h4 {
+  font-family: $font-family-heading;
   font-size: $font-title-2xl;
   font-weight: $font-semi-bold;
   line-height: $line-height-tight;
@@ -80,6 +82,7 @@ h4 {
 }
 
 h5 {
+  font-family: $font-family-heading;
   font-size: $font-title-xl;
   font-weight: $font-medium;
   line-height: $line-height-tight;
@@ -88,6 +91,7 @@ h5 {
 }
 
 h6 {
+  font-family: $font-family-heading;
   font-size: $font-title-lg;
   font-weight: $font-medium;
   line-height: $line-height-tight;
@@ -114,7 +118,6 @@ p[role="medium"],
 p.medium {
   font-size: $font-size-base;
   line-height: $line-height-relaxed;
-  letter-spacing: 0.02rem;
   color: color(text-paragraph);
 }
 

@@ -1,8 +1,8 @@
 {
   "achievements": [
     {
-      "name": "Top 5 Contributor — i-CES Hacktoberfest 2025",
-      "issuer": "Innovative Computer Engineering Students' Society (i-CES)",
+      "name": "Top 5 Contributor (i-CES Hacktoberfest 2025)",
+      "issuer": "i-CES",
       "date": "2025-11-10",
       "description": "Recognized among Top 5 Hacktoberfest Contributors by i-CES for open-source contributions during Hacktoberfest 2025.",
       "category": "recognition",
@@ -15,7 +15,7 @@
       "featured": true
     },
     {
-      "name": "Top 5 Finalist — Frogtoberfest 2026",
+      "name": "Top 5 Finalist (Frogtoberfest 2026)",
       "issuer": "Leapfrog Technology, Inc.",
       "date": "2026-11-03",
       "description": "Secured a Top 5 spot as a solo participant among four finalist teams by presenting Oovi through a physical presentation and live demonstration.",
@@ -58,7 +58,7 @@
       "featured": false
     },
     {
-      "name": "Second Runner-Up — Provincial Level CodeFest 2025",
+      "name": "Second Runner-Up (Provincial Level CodeFest 2025)",
       "issuer": "CodeFest 2025 Organizers",
       "date": "2025",
       "description": "Second Runner-Up at the Provincial Level CodeFest 2025 in the team's first hackathon, representing Graphilla Technology.",
@@ -157,7 +157,7 @@
       "featured": false
     },
     {
-      "name": "Top 20 GitHub Users — 2023",
+      "name": "Top 20 GitHub Users (2023)",
       "issuer": "GitHub",
       "date": "2023",
       "description": "Ranked among the Top 20 GitHub users in a public 2023 ranking.",

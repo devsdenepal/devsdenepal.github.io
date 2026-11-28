@@ -6,7 +6,7 @@ const Workexperience = ({ data }) => {
   const pastRoles = data.filter((role) => role.status === 'historical');
 
   const renderRole = (job) => (
-    <article key={job.role + job.organization} className="jobContainer" data-aos="fade-up">
+    <article key={job.role + job.organization} className="jobContainer">
       <h4>
         {job.role}
         {job.status === 'current' && <Badge variant="success" className="ms-2">Current</Badge>}
@@ -17,7 +17,7 @@ const Workexperience = ({ data }) => {
         {job.endDate && <span className="text-muted"> – {job.endDate}</span>}
       </p>
       {job.note && (
-        <p className="text-muted mb-2" style={{ fontSize: '0.85rem' }}>
+        <p className="text-muted mb-2" style={{ fontSize: 'var(--text-sm)' }}>
           {job.note}
         </p>
       )}

@@ -22,7 +22,7 @@ function NavBar() {
 
   return (
     <>
-      <nav className="navbarWrapper" data-aos="fade-down">
+      <nav className="navbarWrapper">
         <div className="navbar">
           <div className="navbar-menu">
             <span onClick={handleShow} aria-label="Open menu" aria-expanded={show}>

@@ -22,20 +22,20 @@ const AboutPage = () => {
         <TitleBox heading="About Me" />
         <section aria-labelledby="about-intro" className="mb-5">
           <h2 id="about-intro">{identity.fullName}</h2>
-          <p className="text-accent" style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1rem' }}>
+          <p className="text-accent" style={{ fontSize: 'var(--text-xl)', fontWeight: 500, marginBottom: '1rem' }}>
             {identity.headline}
           </p>
-          <p className="mt-3" style={{ fontSize: '1.1rem', lineHeight: '1.6' }}>
+          <p className="mt-3" style={{ fontSize: 'var(--text-lg)', lineHeight: '1.6' }}>
             {identity.bio}
           </p>
-          <div className="mt-3" style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div className="mt-3" style={{ fontSize: 'var(--text-base)', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <RiMapPin2Line size={14} style={{ marginTop: '1px' }} />
             {identity.location}
           </div>
         </section>
         <section aria-labelledby="experience-summary" className="mb-4">
           <h3 id="experience-summary">Professional experience at a glance</h3>
-          <p className="mt-2" style={{ fontSize: '1rem', lineHeight: '1.6' }}>
+          <p className="mt-2" style={{ fontSize: 'var(--text-base)', lineHeight: '1.6' }}>
             {identity.fullName} currently holds{' '}
             {currentRoles.map((role, i) => (
               <span key={i} style={{ fontWeight: 500 }}>

@@ -2,7 +2,7 @@
   "authorProfileUrl": "https://medium.com/@devgautamkumar",
   "publications": [
     {
-      "title": "Applied Framework for Modular and Ethical Open-Source Intelligence Research — Project Arjuna",
+      "title": "Applied Framework for Modular and Ethical Open-Source Intelligence Research (Project Arjuna)",
       "slug": "project-arjuna-osint-framework",
       "summary": "A modular and ethical framework for open-source intelligence research, centralizing information discovery, collection, verification, and contextual analysis.",
       "contentType": "article",
@@ -26,7 +26,7 @@
     {
       "title": "Who Can See Your DNS Queries Even Over HTTPS?",
       "slug": "dns-queries-over-https",
-      "summary": "An exploration of DNS-over-HTTPS privacy, query logging, and network monitoring — examining what remains visible even when DNS queries are encrypted.",
+      "summary": "A study of DNS-over-HTTPS privacy, query logging, and network monitoring. It explains what remains visible even when DNS queries are encrypted.",
       "contentType": "article",
       "topic": "Cybersecurity",
       "publicationDate": "2025-10-21",
@@ -68,7 +68,7 @@
     {
       "title": "Hunt Down Your Colleagues with OSINT",
       "slug": "hunt-down-colleagues-osint",
-      "summary": "Practical OSINT research on locating colleagues using open-source intelligence techniques.",
+      "summary": "OSINT methods for locating colleagues with open-source intelligence techniques.",
       "contentType": "article",
       "topic": "OSINT",
       "publicationDate": "2024-11-22",
@@ -122,7 +122,7 @@
       "featured": false
     },
     {
-      "title": "Echoes of Command: Discovering the CLI's Whispered Mysteries — Switch to CLI #DAY 0",
+      "title": "Echoes of Command: Discovering the CLI's Whispered Mysteries (Switch to CLI #DAY 0)",
       "slug": "echoes-of-command-cli-day-0",
       "summary": "An introduction to command-line interfaces and why they remain essential for technical work.",
       "contentType": "article",
@@ -143,7 +143,7 @@
     {
       "title": "Foundations for Fluent Code: Essential Tips for Beginner Programmers",
       "slug": "foundations-for-fluent-code",
-      "summary": "Practical guidance for beginner programmers on writing clear, maintainable, and readable code.",
+      "summary": "Guidance for beginner programmers on writing maintainable and readable code.",
       "contentType": "article",
       "topic": "Developer Education",
       "publicationDate": "2023-12-09",
@@ -240,7 +240,7 @@
   ],
   "research": [
     {
-      "title": "Project Arjuna — OSINT Research Framework",
+      "title": "Project Arjuna (OSINT Research Framework)",
       "researchQuestion": "How can open-source intelligence discovery, collection, verification, and contextual analysis be centralized in a modular, ethical framework?",
       "summary": "Research into building a modular OSINT toolkit with local-first architecture, SQLite storage, flexible API design, and AI-guided search and inference.",
       "methodology": "Modular architecture with local-first data storage; AI-guided search and inference for contextual analysis.",

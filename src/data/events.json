@@ -17,7 +17,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — community_and_leadership"
+        "profile.txt (community_and_leadership)"
       ],
       "type": "event_organization",
       "featured": true
@@ -36,7 +36,7 @@
       "relatedOrganizations": [],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — events_and_recognition"
+        "profile.txt (events_and_recognition)"
       ],
       "type": "event_participation",
       "featured": false
@@ -58,7 +58,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — community_leadership"
+        "profile.txt (community_leadership)"
       ],
       "type": "speaking_engagement",
       "featured": false
@@ -80,7 +80,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — community_leadership"
+        "profile.txt (community_leadership)"
       ],
       "type": "speaking_engagement",
       "featured": false
@@ -103,7 +103,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — community_leadership"
+        "profile.txt (community_leadership)"
       ],
       "type": "mentorship",
       "featured": false
@@ -126,7 +126,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — community_leadership"
+        "profile.txt (community_leadership)"
       ],
       "type": "speaking_engagement",
       "featured": false
@@ -147,7 +147,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — events_and_recognition"
+        "profile.txt (events_and_recognition)"
       ],
       "type": "workshop",
       "featured": false
@@ -169,7 +169,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — community_leadership"
+        "profile.txt (community_leadership)"
       ],
       "type": "community_administration",
       "featured": false
@@ -190,7 +190,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — community_leadership"
+        "profile.txt (community_leadership)"
       ],
       "type": "mentorship",
       "featured": false
@@ -210,7 +210,7 @@
       "relatedOrganizations": [],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — community_leadership"
+        "profile.txt (community_leadership)"
       ],
       "type": "event_organization",
       "featured": false
@@ -233,7 +233,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "profile.txt — community_leadership"
+        "profile.txt (community_leadership)"
       ],
       "type": "volunteering",
       "featured": false
@@ -255,7 +255,7 @@
       ],
       "relatedPublications": [],
       "supportingSources": [
-        "LinkedIn post — CodeFest 2025"
+        "LinkedIn post (CodeFest 2025)"
       ],
       "type": "hackathon",
       "featured": true
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "Virtual Mentors Meetup — Skill Sharing Series",
+      "name": "Virtual Mentors Meetup (Skill Sharing Series)",
       "date": "2023-10-05",
       "location": "Virtual",
       "organizer": "DEV Community Nepal",
@@ -308,12 +308,12 @@
       "featured": false
     },
     {
-      "name": "Young Tech Minds: Inspiring Journeys and Success Stories",
+      "name": "Young Tech Minds",
       "date": "2024-05-30",
       "location": "Virtual",
       "organizer": "DEV Community Nepal",
       "participationRole": "Guest speaker",
-      "description": "Shared a personal journey and guidance with young technologists in the Young Tech Minds session.",
+      "description": "Shared personal experience and guidance with young technologists in the Young Tech Minds session.",
       "topics": [
         "Mentorship",
         "Career Guidance",
@@ -343,7 +343,7 @@
       "relatedOrganizations": [],
       "relatedPublications": [],
       "supportingSources": [
-        "LinkedIn year-in-review — 2024"
+        "LinkedIn year-in-review (2024)"
       ],
       "type": "event_participation",
       "featured": false

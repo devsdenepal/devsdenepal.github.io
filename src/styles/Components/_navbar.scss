@@ -1,7 +1,7 @@
 @use '../Abstract/variables' as *;
 @use '../Abstract/mixin' as *;
 // ============================================================================
-// Navbar — devsdenepal.github.io
+// Navbar devsdenepal.github.io
 // ============================================================================
 
 .navbarWrapper {
@@ -80,9 +80,8 @@
     &-item {
       color: color(text-paragraph);
       text-decoration: none;
-      font-size: $font-size-base;
-      font-family: $font-family-sans;
-      letter-spacing: 0.02rem;
+      font-size: $font-size-sm;
+      font-family: $font-family-mono;
       font-weight: $font-medium;
       transition: color $transition-fast;
 
@@ -126,9 +125,8 @@
   &-item {
     color: color(text-paragraph);
     text-decoration: none;
-    font-size: $font-size-lg;
-    font-family: $font-family-sans;
-    letter-spacing: 0.02rem;
+    font-size: $font-size-base;
+    font-family: $font-family-mono;
     font-weight: $font-medium;
     padding: space(2) 0;
     display: block;

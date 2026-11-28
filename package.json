@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "aos": "^2.3.4",
     "bootstrap": "^5.3.7",
     "mdb-react-ui-kit": "^9.0.0",
     "react": "^19.1.0",

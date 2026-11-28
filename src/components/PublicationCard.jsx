@@ -7,15 +7,15 @@ const PublicationCard = ({ publication }) => {
         month: 'long',
         day: 'numeric',
       })
-    : '—';
+    : 'Undated';
 
   return (
     <article className="jobContainer" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', height: '100%' }}>
-      <time style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{date}</time>
-      <h4 style={{ margin: 0, fontSize: '1.125rem', color: 'var(--color-ink)', lineHeight: 1.3 }}>
+      <time style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>{date}</time>
+      <h4 style={{ margin: 0, fontSize: 'var(--text-lg)', color: 'var(--color-ink)', lineHeight: 1.3 }}>
         {publication.title}
       </h4>
-      <p style={{ margin: '0 0 1rem 0', fontSize: '0.9rem', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
+      <p style={{ margin: '0 0 1rem 0', fontSize: 'var(--text-base)', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
         {publication.summary}
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
@@ -23,10 +23,10 @@ const PublicationCard = ({ publication }) => {
           <span
             key={tech}
             style={{
-              fontSize: '0.7rem',
+              fontSize: 'var(--text-xs)',
               padding: '0.15rem 0.5rem',
               border: '1px solid var(--color-border)',
-              borderRadius: '9999px',
+              borderRadius: 'var(--radius-full)',
               color: 'var(--color-text-paragraph)',
               background: 'var(--color-panel)',
             }}
@@ -46,7 +46,7 @@ const PublicationCard = ({ publication }) => {
             gap: '0.5rem',
             color: 'var(--color-primary)',
             textDecoration: 'none',
-            fontSize: '0.85rem',
+            fontSize: 'var(--text-sm)',
             fontWeight: 500,
           }}
         >
@@ -54,7 +54,7 @@ const PublicationCard = ({ publication }) => {
         </a>
       </div>
       {publication.note && (
-        <p style={{ marginTop: '0.75rem', fontSize: '0.75rem', color: 'var(--color-text-muted)', fontStyle: 'italic' }}>
+        <p style={{ marginTop: '0.75rem', fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', fontStyle: 'italic' }}>
           {publication.note}
         </p>
       )}

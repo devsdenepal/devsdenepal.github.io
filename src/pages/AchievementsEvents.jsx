@@ -23,7 +23,7 @@ const AchievementsEventsPage = () => {
     <Layout>
       <Container>
         <h1 style={{ marginBottom: '0.5rem' }}>Achievements &amp; Events</h1>
-        <p style={{ marginBottom: '2rem', color: 'var(--color-text-paragraph)', fontSize: '1rem', lineHeight: 1.55 }}>
+        <p style={{ marginBottom: '2rem', color: 'var(--color-text-paragraph)', fontSize: 'var(--text-base)', lineHeight: 1.55 }}>
           A structured record of professional recognition, technical events, hackathons, workshops,
           and community activities. Certifications and credentials are maintained in the separate
           credentials archive on the About page.
