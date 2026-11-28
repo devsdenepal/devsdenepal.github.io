@@ -149,7 +149,7 @@
       "name": "PhantomBlitz",
       "slug": "phantomblitz",
       "shortDescription": "Python reverse-shell payload generator producing executables with remote command, OS, clipboard, screenshot, and LAN analysis capabilities.",
-      "detailedDescription": "PhantomBlitz is a Python-based framework that generates configurable executable payloads for reverse TCP sessions and remote command execution. Its toolkit covers CLI command execution, OS information collection, clipboard text management, screenshot capture, LAN traffic analysis, file serving, WLAN profile generation, and keylogging. It was listed 5th in FOSS Post's 'Top 7 Maintained Open Source RAT Tools'.",
+      "detailedDescription": "PhantomBlitz is a Python-based framework that generates configurable executable payloads for reverse TCP sessions and remote command execution. Its toolkit covers CLI command execution, OS information collection, clipboard text management, screenshot capture, LAN traffic analysis, file serving, WLAN profile generation, and keylogging. It was listed 5th by FOSS Post and 16th by MEDevel.com among maintained open-source RAT tools.",
       "category": "Cybersecurity",
       "status": "public",
       "startDate": null,

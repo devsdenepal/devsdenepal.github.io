@@ -31,6 +31,21 @@
       "featured": true
     },
     {
+      "name": "PhantomBlitz Listed in 20 Open-source Free RAT Tools",
+      "issuer": "MEDevel.com",
+      "date": "2023-10-16",
+      "description": "PhantomBlitz was listed 16th in MEDevel.com's '20 Open-source Free RAT (Remote Administration Tool) for Windows, Linux, and macOS'.",
+      "category": "recognition",
+      "credentialUrl": "https://medevel.com/18-os-rat-list/",
+      "credentialIdentifier": null,
+      "verificationStatus": "publicly_documented",
+      "relatedOrganization": "Krimson Squad",
+      "relatedEvent": null,
+      "supportingEvidence": "Published article lists PhantomBlitz at position 16 and links the Krimson-Squad repository.",
+      "type": "individual",
+      "featured": false
+    },
+    {
       "name": "Second Runner-Up — Provincial Level CodeFest 2025",
       "issuer": "CodeFest 2025 Organizers",
       "date": "2025",
