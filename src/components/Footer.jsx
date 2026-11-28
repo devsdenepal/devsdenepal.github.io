@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { FaGithub, FaLinkedin, FaArrowUp } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
-import { AnimatePresence, motion as Motion } from 'framer-motion';
-import { EASE_ENTER, fadeUp, viewport } from '../lib/motion';
+import { AnimatePresence, motion } from 'motion/react'; // eslint-disable-line no-unused-vars
 import logo from '/assets/logo.png';
+import { scrollTo } from '../lib/smoothScroll.js';
 
 const footerLinks = [
   { name: 'Work', slug: '/work' },
@@ -21,15 +21,15 @@ const Footer = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const scrollToTop = () => {
+    scrollTo('#home', { offset: 0 });
+  };
 
   return (
-    <Motion.footer
+    <motion.footer
       className="border-t border-border bg-surface"
-      initial="visible"
-      whileInView="visible"
-      viewport={viewport}
-      variants={fadeUp}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
@@ -74,7 +74,7 @@ const Footer = () => {
                 <NavLink
                   to={link.slug}
                   end={link.slug === '/'}
-                  className="text-sm text-text-muted transition-colors duration-tactile ease-enter hover:text-primary"
+                  className="text-sm text-text-muted transition-colors hover:text-accent"
                 >
                   {link.name}
                 </NavLink>
@@ -84,24 +84,24 @@ const Footer = () => {
 
           <AnimatePresence>
             {showScroll && (
-              <Motion.button
+              <motion.button
                 key="scroll-top"
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Scroll to top"
-                className="inline-flex h-10 w-10 items-center justify-center self-end rounded-full bg-primary text-primary-dark shadow-md transition-colors duration-tactile ease-enter hover:bg-primary-hover active:scale-[0.97] md:self-auto"
+                className="inline-flex h-10 w-10 items-center justify-center self-end rounded-full bg-accent text-bg shadow-md transition-colors hover:bg-accent-2 active:scale-[0.97] md:self-auto"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
-                transition={{ duration: 0.2, ease: EASE_ENTER }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               >
                 <FaArrowUp />
-              </Motion.button>
+              </motion.button>
             )}
           </AnimatePresence>
         </div>
       </div>
-    </Motion.footer>
+    </motion.footer>
   );
 };
 

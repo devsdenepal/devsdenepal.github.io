@@ -1,9 +1,8 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import identity from '../data/identity.json';
 import experience from '../data/experience.json';
 
 export default function AboutSection() {
+  // Group experience by organization
   const byOrg = new Map();
   experience.experiences.forEach((role) => {
     const group = byOrg.get(role.organization) || [];
@@ -22,15 +21,15 @@ export default function AboutSection() {
     <section
       id="about"
       className="page-section relative z-10"
-      style={{ backgroundColor: 'var(--surface)' }}
+      style={{ backgroundColor: 'var(--color-surface)' }}
     >
       <div className="max-w-4xl mx-auto px-6">
-        <div ref={headingRef} className="mb-8">
+        <div className="mb-8">
           <span className="section-label">About me</span>
           <h2 className="mb-4">I build tools that help people see clearly</h2>
         </div>
 
-        <p ref={introRef} className="mb-10 text-lg leading-relaxed text-text-muted">
+        <p className="mb-10 text-lg leading-relaxed text-text-muted">
           I build AI design tools and OSINT tooling for creatives and
           researchers. My work sits at the intersection of applied AI,
           open-source intelligence, and security research. Everything I ship
@@ -38,7 +37,7 @@ export default function AboutSection() {
         </p>
 
         {/* Experience timeline grouped by org */}
-        <div ref={timelineRef} className="space-y-10">
+        <div className="space-y-10">
           {[...byOrg.entries()].map(([organization, roles]) => (
             <section key={organization} className="mb-8">
               <h3 className="mb-3 text-lg font-semibold">

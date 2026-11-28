@@ -6,37 +6,25 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* OKLCH design tokens */
-  --bg: oklch(0.14 0.008 280);
-  --surface: oklch(0.17 0.008 280);
-  --surface-2: oklch(0.21 0.008 280);
-  --text: oklch(0.96 0.01 280);
-  --text-muted: oklch(0.62 0.01 280);
-  --accent: oklch(0.78 0.19 100); /* electric lime - signature color */
+  --color-bg: oklch(0.14 0.008 280);
+  --color-surface: oklch(0.17 0.008 280);
+  --color-surface-2: oklch(0.21 0.008 280);
+  --color-text: oklch(0.96 0.01 280);
+  --color-text-paragraph: oklch(0.96 0.01 280);
+  --color-text-heading: oklch(0.96 0.01 280);
+  --color-text-muted: oklch(0.62 0.01 280);
+  --color-accent: oklch(0.78 0.19 100); /* electric lime - signature color */
   /* alternative accent option: vivid violet oklch(0.75 0.18 290) */
-  --accent-2: oklch(0.72 0.18 290); /* vivid violet - complementary, used sparingly */
-  --border: oklch(0.28 0.01 280);
+  --color-accent-2: oklch(0.72 0.18 290); /* vivid violet - complementary, used sparingly */
+  --color-panel: var(--color-surface);
+  --color-panel-raised: var(--color-surface-2);
+  --color-border: oklch(0.28 0.01 280);
 
-  --color-ink: var(--text);
-  --color-surface: var(--surface);
-  --color-panel: var(--surface);
-  --color-panel-raised: var(--surface-2);
-  --color-border: var(--border);
-  --color-text-heading: var(--text);
-  --color-text-paragraph: var(--text);
-  --color-text-muted: var(--text-muted);
-  --color-primary: var(--accent);
-  --color-primary-tint: oklch(0.85 0.15 100);
+  --color-primary: var(--color-accent);
+  --color-primary-hover: var(--color-accent-2);
   --color-primary-dark: oklch(0.5 0.12 100);
-  --color-primary-hover: oklch(0.85 0.15 100);
-  --color-secondary: var(--accent-2);
-  --color-secondary-tint: oklch(0.8 0.14 290);
-  --color-secondary-dark: oklch(0.5 0.14 290);
-  --color-secondary-hover: oklch(0.8 0.14 290);
-  --color-tertiary: #eab308;
-  --color-tertiary-tint: #fde047;
-  --color-tertiary-dark: #713f12;
-  --color-tertiary-hover: #ca8a04;
-  --color-focus: var(--accent);
+  --color-primary-tint: oklch(0.85 0.15 100);
+  --color-focus: var(--color-accent);
 
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
@@ -61,7 +49,7 @@
   --breakpoint-xs: 480px;
   --breakpoint-sm: 576px;
   --breakpoint-md: 768px;
-  --breakpoint-lg: 992px;
+  --breakpoint-lg: 768px;
   --breakpoint-xl: 1200px;
   --breakpoint-2xl: 1440px;
 }

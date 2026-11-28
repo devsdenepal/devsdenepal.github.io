@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { NavLink } from 'react-router-dom';
 import projects from '../data/projects.json';
 
@@ -12,7 +11,7 @@ export default function WorkSection() {
   const categories = ['all', ...new Set(projects.projects.map((p) => p.category))];
 
   return (
-    <section id="work" className="page-section relative z-10" style={{ backgroundColor: 'var(--bg)' }}>
+    <section id="work" className="page-section relative z-10" style={{ backgroundColor: 'var(--color-bg)' }}>
       <div className="max-w-6xl mx-auto px-6">
         <div className="mb-8">
           <span className="section-label">Work</span>

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import { NavLink } from 'react-router-dom';
 import { gsap, ScrollTrigger, SplitText } from '../lib/gsap.js';
 import Cursor from '../components/fx/Cursor';
@@ -9,7 +8,6 @@ import Magnetic from '../components/fx/Magnetic';
 import ScrollProgress from '../components/fx/ScrollProgress';
 import identity from '../data/identity.json';
 import achievements from '../data/achievements.json';
-import HeroImage from '../assets/img.png';
 
 export default function HomeSection() {
   const nameRef = useRef(null);
@@ -69,7 +67,7 @@ export default function HomeSection() {
     // Stat row count-up
     const statEls = statRef.current?.querySelectorAll('[data-stat]') || [];
     statEls.forEach((el) => {
-      const final = parseInt(el.getAttribute('data-stat')!, 10);
+      const final = parseInt(el.getAttribute('data-stat') || '0', 10);
       gsap.fromTo(
         el,
         { innerText: 0 },
@@ -125,7 +123,7 @@ export default function HomeSection() {
       <section
         id="home"
         className="page-section relative min-h-screen flex items-center justify-center px-6 pt-20"
-        style={{ backgroundColor: 'var(--bg)' }}
+        style={{ backgroundColor: 'var(--color-bg)' }}
       >
         <div className="max-w-6xl mx-auto w-full grid items-center gap-10 lg:grid-cols-2">
           <div className="flex flex-col items-start z-10">
@@ -172,7 +170,7 @@ export default function HomeSection() {
               <div className="absolute inset-0 border-[2px] border-accent/30 rounded-full animate-[spin_10s_linear_infinite]" />
               <img
                 ref={photoRef}
-                src={HeroImage}
+                src="/assets/img.png"
                 alt={identity.fullName}
                 className="w-full h-auto object-contain rounded-2xl relative z-10 shadow-[0_0_40px_rgba(34,197,94,0.15)]"
                 width={400}

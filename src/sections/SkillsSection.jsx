@@ -44,7 +44,7 @@ export default function SkillsSection() {
     <section
       id="skills"
       className="page-section relative z-10"
-      style={{ backgroundColor: 'var(--bg)' }}
+      style={{ backgroundColor: 'var(--color-bg)' }}
     >
       <div className="max-w-4xl mx-auto px-6">
         <div className="mb-8">

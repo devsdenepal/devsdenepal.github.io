@@ -1,29 +1,61 @@
-import React from "react";
-import { MotionConfig } from "framer-motion";
-import AboutPage from "./pages/About";
-import PublicationsPage from "./pages/Publications";
-import ContactPage from "./pages/Contact";
-import WorkPage from "./pages/Work";
-import WorkCaseStudy from "./pages/WorkCaseStudy";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import React, { useEffect, useRef } from 'react';
+import { AnimatePresence, MotionConfig } from 'motion/react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { ScrollTrigger } from './lib/gsap.js';
+import { initSmoothScroll, destroySmoothScroll, scrollTo } from './lib/smoothScroll.js';
 import './styles/index.css'
-import Home from "./pages/Home";
-import NavBar from "./components/Navbar";
-import FooterComponent from "./components/Footer";
-import Layout from "./components/Layout";
+
+// Sections
+import HomeSection from './sections/HomeSection';
+import AboutSection from './sections/AboutSection';
+import SkillsSection from './sections/SkillsSection';
+import FocusSection from './sections/FocusSection';
+import WorkSection from './sections/WorkSection';
+import ExperienceSection from './sections/ExperienceSection';
+import WritingSection from './sections/WritingSection';
+import ContactSection from './sections/ContactSection';
+
+// Pages
+import WorkCaseStudy from './pages/WorkCaseStudy';
+import PublicationsPage from './pages/Publications';
+import ContactPage from './pages/Contact';
+
+// Components
+import NavBar from './components/Navbar';
+import FooterComponent from './components/Footer';
 
 function App() {
+  const lenisRef = useRef(null);
+
+  useEffect(() => {
+    const lenis = initSmoothScroll();
+    lenisRef.current = lenis;
+
+    return () => {
+      destroySmoothScroll();
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
+  }, []);
+
+  const handleScrollTo = (path) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(path, { offset: -80 });
+    } else {
+      scrollTo(path, { offset: -80 });
+    }
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <NavBar />
+        <NavBar onScrollTo={handleScrollTo} />
         <Routes>
-          <Route path="/" element={<Layout><Home /></Layout>} />
-          <Route path="/about" element={<Layout><AboutPage /></Layout>} />
-          <Route path="/work" element={<Layout><WorkPage /></Layout>} />
-          <Route path="/work/:slug" element={<Layout><WorkCaseStudy /></Layout>} />
-          <Route path="/writing" element={<Layout><PublicationsPage /></Layout>} />
-          <Route path="/contact" element={<Layout><ContactPage /></Layout>} />
+          <Route path="/" element={<HomeSection />} />
+          <Route path="/about" element={<AboutSection />} />
+          <Route path="/work" element={<WorkSection />} />
+          <Route path="/work/:slug" element={<WorkCaseStudy />} />
+          <Route path="/writing" element={<WritingSection />} />
+          <Route path="/contact" element={<ContactPage />} />
 
           <Route path="/tech-stack" element={<Navigate to="/about" replace />} />
           <Route path="/organizations" element={<Navigate to="/about" replace />} />
@@ -34,7 +66,7 @@ function App() {
         <FooterComponent />
       </BrowserRouter>
     </MotionConfig>
-  )
+  );
 }
 
 export default App

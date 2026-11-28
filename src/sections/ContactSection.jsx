@@ -3,7 +3,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="page-section relative z-10" style={{ backgroundColor: 'var(--surface)' }}>
+    <section id="contact" className="page-section relative z-10" style={{ backgroundColor: 'var(--color-surface)' }}>
       <div className="max-w-3xl mx-auto px-6 text-center">
         <span className="section-label">Get in touch</span>
         <h2 className="mb-6">Let's talk</h2>

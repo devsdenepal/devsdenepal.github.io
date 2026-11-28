@@ -1,9 +1,8 @@
 import logo from '/assets/logo.png';
 import { NavLink } from 'react-router-dom';
 import React, { useState } from 'react';
-import { AnimatePresence, motion as Motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react'; // eslint-disable-line no-unused-vars
 import { RiMenuFill, RiCloseLine } from 'react-icons/ri';
-import { EASE_ENTER } from '../lib/motion';
 
 const NavList = [
   { name: 'Work', slug: '/work' },
@@ -12,15 +11,20 @@ const NavList = [
   { name: 'Contact', slug: '/contact' },
 ];
 
-const NavBar = () => {
+const NavBar = ({ onScrollTo }) => {
   const [show, setShow] = useState(false);
 
+  const handleNavClick = (slug) => {
+    setShow(false);
+    if (onScrollTo) onScrollTo(slug);
+  };
+
   return (
-    <Motion.nav
+    <motion.nav
       className="sticky top-0 z-50 border-b border-border bg-surface"
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: EASE_ENTER }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
         <button
@@ -45,9 +49,10 @@ const NavBar = () => {
               <NavLink
                 to={item.slug}
                 end={item.slug === '/'}
+                onClick={() => handleNavClick(item.slug)}
                 className={({ isActive }) =>
-                  `font-mono text-sm transition-colors duration-tactile ease-enter ${
-                    isActive ? 'text-primary' : 'text-text-paragraph hover:text-primary'
+                  `font-mono text-sm transition-colors ${
+                    isActive ? 'text-accent' : 'text-text-paragraph hover:text-accent'
                   }`
                 }
               >
@@ -60,7 +65,7 @@ const NavBar = () => {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary inline-flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-tactile ease-enter hover:bg-primary-hover"
+              className="btn-primary inline-flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent-2"
             >
               Resume
             </a>
@@ -70,13 +75,13 @@ const NavBar = () => {
 
       <AnimatePresence>
         {show && (
-          <Motion.div
+          <motion.div
             key="mobile-menu"
             className="fixed inset-0 z-[60] flex origin-top flex-col gap-6 bg-surface p-6 md:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.22, ease: EASE_ENTER }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             <button
               type="button"
@@ -92,10 +97,10 @@ const NavBar = () => {
                   <NavLink
                     to={item.slug}
                     end={item.slug === '/'}
-                    onClick={() => setShow(false)}
+                    onClick={() => handleNavClick(item.slug)}
                     className={({ isActive }) =>
-                      `block font-mono text-lg transition-colors duration-tactile ease-enter ${
-                        isActive ? 'text-primary' : 'text-text-paragraph hover:text-primary'
+                      `block font-mono text-lg transition-colors ${
+                        isActive ? 'text-accent' : 'text-text-paragraph hover:text-accent'
                       }`
                     }
                   >
@@ -115,10 +120,10 @@ const NavBar = () => {
                 </a>
               </li>
             </ul>
-          </Motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
-    </Motion.nav>
+    </motion.nav>
   );
 };
 

@@ -16,7 +16,7 @@ export default function WritingSection() {
   );
 
   return (
-    <section id="writing" className="page-section relative z-10" style={{ backgroundColor: 'var(--bg)' }}>
+    <section id="writing" className="page-section relative z-10" style={{ backgroundColor: 'var(--color-bg)' }}>
       <div className="max-w-5xl mx-auto px-6">
         <div className="mb-8">
           <span className="section-label">Writing</span>

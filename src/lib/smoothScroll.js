@@ -1,5 +1,5 @@
 import Lenis from 'lenis';
-import { gsap } from './gsap.js';
+import { gsap, ScrollTrigger } from './gsap.js';
 
 let lenis = null;
 

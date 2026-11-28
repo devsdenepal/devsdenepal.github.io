@@ -6,8 +6,8 @@ export default function FocusSection() {
       id="focus"
       className="page-section relative z-10"
       style={{
-        backgroundColor: 'var(--text)',
-        color: 'var(--bg)',
+        backgroundColor: 'var(--color-text)',
+        color: 'var(--color-bg)',
       }}
     >
       <div className="max-w-4xl mx-auto px-6 text-center">

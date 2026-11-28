@@ -72,7 +72,7 @@ export default function ExperienceSection() {
   }, []);
 
   return (
-    <section id="experience" className="page-section relative z-10" style={{ backgroundColor: 'var(--surface)' }}>
+    <section id="experience" className="page-section relative z-10" style={{ backgroundColor: 'var(--color-surface)' }}>
       <div className="max-w-5xl mx-auto px-6">
         <div className="mb-8">
           <span className="section-label">Experience</span>
