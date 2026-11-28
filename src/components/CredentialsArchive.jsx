@@ -1,63 +1,40 @@
 import React from 'react';
 
-const CredentialCard = ({ credential }) => {
-  return (
-    <article className="jobContainer">
-      <h4 style={{ margin: '0 0 0.5rem 0' }}>{credential.name}</h4>
-      <h5 style={{ margin: '0 0 0.25rem 0' }}>{credential.issuingOrganization}</h5>
-      <p className="text-muted" style={{ margin: '0 0 0.75rem 0', fontSize: 'var(--text-base)' }}>
-        {credential.category} · {credential.issueDate}
-      </p>
-      {credential.relatedSkills && credential.relatedSkills.length > 0 && (
-        <div style={{ marginBottom: '0.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-          {credential.relatedSkills.map((skill, i) => (
-            <span
-              key={i}
-              style={{
-                fontSize: 'var(--text-xs)',
-                padding: '0.2rem 0.5rem',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-full)',
-                color: 'var(--color-text-muted)',
-                background: 'var(--color-panel)',
-              }}
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-      )}
-      {credential.verificationUrl && (
-        <a
-          href={credential.verificationUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            color: 'var(--color-primary)',
-            textDecoration: 'none',
-            fontSize: 'var(--text-base)',
-            fontWeight: 500,
-          }}
-        >
-          Verify credential →
-        </a>
-      )}
-      {!credential.verificationUrl && (
-        <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)' }}>
-          Listed on issuer/platform profile.
-        </p>
-      )}
-    </article>
-  );
-};
+const CredentialCard = ({ credential }) => (
+  <article className="card">
+    <h4 className="mb-2">{credential.name}</h4>
+    <h5 className="mb-2 text-sm text-text-muted">{credential.issuingOrganization}</h5>
+    <p className="mb-3 text-base text-text-paragraph">
+      {credential.category} · {credential.issueDate}
+    </p>
+
+    {credential.relatedSkills && credential.relatedSkills.length > 0 && (
+      <div className="mb-3 flex flex-wrap gap-2">
+        {credential.relatedSkills.map((skill, i) => (
+          <span key={i} className="tag">{skill}</span>
+        ))}
+      </div>
+    )}
+
+    {credential.verificationUrl && (
+      <a href={credential.verificationUrl} target="_blank" rel="noopener noreferrer" className="link-arrow">
+        View credential →
+      </a>
+    )}
+    {!credential.verificationUrl && (
+      <p className="text-sm text-text-muted">Listed on issuer or platform profile.</p>
+    )}
+    {credential.note && <p className="mt-2 text-sm italic text-text-muted">{credential.note}</p>}
+  </article>
+);
 
 const CredentialsArchive = ({ data }) => (
   <section className="page-section" aria-labelledby="credentials-heading">
-    <h2 id="credentials-heading">Credentials &amp; Certifications</h2>
-    <p style={{ marginBottom: '2rem', color: 'var(--color-text-paragraph)', fontSize: 'var(--text-base)' }}>
+    <h2 id="credentials-heading" className="mb-4">Credentials and Certifications</h2>
+    <p className="mb-8 text-base text-text-paragraph">
       Recognitions and certifications across security, cloud, and professional development.
     </p>
-    <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
       {data.map((credential) => (
         <CredentialCard key={credential.name} credential={credential} />
       ))}

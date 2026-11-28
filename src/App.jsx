@@ -6,7 +6,7 @@ import OrganizationsPage from "./pages/Organizations";
 import PublicationsPage from "./pages/Publications";
 import AchievementsEventsPage from "./pages/AchievementsEvents";
 import { HashRouter, Routes, Route } from "react-router-dom";
-import './styles/App.scss'
+import './styles/index.css'
 import Home from "./pages/Home";
 import NavBar from "./components/Navbar";
 import FooterComponent from "./components/Footer";

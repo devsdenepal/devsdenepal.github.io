@@ -1,6 +1,6 @@
 import React from 'react';
 import { RiMapPin2Line } from 'react-icons/ri';
-import { Col, Row, Container } from 'react-bootstrap';
+import { NavLink } from 'react-router-dom';
 import TitleBox from '../components/TitleBox';
 import HeroImage from '/assets/img.png';
 import TechStack from '../components/TechStack';
@@ -13,136 +13,113 @@ const Home = () => {
   const currentRoles = experience.experiences.filter(
     (role) => role.status === 'current'
   );
-  const featuredProjects = projects.projects.filter((p) => p.featured);
+  const featuredProjects = projects.projects.filter((project) => project.featured);
 
   return (
     <>
-      {/* Hero and identity */}
       <section className="page-section" id="home" aria-labelledby="home-heading">
-        <Row className="align-items-center">
-          <Col
-            lg={6}
-            className="d-flex flex-column justify-content-center align-items-start"
-           >
-            <h1 id="home-heading">
-              {identity.fullName}
-            </h1>
-            <p className="text-accent" style={{ fontSize: 'var(--text-xl)', fontWeight: 500, marginBottom: '1.5rem' }}>
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="flex flex-col items-start">
+            <h1 id="home-heading">{identity.fullName}</h1>
+            <p className="mt-3 text-xl font-medium text-primary">
               {identity.headline}
             </p>
-            <p className="mt-3" style={{ fontSize: 'var(--text-lg)', lineHeight: '1.6', marginBottom: '2rem' }}>
+            <p className="mt-4 text-lg leading-relaxed text-text-paragraph">
               {identity.bio}
             </p>
-            <div className="mt-4 d-flex gap-3 align-items-center" style={{ fontSize: 'var(--text-base)', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <RiMapPin2Line size={14} style={{ marginTop: '1px' }} />
-              {identity.location}
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-base text-text-muted">
+              <span className="inline-flex items-center gap-2">
+                <RiMapPin2Line size={14} className="shrink-0" />
+                {identity.location}
+              </span>
               <a
                 href={identity.canonicalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--color-primary)', textDecoration: 'none' }}
+                className="font-medium text-primary hover:text-primary-hover"
               >
-                → {new URL(identity.canonicalUrl).hostname}
+                {new URL(identity.canonicalUrl).hostname}
               </a>
             </div>
-          </Col>
-          <Col
-            lg={6}
-            className="d-flex justify-content-center align-items-center"
-           >
+          </div>
+
+          <div className="flex justify-center">
             <img
               src={HeroImage}
               alt={identity.fullName}
-              className="img-fluid"
-              style={{ maxHeight: '350px', objectFit: 'contain' }}
+              className="max-h-88 w-full object-contain"
+              loading="lazy"
             />
-          </Col>
-        </Row>
+          </div>
+        </div>
       </section>
 
-      {/* Current professional involvement */}
       {currentRoles.length > 0 && (
-        <section id="current-involvement" aria-labelledby="current-heading" className="mb-5 page-section">
+        <section id="current-involvement" aria-labelledby="current-heading" className="page-section">
           <TitleBox
             heading="Current Involvement"
             description="Where I focus my time right now"
           />
-          <div className="row gy-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {currentRoles.map((role) => (
-              <Col key={role.role} lg={6} md={12}>
-                <div className="jobContainer">
-                  <h4>
-                    {role.role}
-                    <span className="status-current" style={{ marginLeft: '0.5rem', fontSize: 'var(--text-sm)' }}>Current</span>
-                  </h4>
-                  <p className="mb-2">
-                    {role.organization}
-                    {role.startDate && <span className="text-muted" style={{ marginLeft: '0.5rem' }}>· {role.startDate}</span>}
-                  </p>
-                  {role.responsibilities && role.responsibilities.length > 0 && (
-                    <ul className="mb-0">
-                      {role.responsibilities.map((responsibility, i) => (
-                        <li key={i}>{responsibility}</li>
-                      ))}
-                    </ul>
+              <article key={`${role.role}-${role.organization}`} className="card">
+                <h4 className="flex flex-wrap items-center gap-3">
+                  {role.role}
+                  <span className="badge-label border-primary bg-primary/10 text-primary">
+                    Current
+                  </span>
+                </h4>
+                <p className="mt-3 text-base text-text-paragraph">
+                  {role.organization}
+                  {role.startDate && (
+                    <span className="text-text-muted"> · {role.startDate}</span>
                   )}
-                </div>
-              </Col>
+                </p>
+                {role.responsibilities && role.responsibilities.length > 0 && (
+                  <ul className="mt-3 list-inside list-disc space-y-1 text-base text-text-paragraph">
+                    {role.responsibilities.map((responsibility, index) => (
+                      <li key={index}>{responsibility}</li>
+                    ))}
+                  </ul>
+                )}
+              </article>
             ))}
           </div>
         </section>
       )}
 
-      {/* Featured projects */}
       {featuredProjects.length > 0 && (
         <section id="projects" aria-labelledby="projects-heading" className="page-section">
           <TitleBox
             heading="Featured Projects"
-            description="A curated selection of strong work"
+            description="Selected work across AI, OSINT, and security"
           />
-          <div className="project-grid">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {featuredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
-          <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
-            <a
-              href="/projects"
-              className="archive-link"
-            >
-              View all projects →
-            </a>
+          <div className="mt-8 text-center">
+            <NavLink to="/projects" className="link-arrow">
+              View all projects
+            </NavLink>
           </div>
         </section>
       )}
 
-      {/* Tech stack */}
       <section id="tech-stack" aria-labelledby="tech-heading" className="page-section">
         <TitleBox
           heading="Tech Stack"
           description="Technologies I work with"
         />
-        <Container>
-          <TechStack />
-        </Container>
+        <TechStack />
       </section>
 
-      {/* Links to the rest of the site */}
-      <section id="more" aria-labelledby="more-heading" className="page-section" style={{ textAlign: 'center', marginTop: '4rem' }}>
+      <section id="more" aria-labelledby="more-heading" className="page-section text-center">
         <h2 id="more-heading">More on this site</h2>
-        <div className="d-flex justify-content-center gap-4 flex-wrap" style={{ marginTop: '2rem' }}>
-          <a
-            href="/about"
-            className="archive-link"
-          >
-            About me
-          </a>
-          <a
-            href="/projects"
-            className="archive-link"
-          >
-            View projects
-          </a>
+        <div className="mt-8 flex flex-wrap justify-center gap-6">
+          <NavLink to="/about" className="link-arrow">About me</NavLink>
+          <NavLink to="/projects" className="link-arrow">View projects</NavLink>
         </div>
       </section>
     </>

@@ -1,5 +1,4 @@
 import React from 'react';
-import { Container } from 'react-bootstrap';
 import achievements from '../data/achievements.json';
 import events from '../data/events.json';
 import AchievementCard from '../components/AchievementCard';
@@ -7,56 +6,63 @@ import EventCard from '../components/EventCard';
 import Layout from '../components/Layout';
 
 const renderGrid = (items, renderItem) => (
-  <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
     {items.map(renderItem)}
   </div>
 );
 
 const AchievementsEventsPage = () => {
-  const featuredAchievements = achievements.achievements.filter((a) => a.featured);
-  const otherAchievements = achievements.achievements.filter((a) => !a.featured);
-
-  const featuredEvents = events.events.filter((e) => e.featured);
-  const otherEvents = events.events.filter((e) => !e.featured);
+  const featuredAchievements = achievements.achievements.filter((achievement) => achievement.featured);
+  const otherAchievements = achievements.achievements.filter((achievement) => !achievement.featured);
+  const featuredEvents = events.events.filter((event) => event.featured);
+  const otherEvents = events.events.filter((event) => !event.featured);
 
   return (
     <Layout>
-      <Container>
-        <h1 style={{ marginBottom: '0.5rem' }}>Achievements &amp; Events</h1>
-        <p style={{ marginBottom: '2rem', color: 'var(--color-text-paragraph)', fontSize: 'var(--text-base)', lineHeight: 1.55 }}>
-          A structured record of professional recognition, technical events, hackathons, workshops,
-          and community activities. Certifications and credentials are maintained in the separate
-          credentials archive on the About page.
+      <header className="mb-8">
+        <h1 className="mb-3">Achievements &amp; Events</h1>
+        <p className="text-base leading-relaxed text-text-paragraph">
+          A structured record of professional recognition, technical events, hackathons,
+          workshops, and community activities. Certifications and credentials are in the
+          separate credentials archive on the About page.
         </p>
+      </header>
 
-        {featuredAchievements.length > 0 && (
-          <section className="page-section" aria-labelledby="featured-achievements-heading">
-            <h2 id="featured-achievements-heading">Featured Achievements</h2>
-            {renderGrid(featuredAchievements, (a) => <AchievementCard key={a.name} {...a} />)}
-          </section>
-        )}
+      {featuredAchievements.length > 0 && (
+        <section className="page-section" aria-labelledby="featured-achievements-heading">
+          <h2 id="featured-achievements-heading" className="mb-8">Featured Achievements</h2>
+          {renderGrid(featuredAchievements, (achievement) => (
+            <AchievementCard key={achievement.name} achievement={achievement} />
+          ))}
+        </section>
+      )}
 
-        {otherAchievements.length > 0 && (
-          <section className="page-section" aria-labelledby="achievements-heading">
-            <h2 id="achievements-heading">Achievements</h2>
-            {renderGrid(otherAchievements, (a) => <AchievementCard key={a.name} {...a} />)}
-          </section>
-        )}
+      {otherAchievements.length > 0 && (
+        <section className="page-section" aria-labelledby="achievements-heading">
+          <h2 id="achievements-heading" className="mb-8">Achievements</h2>
+          {renderGrid(otherAchievements, (achievement) => (
+            <AchievementCard key={achievement.name} achievement={achievement} />
+          ))}
+        </section>
+      )}
 
-        {featuredEvents.length > 0 && (
-          <section className="page-section" aria-labelledby="featured-events-heading">
-            <h2 id="featured-events-heading">Featured Events</h2>
-            {renderGrid(featuredEvents, (e) => <EventCard key={e.name} {...e} />)}
-          </section>
-        )}
+      {featuredEvents.length > 0 && (
+        <section className="page-section" aria-labelledby="featured-events-heading">
+          <h2 id="featured-events-heading" className="mb-8">Featured Events</h2>
+          {renderGrid(featuredEvents, (event) => (
+            <EventCard key={event.name} event={event} />
+          ))}
+        </section>
+      )}
 
-        {otherEvents.length > 0 && (
-          <section className="page-section" aria-labelledby="events-heading">
-            <h2 id="events-heading">Events</h2>
-            {renderGrid(otherEvents, (e) => <EventCard key={e.name} {...e} />)}
-          </section>
-        )}
-      </Container>
+      {otherEvents.length > 0 && (
+        <section className="page-section" aria-labelledby="events-heading">
+          <h2 id="events-heading" className="mb-8">Events</h2>
+          {renderGrid(otherEvents, (event) => (
+            <EventCard key={event.name} event={event} />
+          ))}
+        </section>
+      )}
     </Layout>
   );
 };

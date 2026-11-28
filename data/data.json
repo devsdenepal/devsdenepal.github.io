@@ -1,8 +1,8 @@
 {
     "techStack": [
        {
-        "name": "bootstrap",
-        "image": "/assets/bootstrap.svg"
+        "name": "tailwind",
+        "image": "/assets/tailwind.svg"
        },
        {
         "name": "javascript",

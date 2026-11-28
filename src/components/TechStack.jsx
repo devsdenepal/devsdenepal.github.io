@@ -1,15 +1,27 @@
-import React from "react";
+import React from 'react';
 import data from '/data/data.json';
-const TechStack = () => {
-  return (
-    <div className="row mt-4 mb-4" >
-      {data.techStack.map((tech, index) => (
-        <div className="col-2 gy-4" key={index}>
-          <img src={tech.image} alt={tech.name} className="img-fluid" width={80} height={80}/>
-        </div>
-      ))}
-    </div>
-  );
-};
+
+const TechStack = () => (
+  <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+    {data.techStack.map((tech) => (
+      <div
+        key={tech.name}
+        className="flex flex-col items-center gap-2 rounded-lg border border-border bg-panel p-4 text-center"
+      >
+        <img
+          src={tech.image}
+          alt={tech.name}
+          className="h-14 w-14 object-contain"
+          loading="lazy"
+          width={56}
+          height={56}
+        />
+        <span className="font-mono text-xs text-text-paragraph capitalize">
+          {tech.name}
+        </span>
+      </div>
+    ))}
+  </div>
+);
 
 export default TechStack;

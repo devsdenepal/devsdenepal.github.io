@@ -1,95 +1,43 @@
 import React from 'react';
 
-const ResearchEntry = ({ research }) => {
-  return (
-    <article className="jobContainer" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', height: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
-        <span
-          style={{
-            fontSize: 'var(--text-xs)',
-            padding: '0.15rem 0.5rem',
-            border: '1px solid',
-            borderColor: 'var(--color-secondary)',
-            borderRadius: 'var(--radius-full)',
-            color: 'var(--color-secondary)',
-            background: 'var(--color-secondary-wash)',
-          }}
-        >
-          {research.publicationStatus}
-        </span>
+const Section = ({ label, children }) => (
+  <div className="mb-4">
+    <h5 className="mb-2 font-mono text-sm text-text-muted">{label}</h5>
+    <p className="text-base text-text-paragraph">{children}</p>
+  </div>
+);
+
+const ResearchEntry = ({ research }) => (
+  <article className="card flex flex-col gap-3">
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <span className="badge-label border-secondary bg-secondary/10 text-secondary">
+        {research.publicationStatus}
+      </span>
+    </div>
+
+    <h4 className="text-lg">{research.title}</h4>
+
+    <Section label="Research question">{research.researchQuestion}</Section>
+    <Section label="Summary">{research.summary}</Section>
+    {research.methodology && <Section label="Methodology">{research.methodology}</Section>}
+    {research.findings && <Section label="Findings">{research.findings}</Section>}
+    {research.limitations && <Section label="Limitations">{research.limitations}</Section>}
+
+    {research.references && research.references.length > 0 && (
+      <div className="mb-4">
+        <h5 className="mb-2 font-mono text-sm text-text-muted">References</h5>
+        <ul className="list-inside list-disc space-y-1">
+          {research.references.map((ref, i) => (
+            <li key={i}>
+              <a href={ref} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:text-primary-hover">
+                {ref}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <h4 style={{ margin: 0, fontSize: 'var(--text-lg)', color: 'var(--color-ink)', lineHeight: 1.3 }}>
-        {research.title}
-      </h4>
-      <div style={{ marginBottom: '1rem' }}>
-        <h5 style={{ margin: '0 0 0.5rem 0', fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-mono)' }}>
-          Research question
-        </h5>
-        <p style={{ margin: 0, fontSize: 'var(--text-base)', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
-          {research.researchQuestion}
-        </p>
-      </div>
-      <div style={{ marginBottom: '1rem' }}>
-        <h5 style={{ margin: '0 0 0.5rem 0', fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-mono)' }}>
-          Summary
-        </h5>
-        <p style={{ margin: 0, fontSize: 'var(--text-base)', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
-          {research.summary}
-        </p>
-      </div>
-      {research.methodology && (
-        <div style={{ marginBottom: '1rem' }}>
-          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-mono)' }}>
-            Methodology
-          </h5>
-          <p style={{ margin: 0, fontSize: 'var(--text-base)', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
-            {research.methodology}
-          </p>
-        </div>
-      )}
-      {research.findings && (
-        <div style={{ marginBottom: '1rem' }}>
-          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-mono)' }}>
-            Findings
-          </h5>
-          <p style={{ margin: 0, fontSize: 'var(--text-base)', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
-            {research.findings}
-          </p>
-        </div>
-      )}
-      {research.limitations && (
-        <div style={{ marginBottom: '1rem' }}>
-          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-mono)' }}>
-            Limitations
-          </h5>
-          <p style={{ margin: 0, fontSize: 'var(--text-base)', color: 'var(--color-text-paragraph)', lineHeight: 1.55 }}>
-            {research.limitations}
-          </p>
-        </div>
-      )}
-      {research.references && research.references.length > 0 && (
-        <div style={{ marginBottom: '1rem' }}>
-          <h5 style={{ margin: '0 0 0.5rem 0', fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-mono)' }}>
-            References
-          </h5>
-          <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
-            {research.references.map((ref, i) => (
-              <li key={i} style={{ marginBottom: '0.25rem' }}>
-                <a
-                  href={ref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: 'var(--color-primary)', textDecoration: 'none', fontSize: 'var(--text-sm)' }}
-                >
-                  {ref}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </article>
-  );
-};
+    )}
+  </article>
+);
 
 export default ResearchEntry;
