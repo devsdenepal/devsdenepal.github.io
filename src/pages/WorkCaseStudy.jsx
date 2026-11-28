@@ -24,9 +24,13 @@ const WorkCaseStudy = () => {
           </p>
 
           {/* TODO: replace with project screenshot. 16:9 image slot. */}
-          <div className="mb-6 flex aspect-video w-full items-center justify-center rounded-lg bg-panel text-sm text-text-muted">
-            {project.name} - image pending
-          </div>
+          {project.image ? (
+            <img src={project.image} alt={project.name} className="aspect-video w-full object-cover mb-6" loading="lazy" />
+          ) : (
+            <div className="mb-6 flex aspect-video w-full items-center justify-center rounded-lg bg-panel text-sm text-text-muted">
+              {project.name} — image pending
+            </div>
+          )}
 
           <div className="mb-6">
             <h3 className="mb-3 font-medium">Outcome</h3>

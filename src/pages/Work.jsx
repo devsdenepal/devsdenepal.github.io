@@ -31,10 +31,14 @@ const WorkPage = () => {
               variants={fadeUp}
             >
               <div className="aspect-video w-full overflow-hidden rounded-t-lg">
-                <div className="flex h-full w-full items-center justify-center bg-panel text-sm text-text-muted">
-                  {/* TODO: add project screenshot/image. 16:9 slot. */}
-                  {project.name} - image pending
-                </div>
+                {project.image ? (
+                  <img src={project.image} alt={project.name} className="w-full h-full object-cover" loading="lazy" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-panel text-sm text-text-muted">
+                    {/* TODO: add project screenshot/image. 16:9 slot. */}
+                    {project.name} — image pending
+                  </div>
+                )}
               </div>
               <div className="p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">

@@ -39,7 +39,7 @@
       "relatedAchievements": [
         "Top 5 Finalist (Frogtoberfest 2026)"
       ],
-      "image": null,
+      "image": "/assets/projects/oovi.png",
       "problem": null,
       "decisions": [],
       "outcome": "Top 5 finalist at Frogtoberfest 2026",
@@ -130,11 +130,10 @@
       ],
       "relatedOrganizations": [],
       "featured": true,
-      "image": null,
+      "image": "/assets/projects/gdns.png",
       "problem": null,
       "decisions": [],
-      "outcome": "DNS-over-HTTPS privacy research published on LinkedIn",
-      "links": {
+      "outcome": "DNS-over-HTTPS privacy research published on LinkedIn",      "links": {
         "repo": "https://github.com/devsdenepal/GDNS",
         "demo": null,
         "writeup": "https://www.linkedin.com/pulse/who-can-see-your-dns-queries-even-over-https-dev-gautam-kumar-183nf"
