@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "name": "Languages",
+      "items": [
+        "Python",
+        "JavaScript",
+        "Bash / Shell",
+        "PowerShell",
+        "HTML",
+        "CSS / SCSS",
+        "SQL",
+        "PHP"
+      ]
+    },
+    {
+      "name": "Frontend & UI",
+      "items": [
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Vite",
+        "Fabric.js",
+        "React Flow"
+      ]
+    },
+    {
+      "name": "Backend, Data & AI",
+      "items": [
+        "FastAPI",
+        "Node.js",
+        "Asyncio",
+        "Uvicorn",
+        "SQLite",
+        "PostgreSQL",
+        "MySQL",
+        "Generative AI APIs",
+        "Ollama",
+        "Design DSL"
+      ]
+    },
+    {
+      "name": "Security, OSINT & Infrastructure",
+      "items": [
+        "DNS / DoH",
+        "ADB",
+        "OSINT",
+        "Networking",
+        "Git & GitHub",
+        "Docker",
+        "Linux",
+        "Tailscale"
+      ]
+    }
+  ]
+}

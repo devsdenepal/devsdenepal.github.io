@@ -65,7 +65,7 @@ export default function ContactSection() {
           </a>
         </div>
         <p className="text-base text-text-muted">
-          I am open to internships, freelance work, and collaboration.
+          I am open to software engineering roles, freelance work, and collaboration.
         </p>
       </div>
     </section>

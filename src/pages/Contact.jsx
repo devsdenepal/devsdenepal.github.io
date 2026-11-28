@@ -41,7 +41,7 @@ const ContactPage = () => {
         </a>
       </p>
       <p className="text-base leading-relaxed text-text-paragraph">
-        I am open to internships, freelance work, and collaboration.
+        I am open to software engineering roles, freelance work, and collaboration.
       </p>
     </section>
   );
