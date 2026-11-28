@@ -4,6 +4,7 @@ import ProjectListPage from "./pages/ProjectList";
 import TechStackPage from "./pages/TechStack";
 import OrganizationsPage from "./pages/Organizations";
 import PublicationsPage from "./pages/Publications";
+import AchievementsEventsPage from "./pages/AchievementsEvents";
 import { HashRouter, Routes, Route } from "react-router-dom";
 import './styles/App.scss'
 import Home from "./pages/Home";
@@ -38,6 +39,7 @@ function App() {
           <Route path="/tech-stack" element={<Layout><TechStackPage /></Layout>} />
           <Route path="/organizations" element={<Layout><OrganizationsPage /></Layout>} />
           <Route path="/publications" element={<Layout><PublicationsPage /></Layout>} />
+          <Route path="/achievements-events" element={<Layout><AchievementsEventsPage /></Layout>} />
         </Routes>
         <FooterComponent />
       </HashRouter>

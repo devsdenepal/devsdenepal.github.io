@@ -24,6 +24,7 @@ const Footer = () => {
     { name: 'Projects', slug: '/projects' },
     { name: 'Organizations', slug: '/organizations' },
     { name: 'Publications', slug: '/publications' },
+    { name: 'Achievements & Events', slug: '/achievements-events' },
   ];
 
   return (
