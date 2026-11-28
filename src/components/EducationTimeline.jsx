@@ -41,7 +41,7 @@ const EducationTimeline = ({ data }) => {
           style={{
             fontSize: '0.75rem',
             padding: '0.2rem 0.5rem',
-            border: '1px solid #282a30',
+            border: '1px solid var(--color-border)',
             borderRadius: '9999px',
             color: 'var(--color-text-muted)',
             background: item.verificationStatus === 'independently_verified' ? 'var(--color-primary-wash)' : 'var(--color-panel)',

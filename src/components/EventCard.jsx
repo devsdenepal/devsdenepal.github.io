@@ -68,7 +68,7 @@ const EventCard = ({ event }) => {
             style={{
               fontSize: '0.7rem',
               padding: '0.15rem 0.5rem',
-              border: '1px solid #282a30',
+              border: '1px solid var(--color-border)',
               borderRadius: '9999px',
               color: 'var(--color-text-paragraph)',
               background: 'var(--color-panel)',

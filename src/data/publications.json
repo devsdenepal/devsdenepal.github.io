@@ -11,7 +11,7 @@
       "originalUrl": "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf",
       "platform": "LinkedIn",
       "featuredImage": null,
-      "relatedProjects": ["project-arjuna"],
+      "relatedProjects": ["arjuna-mapping"],
       "relatedTechnologies": ["SQLite", "Python", "AI-guided search"],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
@@ -164,7 +164,7 @@
       "originalUrl": "https://medium.com/@devgautamkumar/brute-forcing-web-logins-anonymously-xupa-rustam-5ad6753ffe0a",
       "platform": "Medium",
       "featuredImage": null,
-      "relatedProjects": ["xupa-rustam"],
+      "relatedProjects": [],
       "relatedTechnologies": ["Python", "Security Research"],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
@@ -182,7 +182,7 @@
       "originalUrl": "https://medium.com/@devgautamkumar/android-predom-bash-based-adb-exploiting-tool-with-features-like-brute-force-58530354c089",
       "platform": "Medium",
       "featuredImage": null,
-      "relatedProjects": ["andro-predom"],
+      "relatedProjects": [],
       "relatedTechnologies": ["Bash", "ADB", "Security Research"],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
@@ -218,9 +218,8 @@
       "references": [
         "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf"
       ],
-      "limitations": "Research described in a published LinkedIn article.",
       "publicationStatus": "described",
-      "relatedProjects": ["project-arjuna"],
+      "relatedProjects": ["arjuna-mapping"],
       "verificationStatus": "publicly_documented",
       "featured": false
     },
@@ -233,7 +232,6 @@
       "references": [
         "https://www.linkedin.com/pulse/who-can-see-your-dns-queries-even-over-https-dev-gautam-kumar-183nf"
       ],
-      "limitations": "Detailed findings published in a LinkedIn article.",
       "publicationStatus": "published",
       "relatedProjects": ["gdns"],
       "verificationStatus": "publicly_documented",

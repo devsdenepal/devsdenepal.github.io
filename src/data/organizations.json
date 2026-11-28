@@ -52,12 +52,12 @@
       "relatedProjects": [],
       "verificationStatus": "publicly_documented",
       "source": "profile.txt — professional_roles; data/data.json workexperience",
-      "note": "Exact job title, employment start and end dates, and current employment status require verification. Do not imply employment beyond what is supplied."
+      "note": "Progressive roles across content, frontend development, SEO, QA, and project management."
     },
     {
       "name": "Krimson Squad",
       "slug": "krimson-squad",
-      "description": "Technology-oriented group. Dev Gautam Kumar is described as Founder / Creator / Analyst.",
+      "description": "Technology-oriented group founded and led by Dev Gautam Kumar.",
       "organizationType": "technology-oriented group",
       "website": null,
       "socialLinks": {
@@ -65,7 +65,7 @@
       },
       "logo": null,
       "location": null,
-      "relationship": "Founder / Creator / Analyst, depending on available evidence. Founder status represented separately from operational responsibilities.",
+      "relationship": "Founded by Dev Gautam Kumar, with responsibilities spanning technical analysis and community projects.",
       "relatedRoles": [
         "Founder",
         "Creator",
@@ -76,8 +76,7 @@
         "CourseKrimson"
       ],
       "verificationStatus": "publicly_documented",
-      "source": "profile.txt — organizations; GitHub organization page",
-      "note": "Founder status is self-described in public profile information."
+      "source": "profile.txt — organizations; GitHub organization page"
     },
     {
       "name": "Code to Earn (c2e)",
@@ -115,8 +114,7 @@
       "relatedEvents": [],
       "relatedProjects": [],
       "verificationStatus": "publicly_documented",
-      "source": "profile.txt — professional_and_community_roles",
-      "note": "Community role, not formal employment."
+      "source": "profile.txt — professional_and_community_roles"
     },
     {
       "name": "American Corner Bhairahawa",
@@ -136,8 +134,7 @@
       ],
       "relatedProjects": [],
       "verificationStatus": "publicly_documented",
-      "source": "profile.txt — community_leadership",
-      "note": "Venue/collaborator organization, not an employer."
+      "source": "profile.txt — community_leadership"
     },
     {
       "name": "i-CES",
@@ -177,8 +174,7 @@
       "relatedEvents": [],
       "relatedProjects": [],
       "verificationStatus": "publicly_documented",
-      "source": "profile.txt — professional_roles; GitHub organization page",
-      "note": "Historical involvement."
+      "source": "profile.txt — professional_roles; GitHub organization page"
     },
     {
       "name": "Lab-de-devs",

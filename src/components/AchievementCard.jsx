@@ -53,17 +53,17 @@ const AchievementCard = ({ achievement }) => {
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
         {achievement.issuer && (
-          <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', border: '1px solid #282a30', borderRadius: '9999px', color: 'var(--color-text-paragraph)', background: 'var(--color-panel)' }}>
+          <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', border: '1px solid var(--color-border)', borderRadius: '9999px', color: 'var(--color-text-paragraph)', background: 'var(--color-panel)' }}>
             {achievement.issuer}
           </span>
         )}
         {achievement.date && (
-          <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', border: '1px solid #282a30', borderRadius: '9999px', color: 'var(--color-text-paragraph)', background: 'var(--color-panel)' }}>
+          <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', border: '1px solid var(--color-border)', borderRadius: '9999px', color: 'var(--color-text-paragraph)', background: 'var(--color-panel)' }}>
             {new Date(achievement.date).toLocaleDateString('en-US', { year: 'numeric' })}
           </span>
         )}
         {achievement.category && (
-          <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', border: '1px solid #282a30', borderRadius: '9999px', color: 'var(--color-text-paragraph)', background: 'var(--color-panel)' }}>
+          <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', border: '1px solid var(--color-border)', borderRadius: '9999px', color: 'var(--color-text-paragraph)', background: 'var(--color-panel)' }}>
             {achievement.category}
           </span>
         )}
