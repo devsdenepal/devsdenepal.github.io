@@ -6,11 +6,13 @@ import ProjectCard from '../components/ProjectCard';
 import { StaggerGrid } from '../components/Motion';
 import { fadeUp } from '../lib/motion';
 import { EASE_ENTER, viewport } from '../lib/motion';
+import { useDocumentMeta } from '../lib/useDocumentMeta';
 import identity from '../data/identity.json';
 import experience from '../data/experience.json';
 import projects from '../data/projects.json';
 
 const Home = () => {
+  useDocumentMeta('Dev Gautam Kumar — AI design tools and OSINT tooling');
   const [ready, setReady] = useState(() => {
     if (typeof document === 'undefined') return false;
     return document.readyState === 'complete';

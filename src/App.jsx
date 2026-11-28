@@ -4,6 +4,8 @@ import AboutPage from "./pages/About";
 import ProjectListPage from "./pages/ProjectList";
 import PublicationsPage from "./pages/Publications";
 import ContactPage from "./pages/Contact";
+import WorkPage from "./pages/Work";
+import WorkCaseStudy from "./pages/WorkCaseStudy";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import './styles/index.css'
 import Home from "./pages/Home";
@@ -13,13 +15,14 @@ import Layout from "./components/Layout";
 
 function App() {
   return (
-    <MotionConfig reducedMotion="never">
+    <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <NavBar />
         <Routes>
           <Route path="/" element={<Layout><Home /></Layout>} />
           <Route path="/about" element={<Layout><AboutPage /></Layout>} />
-          <Route path="/work" element={<Layout><ProjectListPage /></Layout>} />
+          <Route path="/work" element={<Layout><WorkPage /></Layout>} />
+          <Route path="/work/:slug" element={<Layout><WorkCaseStudy /></Layout>} />
           <Route path="/writing" element={<Layout><PublicationsPage /></Layout>} />
           <Route path="/contact" element={<Layout><ContactPage /></Layout>} />
           <Route path="/resume.pdf" element={<Navigate to="/" replace />} />

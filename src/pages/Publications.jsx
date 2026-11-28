@@ -3,8 +3,10 @@ import publications from '../data/publications.json';
 import PublicationCard from '../components/PublicationCard';
 import ResearchEntry from '../components/ResearchEntry';
 import { StaggerGrid } from '../components/Motion';
+import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 const PublicationsPage = () => {
+  useDocumentMeta('Writing — Dev Gautam Kumar');
   const featured = publications.publications.filter((publication) => publication.featured);
   const rest = publications.publications.filter((publication) => !publication.featured);
 

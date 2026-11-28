@@ -38,7 +38,16 @@
       ],
       "relatedAchievements": [
         "Top 5 Finalist (Frogtoberfest 2026)"
-      ]
+      ],
+      "image": null,
+      "problem": null,
+      "decisions": [],
+      "outcome": "Top 5 finalist at Frogtoberfest 2026",
+      "links": {
+        "repo": "https://github.com/devsdenepal/Oovi",
+        "demo": null,
+        "writeup": null
+      }
     },
     {
       "name": "Project Arjuna",
@@ -75,7 +84,16 @@
         "Applied Framework for Modular and Ethical Open-Source Intelligence Research (Project Arjuna)"
       ],
       "relatedOrganizations": [],
-      "featured": true
+      "featured": true,
+      "image": null,
+      "problem": null,
+      "decisions": [],
+      "outcome": "Research published on LinkedIn: Applied Framework for Modular and Ethical OSINT Research",
+      "links": {
+        "repo": "https://github.com/devsdenepal/ArjunaMapping",
+        "demo": null,
+        "writeup": "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf"
+      }
     },
     {
       "name": "GDNS",
@@ -111,13 +129,22 @@
         "Who Can See Your DNS Queries Even Over HTTPS?"
       ],
       "relatedOrganizations": [],
-      "featured": true
+      "featured": true,
+      "image": null,
+      "problem": null,
+      "decisions": [],
+      "outcome": "DNS-over-HTTPS privacy research published on LinkedIn",
+      "links": {
+        "repo": "https://github.com/devsdenepal/GDNS",
+        "demo": null,
+        "writeup": "https://www.linkedin.com/pulse/who-can-see-your-dns-queries-even-over-https-dev-gautam-kumar-183nf"
+      }
     },
     {
       "name": "andro-predom",
       "slug": "andro-predom",
       "shortDescription": "Shell-based Android security testing toolkit built on ADB, with no root access required.",
-      "detailedDescription": "andro-predom is a Bash-based Android security testing toolkit that interacts through the Android Debug Bridge. It provides wireless ADB workflows, screen capture and recording, SMS and call actions, running-package inspection, lock-screen testing, and a suite of device assessment features without requiring root access.",
+      "detailedDescription": "andro-predom is a Bash-based Android security testing toolkit that interacts through the Android Debug Bridge. It provides wireless ADB workflows, screen capture and recording, SMS and call actions, running-package inspection, lock-screen testing, and a suite of device assessment features without requiring root access. Authorized security research tool intended for use in lab or authorized testing contexts only.",
       "category": "Cybersecurity",
       "status": "public",
       "startDate": null,
@@ -145,13 +172,22 @@
         "Android-Predom: Bash Based ADB Exploiting Tool with Brute-Force Features"
       ],
       "relatedOrganizations": [],
-      "featured": false
+      "featured": false,
+      "image": null,
+      "problem": null,
+      "decisions": [],
+      "outcome": null,
+      "links": {
+        "repo": "https://github.com/devsdenepal/andro-predom",
+        "demo": null,
+        "writeup": "https://medium.com/@devgautamkumar/android-predom-bash-based-adb-exploiting-tool-with-features-like-brute-force-58530354c089"
+      }
     },
     {
       "name": "PhantomBlitz",
       "slug": "phantomblitz",
       "shortDescription": "Python reverse-shell payload generator producing executables with remote command, OS, clipboard, screenshot, and LAN analysis capabilities.",
-      "detailedDescription": "PhantomBlitz is a Python-based framework that generates configurable executable payloads for reverse TCP sessions and remote command execution. Its toolkit covers CLI command execution, OS information collection, clipboard text management, screenshot capture, LAN traffic analysis, file serving, WLAN profile generation, and keylogging. It was listed 5th by FOSS Post and 16th by MEDevel.com among maintained open-source RAT tools.",
+      "detailedDescription": "PhantomBlitz is a Python-based framework that generates configurable executable payloads for reverse TCP sessions and remote command execution. Its toolkit covers CLI command execution, OS information collection, clipboard text management, screenshot capture, LAN traffic analysis, file serving, WLAN profile generation, and keylogging. Authorized security research tool intended for use in lab or authorized testing contexts only. It was listed 5th by FOSS Post and 16th by MEDevel.com among maintained open-source RAT tools.",
       "category": "Cybersecurity",
       "status": "public",
       "startDate": null,
@@ -183,7 +219,16 @@
       "relatedOrganizations": [
         "Krimson Squad"
       ],
-      "featured": false
+      "featured": false,
+      "image": null,
+      "problem": null,
+      "decisions": [],
+      "outcome": "Listed #5 by FOSS Post and #16 by MEDevel among maintained open-source RAT tools",
+      "links": {
+        "repo": "https://github.com/Krimson-Squad/PhantomBlitz",
+        "demo": null,
+        "writeup": "https://fosspost.org/top-maintained-open-source-rat-tools"
+      }
     }
   ]
 }

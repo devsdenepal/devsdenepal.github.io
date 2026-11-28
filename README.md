@@ -1,12 +1,24 @@
-# React + Vite
+# devsdenepal.xyz
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Dev Gautam Kumar.
 
-Currently, two official plugins are available:
+## What I build
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+I build AI design tools and OSINT tooling for creatives and researchers. Projects include:
 
-## Expanding the ESLint configuration
+- Oovi — AI-powered editable graphic design system
+- Project Arjuna — Modular OSINT research framework
+- GDNS — Asynchronous DNS resolver with DNS-over-HTTPS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Proof
+
+- Top 5 Hacktoberfest contributor (i-CES 2025)
+- Top 5 finalist Frogtoberfest 2026
+- Second Runner-Up Provincial CodeFest 2025
+- Listed #5 by FOSS Post and #16 by MEDevel among maintained open-source RAT tools (PhantomBlitz)
+
+## Contact
+
+Reach me by email or on GitHub and LinkedIn. Resume available at /resume.pdf.
+
+Source: https://github.com/devsdenepal/devsdenepal.github.io

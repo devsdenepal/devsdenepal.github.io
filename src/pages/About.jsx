@@ -8,8 +8,10 @@ import identity from '../data/identity.json';
 import experience from '../data/experience.json';
 import education from '../data/education.json';
 import credentials from '../data/credentials.json';
+import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 const AboutPage = () => {
+  useDocumentMeta('About — Dev Gautam Kumar');
   const currentRoles = experience.experiences.filter(
     (role) => role.status === 'current'
   );
