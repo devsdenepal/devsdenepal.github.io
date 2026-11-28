@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+test-results/
+tests/e2e/playwright-report/
+tests/e2e/test-results.json
+tests/e2e/__screenshots__/

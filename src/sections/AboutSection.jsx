@@ -1,5 +1,6 @@
 import React from 'react';
 import experience from '../data/experience.json';
+import identity from '../data/identity.json';
 
 export default function AboutSection() {
   const currentRoles = experience.experiences.filter(
@@ -12,37 +13,27 @@ export default function AboutSection() {
       className="page-section relative z-10"
       style={{ backgroundColor: 'var(--color-surface)' }}
     >
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="mb-8">
-          <span className="section-label">About me</span>
-          <h2 className="mb-4">I build tools that help people see clearly</h2>
+      <div className="mx-auto max-w-4xl px-6">
+        <div className="mb-6">
+          <h2 className="mb-3">About</h2>
+          <p className="font-mono text-sm text-accent">{identity.location}</p>
         </div>
 
-        <p className="mb-6 text-lg leading-relaxed text-text-muted">
-          I build AI design tools and OSINT tooling for creatives and
-          researchers. My work sits at the intersection of applied AI,
-          open-source intelligence, and security research. Everything I ship
-          is public and auditable.
+        <p className="mb-8 text-lg leading-relaxed text-text-paragraph">
+          I build AI design tools and open-source intelligence software, and keep my code and technical writing public for inspection.
         </p>
 
         {currentRoles.length > 0 && (
           <div className="mb-8">
             <h3 className="mb-3 text-lg font-semibold">Currently</h3>
-            <ul className="list-disc list-inside space-y-3 text-base text-text-muted">
+            <ul className="list-inside list-disc space-y-2 text-base text-text-muted">
               {currentRoles.map((role) => (
-                <li key={`${role.role}-${role.startDate || ''}`}>
-                  <span className="font-medium text-text-heading">{role.role}</span>{' '}
+                <li key={`${role.role}-${role.organization}`}>
+                  <span className="font-medium text-text-heading">{role.role}</span> at{' '}
+                  <span className="text-text-paragraph">{role.organization}</span>
                   {role.startDate ? (
-                    <span className="text-text-muted">({role.startDate})</span>
+                    <span className="text-text-muted"> ({role.startDate} to present)</span>
                   ) : null}
-                  {role.responsibilities && role.responsibilities.length > 0 && (
-                    <>
-                      <br />
-                      <span className="text-text-muted">
-                        {role.responsibilities.join(' ')}
-                      </span>
-                    </>
-                  )}
                 </li>
               ))}
             </ul>

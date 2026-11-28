@@ -2,7 +2,6 @@ import React from 'react';
 import projects from '../data/projects.json';
 
 export default function SkillsSection() {
-  // Build skill groups from projects.json technologies
   const allTechs = new Set();
   projects.projects.forEach((project) => {
     (project.technologies || []).forEach((tech) => allTechs.add(tech));
@@ -10,16 +9,24 @@ export default function SkillsSection() {
 
   const categoryMap = {
     Languages: ['Python', 'JavaScript', 'Bash', 'Shell'],
-    Backend: ['FastAPI', 'SQLite', 'Asyncio', 'Uvicorn', 'Generative AI APIs', 'Design DSL', 'AI-guided search'],
+    Backend: [
+      'FastAPI',
+      'SQLite',
+      'Asyncio',
+      'Uvicorn',
+      'Generative AI APIs',
+      'Design DSL',
+      'AI-guided search',
+    ],
     Frontend: ['React', 'Fabric.js', 'React Flow'],
-    'Security/OSINT': ['DNS', 'DoH', 'ADB', 'Networking', 'Payload generation', 'OSINT methods'],
+    'Security & OSINT': ['DNS', 'DoH', 'ADB', 'Networking', 'Payload generation', 'OSINT methods'],
   };
 
   const skillGroups = [
     { name: 'Languages', techs: [] },
     { name: 'Backend', techs: [] },
     { name: 'Frontend', techs: [] },
-    { name: 'Security/OSINT', techs: [] },
+    { name: 'Security & OSINT', techs: [] },
     { name: 'Tools', techs: [] },
   ];
 
@@ -46,23 +53,27 @@ export default function SkillsSection() {
       className="page-section relative z-10"
       style={{ backgroundColor: 'var(--color-bg)' }}
     >
-      <div className="max-w-4xl mx-auto px-6">
+      <div className="mx-auto max-w-4xl px-6">
         <div className="mb-8">
-          <span className="section-label">What I use</span>
-          <h2 className="mb-4">Tools of the trade</h2>
+          <h2 className="mb-3">Tools of the trade</h2>
         </div>
 
-        <div className="space-y-8">
-          {skillGroups.map((group) => (
-            <section key={group.name} aria-labelledby={`skills-${group.name}`}>
-              <h3 id={`skills-${group.name}`} className="mb-3 text-lg font-semibold">
-                {group.name}
-              </h3>
-              <p className="text-base text-text-muted">
-                {group.techs.join(', ')}.
-              </p>
-            </section>
-          ))}
+        <div className="grid gap-6 md:grid-cols-2">
+          {skillGroups
+            .filter((g) => g.techs.length > 0)
+            .map((group) => (
+              <div
+                key={group.name}
+                className="rounded-xl border border-border bg-surface p-5"
+              >
+                <h3 className="mb-2 text-base font-semibold text-text-heading">
+                  {group.name}
+                </h3>
+                <p className="text-sm leading-relaxed text-text-muted">
+                  {group.techs.join(', ')}.
+                </p>
+              </div>
+            ))}
         </div>
       </div>
     </section>

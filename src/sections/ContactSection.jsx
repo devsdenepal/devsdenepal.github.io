@@ -1,28 +1,45 @@
 import React from 'react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { NavLink } from 'react-router-dom';
 import Magnetic from '../components/fx/Magnetic';
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="page-section relative z-10" style={{ backgroundColor: 'var(--color-surface)' }}>
-      <div className="max-w-3xl mx-auto px-6 text-center">
-        <span className="section-label">Get in touch</span>
+    <section
+      id="contact"
+      className="page-section relative z-10"
+      style={{ backgroundColor: 'var(--color-surface)' }}
+    >
+      <div className="mx-auto max-w-3xl px-6 text-center">
         <h2 className="mb-6">Let's talk</h2>
-        <div className="flex flex-col items-center justify-center gap-4 mb-8">
+        <div className="mb-8 flex flex-col items-center justify-center gap-4">
           <Magnetic>
-            <a href="mailto:gautamn7822@gmail.com" className="btn-primary inline-flex items-center gap-2">
+            <a
+              href="mailto:gautamn7822@gmail.com"
+              className="btn-primary inline-flex items-center gap-2"
+            >
               gautamn7822@gmail.com
             </a>
           </Magnetic>
           <div className="flex gap-4">
             <Magnetic>
-              <a href="https://github.com/devsdenepal" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-button">
+              <a
+                href="https://github.com/devsdenepal"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="icon-button"
+              >
                 <FaGithub size={22} />
               </a>
             </Magnetic>
             <Magnetic>
-              <a href="https://linkedin.com/in/devsdenepal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-button">
+              <a
+                href="https://linkedin.com/in/devsdenepal"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="icon-button"
+              >
                 <FaLinkedin size={22} />
               </a>
             </Magnetic>

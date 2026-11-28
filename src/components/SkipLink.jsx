@@ -3,7 +3,7 @@ import React from 'react';
 const SkipLink = () => (
   <a
     href="#main-content"
-    className="absolute left-0 top-[-10000px] z-[9999] -translate-y-full rounded-b-md bg-primary px-6 py-3 font-body text-base font-semibold text-primary-dark no-underline focus:top-2 focus:translate-y-0"
+    className="fixed left-4 top-2 z-[9999] -translate-y-24 rounded-md bg-accent px-4 py-2 font-body text-sm font-semibold text-bg shadow-md transition-transform focus:translate-y-0"
   >
     Skip to content
   </a>

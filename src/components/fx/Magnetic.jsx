@@ -1,52 +1,75 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 
-export default function Magnetic({ children, strength = 0.4 }) {
+export default function Magnetic({ children, strength = 0.25 }) {
   const ref = useRef(null);
-  const bound = useRef({ x: 0, y: 0 });
-  const current = useRef({ x: 0, y: 0 });
-
-  const animate = useCallback(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const rect = el.getBoundingClientRect();
-    const x = rect.left + rect.width / 2 - window.mouseX;
-    const y = rect.top + rect.height / 2 - window.mouseY;
-
-    bound.current.x = x * strength;
-    bound.current.y = y * strength;
-
-    current.current.x += (bound.current.x - current.current.x) * 0.15;
-    current.current.y += (bound.current.y - current.current.y) * 0.15;
-
-    el.style.transform = `translate(${current.current.x}px, ${current.current.y}px)`;
-
-    if (Math.abs(bound.current.x - current.current.x) > 0.01 || Math.abs(bound.current.y - current.current.y) > 0.01) {
-      requestAnimationFrame(animate);
-    }
-  }, [strength]);
 
   useEffect(() => {
-    const handleMove = (e) => {
-      window.mouseX = e.clientX;
-      window.mouseY = e.clientY;
+    const el = ref.current;
+    if (!el || typeof window.matchMedia !== 'function') return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    if (!finePointer || prefersReduced) {
+      return;
+    }
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = 0;
+    let active = false;
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.2;
+      currentY += (targetY - currentY) * 0.2;
+      el.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+
+      if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        active = false;
+        if (targetX === 0 && targetY === 0) {
+          el.style.transform = '';
+        }
+      }
     };
 
-    window.addEventListener('mousemove', handleMove);
-    requestAnimationFrame(animate);
+    const startTick = () => {
+      if (!active) {
+        active = true;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const handleMove = (e) => {
+      const rect = el.getBoundingClientRect();
+      targetX = (e.clientX - (rect.left + rect.width / 2)) * strength;
+      targetY = (e.clientY - (rect.top + rect.height / 2)) * strength;
+      startTick();
+    };
+
+    const handleLeave = () => {
+      targetX = 0;
+      targetY = 0;
+      startTick();
+    };
+
+    el.addEventListener('mousemove', handleMove);
+    el.addEventListener('mouseleave', handleLeave);
 
     return () => {
-      window.removeEventListener('mousemove', handleMove);
+      cancelAnimationFrame(rafId);
+      el.removeEventListener('mousemove', handleMove);
+      el.removeEventListener('mouseleave', handleLeave);
+      el.style.transform = '';
     };
-  }, [animate]);
+  }, [strength]);
 
-  const prefersReduced =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReduced) {
-    return <span style={{ display: 'inline-block' }}>{children}</span>;
-  }
-
-  return <span ref={ref} style={{ display: 'inline-block' }}>{children}</span>;
+  return (
+    <span ref={ref} className="magnetic inline-block">
+      {children}
+    </span>
+  );
 }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { NavLink } from 'react-router-dom';
 import publications from '../data/publications.json';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
@@ -7,8 +8,14 @@ const HIDDEN_ARTICLE_TITLES = new Set([
   'Brute Forcing Web Logins Anonymously: Xupa-Rustam',
 ]);
 
-export default function WritingSection() {
-  useDocumentMeta('Writing - Dev Gautam Kumar');
+export default function WritingSection({ isPage = false }) {
+  useDocumentMeta(
+    isPage ? 'Writing - Dev Gautam Kumar' : null,
+    isPage
+      ? 'Published technical writing and research on OSINT, cybersecurity, DNS privacy, and software engineering.'
+      : null
+  );
+
   const featured = publications.publications.filter((p) => p.featured);
   const otherArticles = publications.publications.filter(
     (p) =>
@@ -16,32 +23,38 @@ export default function WritingSection() {
       p.contentType === 'article' &&
       !HIDDEN_ARTICLE_TITLES.has(p.title)
   );
+  const visibleArticles = isPage ? otherArticles : otherArticles.slice(0, 5);
+  const HeadingTag = isPage ? 'h1' : 'h2';
+  const SubHeadingTag = isPage ? 'h2' : 'h3';
+  const CardHeadingTag = isPage ? 'h3' : 'h4';
 
   return (
-    <section id="writing" className="page-section relative z-10" style={{ backgroundColor: 'var(--color-bg)' }}>
-      <div className="max-w-5xl mx-auto px-6">
+    <section
+      id="writing"
+      className="page-section relative z-10"
+      style={{ backgroundColor: 'var(--color-bg)' }}
+    >
+      <div className="mx-auto max-w-5xl px-6">
         <div className="mb-8">
-          <span className="section-label">Writing</span>
-          <h2 className="mb-4">Research and articles</h2>
+          <HeadingTag className="mb-3">Research and articles</HeadingTag>
           <p className="text-base text-text-muted">
-            My published research and articles. The full archive is on Medium.
+            Published research and technical articles. The full archive is on Medium.
           </p>
         </div>
 
-        {/* Featured research */}
         {featured.length > 0 && (
           <section className="mb-12">
-            <h3 className="mb-6 text-lg font-semibold">Featured research</h3>
+            <SubHeadingTag className="mb-6 text-lg font-semibold">Featured research</SubHeadingTag>
             <div className="grid gap-6 lg:grid-cols-2">
               {featured.map((publication) => (
                 <article
                   key={publication.slug}
-                  className="p-6 rounded-lg border border-border bg-surface"
+                  className="rounded-xl border border-border bg-surface p-6"
                 >
-                  <h4 className="mb-2 text-lg font-semibold">
+                  <CardHeadingTag className="mb-2 text-lg font-semibold">
                     {publication.title}
-                  </h4>
-                  <p className="mb-4 text-sm text-text-muted line-clamp-3">
+                  </CardHeadingTag>
+                  <p className="mb-4 line-clamp-3 text-sm text-text-muted">
                     {publication.summary}
                   </p>
                   <p className="mb-3 text-xs text-text-muted">
@@ -61,32 +74,48 @@ export default function WritingSection() {
           </section>
         )}
 
-        {/* Compact article list */}
-        {otherArticles.length > 0 && (
+        {visibleArticles.length > 0 && (
           <section>
-            <h3 className="mb-6 text-lg font-semibold">Articles</h3>
+            <SubHeadingTag className="mb-6 text-lg font-semibold">Articles</SubHeadingTag>
             <ul className="space-y-3">
-              {otherArticles.slice(0, 5).map((publication) => (
-                <li key={publication.slug} className="p-3 rounded-lg border border-border bg-surface">
-                  <div className="flex items-baseline justify-between gap-2">
+              {visibleArticles.map((publication) => (
+                <li
+                  key={publication.slug}
+                  className="rounded-xl border border-border bg-surface p-4"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
                       <a
                         href={publication.originalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-text-heading hover:text-accent transition-colors"
+                        className="font-medium text-text-heading transition-colors hover:text-accent"
                       >
                         {publication.title}
                       </a>
-                      <p className="text-xs text-text-muted">
+                      <p className="mt-1 text-xs text-text-muted">
                         {publication.publicationDate} | {publication.topic}
                       </p>
                     </div>
-                    <span className="text-xs text-accent">Read →</span>
+                    <a
+                      href={publication.originalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs text-accent hover:text-primary-tint"
+                    >
+                      Read <span aria-hidden="true">→</span>
+                    </a>
                   </div>
                 </li>
               ))}
             </ul>
+            {!isPage && otherArticles.length > 5 && (
+              <div className="mt-6">
+                <NavLink to="/writing" className="link-arrow">
+                  View all articles
+                </NavLink>
+              </div>
+            )}
           </section>
         )}
       </div>

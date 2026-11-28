@@ -6,10 +6,10 @@ import logo from '/assets/logo.png';
 import { scrollTo } from '../lib/smoothScroll.js';
 
 const footerLinks = [
-  { name: 'Work', slug: '/work' },
+  { name: 'Work', slug: '/#work' },
   { name: 'Writing', slug: '/writing' },
-  { name: 'About', slug: '/about' },
-  { name: 'Contact', slug: '/contact' },
+  { name: 'About', slug: '/#about' },
+  { name: 'Contact', slug: '/#contact' },
 ];
 
 const Footer = () => {
@@ -17,12 +17,12 @@ const Footer = () => {
 
   useEffect(() => {
     const handleScroll = () => setShowScroll(window.scrollY > 200);
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToTop = () => {
-    scrollTo('#home', { offset: 0 });
+    scrollTo(0);
   };
 
   return (
@@ -33,16 +33,18 @@ const Footer = () => {
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-          <NavLink to="/" aria-label="Go to homepage" className="flex items-center gap-3">
-            <img src={logo} alt="Logo" className="h-10 w-10 rounded-md" loading="lazy" />
-            <span className="flex flex-col font-mono text-sm text-ink">
+          <NavLink to="/" className="flex items-center gap-3">
+            <img src={logo} alt="" className="h-10 w-10 rounded-md" loading="lazy" width={40} height={40} />
+            <span className="flex flex-col font-mono text-sm text-text-heading">
               <span>Dev Gautam Kumar</span>
               <span className="text-text-muted">devsdenepal</span>
             </span>
           </NavLink>
 
           <div className="flex flex-col gap-1 text-sm text-text-paragraph">
-            <span>gautamn7822@gmail.com</span>
+            <a href="mailto:gautamn7822@gmail.com" className="text-text-paragraph hover:text-accent">
+              gautamn7822@gmail.com
+            </a>
           </div>
 
           <div className="flex gap-4">
@@ -89,7 +91,7 @@ const Footer = () => {
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Scroll to top"
-                className="inline-flex h-10 w-10 items-center justify-center self-end rounded-full bg-accent text-bg shadow-md transition-colors hover:bg-accent-2 active:scale-[0.97] md:self-auto"
+                className="inline-flex h-10 w-10 items-center justify-center self-end rounded-full bg-accent text-bg shadow-md transition-colors hover:bg-primary-tint active:scale-[0.97] md:self-auto"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}

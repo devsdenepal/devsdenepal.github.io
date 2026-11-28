@@ -1,174 +1,207 @@
 import React, { useState, useRef, useEffect } from 'react';
-// eslint-disable-next-line no-unused-vars
-import { motion } from 'motion/react';
+import { motion } from 'motion/react'; // eslint-disable-line no-unused-vars
+import { useGSAP } from '@gsap/react';
 import { NavLink } from 'react-router-dom';
 import projects from '../data/projects.json';
 import { gsap, ScrollTrigger } from '../lib/gsap.js';
 
 export default function WorkSection() {
   const [filter, setFilter] = useState('all');
+  const [prefersReduced, setPrefersReduced] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+  const sectionRef = useRef(null);
   const featuredRef = useRef(null);
   const trackRef = useRef(null);
 
-  const featured = projects.projects.filter((p) => p.featured);
-  const rest = projects.projects.filter((p) => !p.featured);
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setPrefersReduced(mq.matches);
+    setPrefersReduced(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const featured = projects.projects.filter(
+    (p) => p.featured && (filter === 'all' || p.category === filter)
+  );
+  const rest = projects.projects.filter(
+    (p) => !p.featured && (filter === 'all' || p.category === filter)
+  );
 
   const categories = ['all', ...new Set(projects.projects.map((p) => p.category))];
 
-  useEffect(() => {
-    const prefersReduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(max-width: 768px)').matches;
+  useGSAP(
+    () => {
+      const isDesktop =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(min-width: 1024px)').matches;
 
-    if (prefersReduced || isMobile || !featuredRef.current) return;
+      const container = featuredRef.current;
+      const track = trackRef.current;
+      if (prefersReduced || !isDesktop || !container || !track) return;
 
-    const container = featuredRef.current;
-    const track = trackRef.current;
-    const cards = container.querySelectorAll('.work-card');
-    if (cards.length === 0) return;
+      const cards = container.querySelectorAll('.work-card');
+      if (cards.length <= 1) return;
 
-    const totalWidth = track.scrollWidth - container.parentElement.offsetWidth;
+      const getDistance = () => Math.max(0, track.scrollWidth - container.clientWidth);
+      if (getDistance() <= 0) return;
 
-    gsap.to(container, {
-      x: () => -totalWidth,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: container,
-        start: 'top top',
-        end: () => `+=${track.scrollWidth}`,
-        pin: true,
-        scrub: 1,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    gsap.fromTo(
-      cards,
-      { opacity: 0.4, scale: 0.95 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.5,
-        stagger: 0.1,
-        ease: 'power2.out',
+      gsap.to(track, {
+        x: () => -getDistance(),
+        ease: 'none',
         scrollTrigger: {
           trigger: container,
-          start: 'top 80%',
-          once: true,
+          start: 'top 76px',
+          end: () => `+=${Math.max(1, getDistance())}`,
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
         },
-      }
-    );
-
-    return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
-    };
-  }, [filter]);
+      });
+    },
+    { scope: sectionRef, dependencies: [filter, prefersReduced], revertOnUpdate: true }
+  );
 
   return (
-    <section id="work" className="page-section relative z-10" style={{ backgroundColor: 'var(--color-bg)' }}>
-      <div className="max-w-6xl mx-auto px-6">
+    <section
+      ref={sectionRef}
+      id="work"
+      className="page-section relative z-10"
+      style={{ backgroundColor: 'var(--color-bg)' }}
+    >
+      <div className="mx-auto max-w-6xl px-6">
         <div className="mb-8">
-          <span className="section-label">Work</span>
-          <h2 className="mb-4">What I build</h2>
+          <h2 className="mb-3">What I build</h2>
         </div>
 
         {/* Filter tabs */}
-        <div className="mb-10 flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-4 py-1.5 rounded-full text-xs font-mono text-text-muted transition-colors ${
-                filter === cat ? 'bg-accent text-bg' : 'hover:text-accent'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div role="group" aria-label="Filter projects by category" className="mb-10 flex flex-wrap gap-2">
+          {categories.map((cat) => {
+            const active = filter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(cat)}
+                className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-colors ${
+                  active
+                    ? 'border-accent bg-accent font-semibold text-bg'
+                    : 'border-border bg-surface text-text-paragraph hover:border-accent hover:text-accent'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Featured work - pinned horizontal scroll on desktop */}
-        <div className="mb-12">
-          <h3 className="mb-6 text-lg font-semibold">Featured</h3>
-          <div
-            ref={featuredRef}
-            className="relative overflow-hidden"
-            style={{ height: 'calc(100vh - 112px)' }}
-          >
-            <div ref={trackRef} className="flex flex-nowrap gap-8">
-              {featured
-                .filter((p) => filter === 'all' || p.category === filter)
-                .map((project) => (
-                  <motion.div
+        {/* Featured work - pinned horizontal scroll on desktop only, stacked on tablet/mobile/reducedMotion */}
+        {featured.length > 0 && (
+          <div className="mb-14">
+            <h3 className="mb-4 text-lg font-semibold">Featured</h3>
+            <div
+              ref={featuredRef}
+              className={
+                prefersReduced
+                  ? 'relative'
+                  : 'relative lg:flex lg:h-[min(78vh,680px)] lg:items-center lg:overflow-hidden'
+              }
+            >
+              <div
+                ref={trackRef}
+                className={
+                  prefersReduced
+                    ? 'flex flex-col gap-6'
+                    : 'flex flex-col gap-6 lg:flex-row lg:flex-nowrap lg:items-stretch lg:gap-8'
+                }
+              >
+                {featured.map((project) => (
+                  <motion.article
                     key={project.slug}
-                    className="work-card group relative flex-shrink-0 min-w-[480px] max-w-[520px] overflow-hidden border border-border bg-surface p-6"
-                    whileHover={{ y: -6 }}
+                    className="work-card group relative flex w-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-surface p-6 lg:w-[460px] lg:shrink-0"
+                    whileHover={{ y: -4 }}
                   >
-                    {project.image ? (
-                      <div className="aspect-[16/9] mb-4 rounded-lg overflow-hidden bg-surface-2">
-                        <img
-                          src={project.image}
-                          alt={project.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : null}
-                    <h4 className="mb-2 text-lg font-semibold group-hover:text-accent transition-colors">
-                      {project.name}
-                    </h4>
-                    <p className="mb-4 text-sm text-text-muted line-clamp-2">
-                      {project.shortDescription}
-                    </p>
-                    {project.outcome && (
-                      <p className="mb-4 text-xs text-accent font-medium">
-                        Outcome: {project.outcome}
+                    <div>
+                      {project.image ? (
+                        <div className="mb-4 aspect-[16/9] overflow-hidden rounded-lg bg-surface-2">
+                          <img
+                            src={project.image}
+                            alt={project.name}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                            onLoad={() => {
+                              if (!prefersReduced && window.matchMedia('(min-width: 1024px)').matches) {
+                                ScrollTrigger.refresh();
+                              }
+                            }}
+                          />
+                        </div>
+                      ) : null}
+                      <h4 className="mb-2 text-lg font-semibold transition-colors group-hover:text-accent">
+                        {project.name}
+                      </h4>
+                      <p className="mb-4 line-clamp-2 text-sm text-text-muted">
+                        {project.shortDescription}
                       </p>
-                    )}
+                      {project.outcome && (
+                        <p className="mb-4 text-xs font-medium text-accent">
+                          Outcome: {project.outcome}
+                        </p>
+                      )}
+                    </div>
                     <NavLink to={`/work/${project.slug}`} className="link-arrow">
-                      Explore project
+                      Read case study
                     </NavLink>
-                  </motion.div>
+                  </motion.article>
                 ))}
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
-        {/* More work - smaller cards */}
+        {/* More work */}
         {rest.length > 0 && (
           <div>
             <h3 className="mb-6 text-lg font-semibold">More work</h3>
-            <div className="grid gap-6 md:grid-cols-3">
-              {rest
-                .filter((p) => filter === 'all' || p.category === filter)
-                .map((project) => (
-                  <motion.div
-                    key={project.slug}
-                    whileHover={{ y: -4 }}
-                    className="rounded-lg border border-border bg-surface p-4"
-                  >
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {rest.map((project) => (
+                <motion.article
+                  key={project.slug}
+                  whileHover={{ y: -4 }}
+                  className="flex flex-col justify-between rounded-xl border border-border bg-surface p-5"
+                >
+                  <div>
                     {project.image ? (
-                      <div className="h-24 rounded-lg overflow-hidden mb-3 bg-surface-2">
+                      <div className="mb-3 h-36 overflow-hidden rounded-lg bg-surface-2">
                         <img
                           src={project.image}
                           alt={project.name}
-                          className="w-full h-full object-cover"
+                          className="h-full w-full object-cover"
                           loading="lazy"
+                          onLoad={() => {
+                            if (!prefersReduced && window.matchMedia('(min-width: 1024px)').matches) {
+                              ScrollTrigger.refresh();
+                            }
+                          }}
                         />
                       </div>
                     ) : null}
                     <h4 className="mb-2 text-base font-semibold">{project.name}</h4>
-                    <p className="mb-3 text-xs text-text-muted line-clamp-2">
+                    <p className="mb-4 line-clamp-2 text-xs text-text-muted">
                       {project.shortDescription}
                     </p>
-                    <NavLink to={`/work/${project.slug}`} className="link-arrow text-xs">
-                      Case study
-                    </NavLink>
-                  </motion.div>
-                ))}
+                  </div>
+                  <NavLink to={`/work/${project.slug}`} className="link-arrow text-xs">
+                    Case study
+                  </NavLink>
+                </motion.article>
+              ))}
             </div>
           </div>
         )}

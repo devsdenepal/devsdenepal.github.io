@@ -1,45 +1,36 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 
 export default function Marquee({ items, className = '' }) {
-  const ref = useRef(null);
-  const innerRef = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const prefersReduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      el.style.animation = 'none';
-      return;
-    }
-
-    const inner = innerRef.current;
-    if (!inner) return;
-
-    // Duplicate content for seamless loop
-    inner.innerHTML = inner.innerHTML + inner.innerHTML;
-
-    el.style.animation = 'marquee 25s linear infinite';
-  }, []);
+  if (!items || items.length === 0) return null;
 
   return (
-    <div
-      ref={ref}
-      className={`overflow-hidden whitespace-nowrap ${className}`}
-      style={{ animationPlayState: 'running' }}
-    >
-      <div
-        ref={innerRef}
-        className="inline-flex items-center gap-8 md:gap-12 py-3 md:py-4"
-      >
+    <div className={`overflow-hidden ${className}`}>
+      <div className="hidden motion-reduce:flex motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-8 motion-reduce:gap-y-2 motion-reduce:px-6 motion-reduce:py-3">
         {items.map((item, i) => (
-          <span key={i} className="text-xs md:text-sm font-mono text-text-muted uppercase tracking-wider">
+          <span key={i} className="font-mono text-xs md:text-sm uppercase tracking-wider text-text-muted">
             {item}
           </span>
         ))}
+      </div>
+
+      <div
+        className="flex w-max whitespace-nowrap motion-reduce:hidden"
+        style={{ animation: 'marquee 28s linear infinite' }}
+      >
+        <div className="flex shrink-0 items-center gap-8 py-3 pr-8 md:gap-12 md:py-4 md:pr-12">
+          {items.map((item, i) => (
+            <span key={`a-${i}`} className="font-mono text-xs md:text-sm uppercase tracking-wider text-text-muted">
+              {item}
+            </span>
+          ))}
+        </div>
+        <div aria-hidden="true" className="flex shrink-0 items-center gap-8 py-3 pr-8 md:gap-12 md:py-4 md:pr-12">
+          {items.map((item, i) => (
+            <span key={`b-${i}`} className="font-mono text-xs md:text-sm uppercase tracking-wider text-text-muted">
+              {item}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'motion/react'; // eslint-disable-line no-unused-vars
 import { ScrollTrigger } from '../lib/gsap.js';
+import { useDocumentMeta } from '../lib/useDocumentMeta.js';
 
 // Sections
 import HomeSection from '../sections/HomeSection';
@@ -21,22 +22,26 @@ import Cursor from '../components/fx/Cursor';
 import achievements from '../data/achievements.json';
 
 export default function HomePage() {
-  // Marquee items from achievements
+  useDocumentMeta(
+    'Dev Gautam Kumar | Software Developer | OSINT | Applied AI',
+    'Dev Gautam Kumar works in software development, OSINT, and applied AI. Public GitHub projects and technical writing are listed on this site.'
+  );
+
   const marqueeItems = achievements.achievements
     .filter((a) => a.featured)
     .map((a) => a.name);
 
-  // Re-run ScrollTrigger on mount (route change remounts this component via key prop)
   useEffect(() => {
-    ScrollTrigger.refresh();
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.4 }}
+      transition={{ duration: 0.25 }}
       className="min-h-screen"
     >
       <GradientBackground />
@@ -46,9 +51,8 @@ export default function HomePage() {
 
       <HomeSection />
 
-      {/* Marquee strip between hero and about */}
       {marqueeItems.length > 0 && (
-        <div className="border-y border-border bg-surface-2/50">
+        <div className="border-y border-border bg-surface-2/60">
           <Marquee items={marqueeItems} />
         </div>
       )}

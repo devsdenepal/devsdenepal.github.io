@@ -1,101 +1,106 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export default function Cursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isTouch =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(pointer: coarse)').matches;
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
 
-    if (prefersReduced || isTouch) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    if (!finePointer || prefersReduced) {
+      setEnabled(false);
       return;
     }
 
+    setEnabled(true);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+
     const dot = dotRef.current;
     const ring = ringRef.current;
+    if (!dot || !ring) return;
 
-    let mouseX = 0;
-    let mouseY = 0;
-    let ringX = 0;
-    let ringY = 0;
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
     let isHovered = false;
+    let visible = false;
+    let rafId = 0;
 
     const handleMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-    };
-
-    const handleEnter = (e) => {
-      isHovered = true;
-      const target = e.currentTarget;
-      if (target.closest('a, button, [role="link"], .card, .magnetic')) {
-        ring.style.transform = `scale(2.5)`;
-        ring.style.backgroundColor = 'var(--accent-2)';
-        ring.style.mixBlendMode = 'difference';
-        dot.style.transform = `scale(0)`;
-        if (target.closest('.project-card')) {
-          dot.textContent = 'View';
-          dot.style.fontSize = '0.7rem';
-          dot.style.fontFamily = 'var(--font-mono)';
-        } else {
-          dot.textContent = '';
-        }
+      if (!visible) {
+        visible = true;
+        ringX = mouseX;
+        ringY = mouseY;
+        dot.style.opacity = '1';
+        ring.style.opacity = '1';
+        document.body.style.cursor = 'none';
       }
     };
 
-    const handleLeave = () => {
-      isHovered = false;
-      ring.style.transform = `scale(1)`;
-      ring.style.backgroundColor = 'transparent';
-      ring.style.mixBlendMode = 'normal';
-      dot.style.transform = `scale(1)`;
-      dot.textContent = '';
+    const handleEnter = (e) => {
+      const target = e.target;
+      if (target && target.closest && target.closest('a, button, [role="link"], .card, .magnetic')) {
+        isHovered = true;
+        ring.style.backgroundColor = 'var(--color-accent-2)';
+      }
     };
 
-    const handleClick = () => {
-      ring.style.transform = `scale(0.4)`;
-      setTimeout(() => {
-        ring.style.transform = `scale(1)`;
-      }, 200);
+    const handleLeave = (e) => {
+      const target = e.target;
+      if (target && target.closest && target.closest('a, button, [role="link"], .card, .magnetic')) {
+        isHovered = false;
+        ring.style.backgroundColor = 'transparent';
+      }
     };
 
     const animate = () => {
-      ringX += (mouseX - ringX) * 0.15;
-      ringY += (mouseY - ringY) * 0.15;
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
 
-      dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-      ring.style.transform = `translate(${ringX}px, ${ringY}px) scale(${isHovered ? 2.5 : 1})`;
+      dot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
+      ring.style.transform = `translate3d(${ringX - 18}px, ${ringY - 18}px, 0) scale(${isHovered ? 1.6 : 1})`;
 
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
     };
 
-    document.body.style.cursor = 'none';
-
-    window.addEventListener('mousemove', handleMove);
+    window.addEventListener('mousemove', handleMove, { passive: true });
     document.addEventListener('mouseenter', handleEnter, true);
     document.addEventListener('mouseleave', handleLeave, true);
-    document.addEventListener('mousedown', handleClick);
-
-    animate();
+    rafId = requestAnimationFrame(animate);
 
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', handleMove);
       document.removeEventListener('mouseenter', handleEnter, true);
       document.removeEventListener('mouseleave', handleLeave, true);
-      document.removeEventListener('mousedown', handleClick);
       document.body.style.cursor = '';
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <>
-      <div ref={dotRef} className="fixed -z-10 pointer-events-none w-2 h-2 rounded-full bg-accent mix-blend-difference" />
-      <div ref={ringRef} className="fixed -z-10 pointer-events-none w-10 h-10 rounded-full border-[1px] border-accent/50 mix-blend-difference transition-transform duration-300" />
+      <div
+        ref={dotRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[70] h-2 w-2 rounded-full bg-accent opacity-0 mix-blend-difference"
+      />
+      <div
+        ref={ringRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[70] h-9 w-9 rounded-full border border-accent/60 opacity-0 transition-colors duration-150"
+      />
     </>
   );
 }
