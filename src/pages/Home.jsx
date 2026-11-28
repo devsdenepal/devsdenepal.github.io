@@ -7,7 +7,8 @@ import HeroImage from '/assets/img.png';
 import TechStack from '../components/TechStack';
 import ProjectCard from '../components/ProjectCard';
 import { StaggerGrid } from '../components/Motion';
-import { EASE_ENTER, fadeUp, viewport } from '../lib/motion';
+import { fadeUp } from '../lib/motion';
+import { EASE_ENTER, viewport } from '../lib/motion';
 import identity from '../data/identity.json';
 import experience from '../data/experience.json';
 import projects from '../data/projects.json';
@@ -133,7 +134,7 @@ const Home = () => {
             ))}
           </StaggerGrid>
           <div className="mt-8 text-center">
-            <NavLink to="/projects" className="link-arrow">
+            <NavLink to="/work" className="link-arrow">
               View all projects
             </NavLink>
           </div>
@@ -168,7 +169,7 @@ const Home = () => {
         <h2 id="more-heading">More on this site</h2>
         <div className="mt-8 flex flex-wrap justify-center gap-6">
           <NavLink to="/about" className="link-arrow">About me</NavLink>
-          <NavLink to="/projects" className="link-arrow">View projects</NavLink>
+          <NavLink to="/work" className="link-arrow">View projects</NavLink>
         </div>
       </Motion.section>
     </>

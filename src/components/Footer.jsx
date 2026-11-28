@@ -1,9 +1,9 @@
-import logo from '/assets/logo.png';
-import { FaGithub, FaLinkedin, FaArrowUp } from 'react-icons/fa';
 import React, { useState, useEffect } from 'react';
+import { FaGithub, FaLinkedin, FaArrowUp } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
 import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { EASE_ENTER, fadeUp, viewport } from '../lib/motion';
+import logo from '/assets/logo.png';
 
 const footerLinks = [
   { name: 'Work', slug: '/work' },
@@ -51,6 +51,7 @@ const Footer = () => {
               href="https://github.com/devsdenepal"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub"
               className="icon-button"
             >
               <FaGithub size={22} />
