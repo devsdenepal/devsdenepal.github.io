@@ -51,6 +51,15 @@ test.describe('Content integrity', () => {
     }
   });
 
+  test('no AI slop fonts configured in index.html or styles', async () => {
+    const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+    const css = fs.readFileSync(path.join(rootDir, 'src/styles/index.css'), 'utf8');
+    for (const banned of ['Inter', 'Geist', 'Space Grotesk', 'Instrument Serif', 'Fraunces']) {
+      expect(html).not.toContain(banned);
+      expect(css).not.toContain(banned);
+    }
+  });
+
   test('experience appears once on home page and about has intro, location, current roles, resume button only', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(300);

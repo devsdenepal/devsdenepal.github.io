@@ -7,7 +7,7 @@ export default function Marquee({ items, className = '' }) {
     <div className={`overflow-hidden ${className}`}>
       <div className="hidden motion-reduce:flex motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-8 motion-reduce:gap-y-2 motion-reduce:px-6 motion-reduce:py-3">
         {items.map((item, i) => (
-          <span key={i} className="font-mono text-xs md:text-sm uppercase tracking-wider text-text-muted">
+          <span key={i} className="text-xs md:text-sm font-medium text-text-muted">
             {item}
           </span>
         ))}
@@ -19,14 +19,14 @@ export default function Marquee({ items, className = '' }) {
       >
         <div className="flex shrink-0 items-center gap-8 py-3 pr-8 md:gap-12 md:py-4 md:pr-12">
           {items.map((item, i) => (
-            <span key={`a-${i}`} className="font-mono text-xs md:text-sm uppercase tracking-wider text-text-muted">
+            <span key={`a-${i}`} className="text-xs md:text-sm font-medium text-text-muted">
               {item}
             </span>
           ))}
         </div>
         <div aria-hidden="true" className="flex shrink-0 items-center gap-8 py-3 pr-8 md:gap-12 md:py-4 md:pr-12">
           {items.map((item, i) => (
-            <span key={`b-${i}`} className="font-mono text-xs md:text-sm uppercase tracking-wider text-text-muted">
+            <span key={`b-${i}`} className="text-xs md:text-sm font-medium text-text-muted">
               {item}
             </span>
           ))}

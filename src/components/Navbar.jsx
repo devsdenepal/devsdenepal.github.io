@@ -107,8 +107,8 @@ const NavBar = () => {
 
         <NavLink to="/" className="flex items-center gap-3" onClick={() => setShow(false)}>
           <img src={logo} alt="Dev Gautam Kumar logo" className="h-10 w-10 rounded-md" width={40} height={40} />
-          <span className="font-mono text-sm text-text-heading">Dev Gautam Kumar</span>
-          <span className="hidden font-mono text-xs text-text-muted sm:inline">devsdenepal</span>
+          <span className="font-heading text-sm font-semibold text-text-heading">Dev Gautam Kumar</span>
+          <span className="hidden text-xs text-text-muted sm:inline">devsdenepal</span>
         </NavLink>
 
         <ul className="hidden items-center gap-6 md:flex">
@@ -126,7 +126,7 @@ const NavBar = () => {
                   onClick={(e) => handleNavClick(item.slug, e)}
                   className={({ isActive }) => {
                     const active = item.slug.startsWith('/#') ? isSectionActive : isActive;
-                    return `font-mono text-sm transition-colors ${
+                    return `text-sm font-medium transition-colors ${
                       active ? 'text-accent' : 'text-text-paragraph hover:text-accent'
                     }`;
                   }}
@@ -182,7 +182,7 @@ const NavBar = () => {
                     end={item.slug === '/'}
                     onClick={(e) => handleNavClick(item.slug, e)}
                     className={({ isActive }) =>
-                      `block py-1 font-mono text-lg transition-colors ${
+                      `block py-1 font-heading text-lg font-medium transition-colors ${
                         isActive && !item.slug.startsWith('/#')
                           ? 'text-accent'
                           : 'text-text-paragraph hover:text-accent'

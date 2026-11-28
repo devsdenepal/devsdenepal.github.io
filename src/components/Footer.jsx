@@ -35,9 +35,9 @@ const Footer = () => {
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <NavLink to="/" className="flex items-center gap-3">
             <img src={logo} alt="" className="h-10 w-10 rounded-md" loading="lazy" width={40} height={40} />
-            <span className="flex flex-col font-mono text-sm text-text-heading">
-              <span>Dev Gautam Kumar</span>
-              <span className="text-text-muted">devsdenepal</span>
+            <span className="flex flex-col text-sm">
+              <span className="font-heading font-semibold text-text-heading">Dev Gautam Kumar</span>
+              <span className="text-xs text-text-muted">devsdenepal</span>
             </span>
           </NavLink>
 

@@ -128,7 +128,7 @@ export default function WorkCaseStudy() {
           aria-label="Case study sections"
           className="hidden lg:sticky lg:top-24 lg:flex lg:w-48 lg:shrink-0 lg:flex-col"
         >
-          <h2 className="mb-3 font-mono text-xs uppercase tracking-wider text-text-muted">
+          <h2 className="mb-3 text-xs font-semibold text-text-muted">
             On this page
           </h2>
           <nav className="flex flex-col space-y-2">
@@ -136,7 +136,7 @@ export default function WorkCaseStudy() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="font-mono text-xs text-text-muted transition-colors hover:text-accent"
+                className="text-xs font-medium text-text-muted transition-colors hover:text-accent"
               >
                 {item.label}
               </a>
@@ -160,7 +160,7 @@ export default function WorkCaseStudy() {
           )}
 
           <div className="max-w-3xl">
-            <h1 className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">
+            <h1 className="mb-6 text-3xl font-bold md:text-4xl">
               {project.name}
             </h1>
             <p className="mb-8 text-lg text-text-muted">{project.shortDescription}</p>
@@ -291,14 +291,14 @@ export default function WorkCaseStudy() {
               <div className="mt-12 flex flex-wrap items-start justify-between gap-4 border-t border-border pt-8">
                 <NavLink
                   to={`/work/${prevProject.slug}`}
-                  className="flex items-center gap-3 font-mono text-sm text-text-muted transition-colors hover:text-accent"
+                  className="flex items-center gap-3 text-sm font-medium text-text-muted transition-colors hover:text-accent"
                 >
                   <span aria-hidden="true">←</span>
                   <span>Previous: {prevProject.name}</span>
                 </NavLink>
                 <NavLink
                   to={`/work/${nextProject.slug}`}
-                  className="flex items-center gap-3 font-mono text-sm text-text-muted transition-colors hover:text-accent"
+                  className="flex items-center gap-3 text-sm font-medium text-text-muted transition-colors hover:text-accent"
                 >
                   <span>Next: {nextProject.name}</span>
                   <span aria-hidden="true">→</span>

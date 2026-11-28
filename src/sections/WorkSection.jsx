@@ -89,7 +89,7 @@ export default function WorkSection() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(cat)}
-                className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-colors ${
+                className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? 'border-accent bg-accent font-semibold text-bg'
                     : 'border-border bg-surface text-text-paragraph hover:border-accent hover:text-accent'

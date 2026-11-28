@@ -16,7 +16,7 @@ export default function AboutSection() {
       <div className="mx-auto max-w-4xl px-6">
         <div className="mb-6">
           <h2 className="mb-3">About</h2>
-          <p className="font-mono text-sm text-accent">{identity.location}</p>
+          <p className="text-sm font-medium text-accent">{identity.location}</p>
         </div>
 
         <p className="mb-8 text-lg leading-relaxed text-text-paragraph">

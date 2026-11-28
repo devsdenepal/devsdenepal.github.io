@@ -79,10 +79,10 @@ export default function HomeSection() {
           <div className="flex flex-col items-start lg:col-span-7">
             <h1
               id="home-heading"
-              className="mb-4 flex flex-wrap gap-x-[0.26em] font-bold tracking-tight"
+              className="mb-4 flex flex-wrap gap-x-[0.26em] font-bold"
               style={{
-                fontSize: 'clamp(2.65rem, 6.2vw, 5.25rem)',
-                lineHeight: 1.02,
+                fontSize: 'clamp(2.65rem, 5.8vw, 4.75rem)',
+                lineHeight: 1.06,
               }}
             >
               {nameWords.map((word, idx) => (
@@ -149,7 +149,7 @@ export default function HomeSection() {
             <div key={i} className="text-left">
               <span
                 data-stat={stat.value}
-                className="font-mono text-2xl font-bold text-accent md:text-3xl"
+                className="font-heading text-2xl font-bold tabular-nums text-accent md:text-3xl"
               >
                 {stat.value}
               </span>
@@ -162,7 +162,7 @@ export default function HomeSection() {
       {/* Scroll hint */}
       <div className="mt-10 flex items-center justify-center px-6">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
+          <span className="text-xs font-medium text-text-muted">
             Scroll down
           </span>
           <motion.div

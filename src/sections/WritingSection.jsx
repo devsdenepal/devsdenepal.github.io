@@ -101,7 +101,7 @@ export default function WritingSection({ isPage = false }) {
                       href={publication.originalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xs text-accent hover:text-primary-tint"
+                      className="text-xs font-medium text-accent hover:text-primary-tint"
                     >
                       Read <span aria-hidden="true">→</span>
                     </a>
