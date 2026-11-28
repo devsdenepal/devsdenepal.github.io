@@ -6,24 +6,34 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://devsdenepal.xyz/about</loc>
+    <loc>https://devsdenepal.xyz/writing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devsdenepal.xyz/work</loc>
+    <loc>https://devsdenepal.xyz/work/oovi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://devsdenepal.xyz/writing</loc>
+    <loc>https://devsdenepal.xyz/work/project-arjuna</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://devsdenepal.xyz/work/gdns</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://devsdenepal.xyz/work/andro-predom</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://devsdenepal.xyz/contact</loc>
+    <loc>https://devsdenepal.xyz/work/phantomblitz</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://devsdenepal.xyz/resume.pdf</loc>

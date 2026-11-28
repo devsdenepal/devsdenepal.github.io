@@ -18,7 +18,42 @@ export default function WorkCaseStudy() {
   const description = project
     ? project.shortDescription
     : 'The requested project case study could not be found.';
-  useDocumentMeta(title, description);
+  useDocumentMeta(
+    title,
+    description,
+    project
+      ? {
+          canonicalPath: `/work/${project.slug}`,
+          image: project.image || null,
+          imageAlt: `${project.name} preview`,
+          ogType: 'article',
+          robots: 'index, follow',
+          schema: {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'SoftwareSourceCode',
+                name: project.name,
+                description: project.detailedDescription || project.shortDescription,
+                url: `https://devsdenepal.xyz/work/${project.slug}`,
+                ...(project.repositoryUrl ? { codeRepository: project.repositoryUrl } : {}),
+                ...(project.image ? { image: `https://devsdenepal.xyz${project.image}` } : {}),
+                ...(project.technologies?.length ? { programmingLanguage: project.technologies } : {}),
+                author: { '@id': 'https://devsdenepal.xyz/#person' },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://devsdenepal.xyz/' },
+                  { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://devsdenepal.xyz/#work' },
+                  { '@type': 'ListItem', position: 3, name: project.name, item: `https://devsdenepal.xyz/work/${project.slug}` },
+                ],
+              },
+            ],
+          },
+        }
+      : { robots: 'noindex, nofollow' }
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);

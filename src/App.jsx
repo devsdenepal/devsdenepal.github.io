@@ -28,7 +28,8 @@ import SkipLink from './components/SkipLink';
 function NotFoundPage() {
   useDocumentMeta(
     'Page not found - Dev Gautam Kumar',
-    'The requested page could not be found on devsdenepal.xyz.'
+    'The requested page could not be found on devsdenepal.xyz.',
+    { robots: 'noindex, nofollow' }
   );
 
   return (

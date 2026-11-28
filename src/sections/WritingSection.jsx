@@ -9,19 +9,48 @@ const HIDDEN_ARTICLE_TITLES = new Set([
 ]);
 
 export default function WritingSection({ isPage = false }) {
-  useDocumentMeta(
-    isPage ? 'Writing - Dev Gautam Kumar' : null,
-    isPage
-      ? 'Published technical writing and research on OSINT, cybersecurity, DNS privacy, and software engineering.'
-      : null
-  );
-
   const featured = publications.publications.filter((p) => p.featured);
   const otherArticles = publications.publications.filter(
     (p) =>
       !p.featured &&
       p.contentType === 'article' &&
       !HIDDEN_ARTICLE_TITLES.has(p.title)
+  );
+  const allVisible = [...featured, ...otherArticles];
+
+  useDocumentMeta(
+    isPage ? 'Writing - Dev Gautam Kumar' : null,
+    isPage
+      ? 'Published technical writing and research on OSINT, cybersecurity, DNS privacy, and software engineering.'
+      : null,
+    isPage
+      ? {
+          canonicalPath: '/writing',
+          ogType: 'website',
+          robots: 'index, follow',
+          schema: {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Research and articles - Dev Gautam Kumar',
+            url: 'https://devsdenepal.xyz/writing',
+            author: { '@id': 'https://devsdenepal.xyz/#person' },
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: allVisible.map((pub, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                item: {
+                  '@type': 'Article',
+                  headline: pub.title,
+                  url: pub.originalUrl,
+                  ...(pub.publicationDate ? { datePublished: pub.publicationDate } : {}),
+                  author: { '@id': 'https://devsdenepal.xyz/#person' },
+                },
+              })),
+            },
+          },
+        }
+      : null
   );
   const visibleArticles = isPage ? otherArticles : otherArticles.slice(0, 5);
   const HeadingTag = isPage ? 'h1' : 'h2';

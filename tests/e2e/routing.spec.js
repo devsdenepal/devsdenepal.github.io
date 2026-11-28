@@ -180,4 +180,44 @@ test.describe('Routing and navigation', () => {
     const appSource = fs.readFileSync(path.join(rootDir, 'src/App.jsx'), 'utf8');
     expect(appSource).toMatch(/<AnimatePresence[\s\S]*?<Routes\s+location=\{location\}\s+key=\{location\.pathname\}/);
   });
+
+  test('sitemap.xml contains only canonical HTML/PDF routes and matches self-referencing canonical tags', async ({ page }) => {
+    const sitemap = fs.readFileSync(path.join(rootDir, 'public/sitemap.xml'), 'utf8');
+    const distSitemap = fs.readFileSync(path.join(rootDir, 'dist/sitemap.xml'), 'utf8');
+    expect(sitemap).toBe(distSitemap);
+
+    const locs = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1]);
+    expect(locs).toContain('https://devsdenepal.xyz/');
+    expect(locs).toContain('https://devsdenepal.xyz/writing');
+    for (const p of projectsData.projects) {
+      expect(locs).toContain(`https://devsdenepal.xyz/work/${p.slug}`);
+    }
+    // Redirecting legacy paths must not be in sitemap
+    for (const legacy of ['/about', '/work', '/contact', '/projects', '/publications']) {
+      expect(locs).not.toContain(`https://devsdenepal.xyz${legacy}`);
+    }
+
+    // Verify canonical links, og:url, robots, and JSON-LD for HTML routes in sitemap
+    for (const loc of locs) {
+      if (loc.endsWith('.pdf')) continue;
+      const u = new URL(loc);
+      await page.goto(u.pathname, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('h1')).toBeVisible({ timeout: 5000 });
+      const canonicalHref = await page.locator('link[rel="canonical"]').getAttribute('href');
+      const ogUrl = await page.locator('meta[property="og:url"]').getAttribute('content');
+      const robots = await page.locator('meta[name="robots"]').getAttribute('content');
+      const expected = u.pathname === '/' ? 'https://devsdenepal.xyz' : `https://devsdenepal.xyz${u.pathname}`;
+      expect(canonicalHref).toBe(expected);
+      expect(ogUrl).toBe(expected);
+      expect(robots).toBe('index, follow');
+
+      const ldJsonCount = await page.locator('script[type="application/ld+json"]').count();
+      expect(ldJsonCount).toBeGreaterThanOrEqual(1);
+    }
+
+    // Verify unknown route sets noindex
+    await page.goto('/work/non-existent-seo-check', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('h1')).toBeVisible({ timeout: 5000 });
+    expect(await page.locator('meta[name="robots"]').getAttribute('content')).toBe('noindex, nofollow');
+  });
 });

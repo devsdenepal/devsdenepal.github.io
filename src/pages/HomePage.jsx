@@ -24,7 +24,12 @@ import achievements from '../data/achievements.json';
 export default function HomePage() {
   useDocumentMeta(
     'Dev Gautam Kumar | Software Developer | OSINT | Applied AI',
-    'Dev Gautam Kumar works in software development, OSINT, and applied AI. Public GitHub projects and technical writing are listed on this site.'
+    'Dev Gautam Kumar works in software development, OSINT, and applied AI. Public GitHub projects and technical writing are listed on this site.',
+    {
+      canonicalPath: '/',
+      ogType: 'website',
+      robots: 'index, follow',
+    }
   );
 
   const marqueeItems = achievements.achievements
