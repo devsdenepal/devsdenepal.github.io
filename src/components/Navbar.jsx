@@ -24,7 +24,7 @@ const NavBar = () => {
           onClick={() => setShow(true)}
           aria-label="Open menu"
           aria-expanded={show}
-          className="rounded-md p-2 text-text-paragraph hover:text-primary md:hidden"
+          className="icon-button md:hidden"
         >
           <RiMenuFill size={22} />
         </button>
@@ -41,7 +41,7 @@ const NavBar = () => {
                 to={item.slug}
                 end={item.slug === '/'}
                 className={({ isActive }) =>
-                  `font-mono text-sm transition-colors duration-75 ${
+                  `font-mono text-sm transition-colors duration-tactile ease-enter ${
                     isActive ? 'text-primary' : 'text-text-paragraph hover:text-primary'
                   }`
                 }
@@ -53,34 +53,42 @@ const NavBar = () => {
         </ul>
       </div>
 
-      {show && (
-        <div className="fixed inset-0 z-[60] flex flex-col gap-6 bg-surface p-6 md:hidden">
-          <button
-            type="button"
-            onClick={() => setShow(false)}
-            aria-label="Close menu"
-            className="self-end rounded-md p-2 text-text-paragraph hover:text-primary"
-          >
-            <RiCloseLine size={24} />
-          </button>
-          <ul className="flex flex-col gap-4">
-            {NavList.map((item) => (
-              <li key={item.slug}>
-                <NavLink
-                  to={item.slug}
-                  end={item.slug === '/'}
-                  onClick={() => setShow(false)}
-                  className={({ isActive }) =>
-                    `block font-mono text-lg ${isActive ? 'text-primary' : 'text-text-paragraph'}`
-                  }
-                >
-                  {item.name}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <div
+        className={`fixed inset-0 z-[60] flex origin-top flex-col gap-6 bg-surface p-6 transition-[opacity,transform] md:hidden ${
+          show
+            ? 'ease-enter duration-panel translate-y-0 opacity-100'
+            : 'pointer-events-none ease-exit duration-state -translate-y-1 opacity-0'
+        }`}
+        aria-hidden={!show}
+        inert={!show ? true : undefined}
+      >
+        <button
+          type="button"
+          onClick={() => setShow(false)}
+          aria-label="Close menu"
+          className="icon-button self-end"
+        >
+          <RiCloseLine size={24} />
+        </button>
+        <ul className="flex flex-col gap-4">
+          {NavList.map((item) => (
+            <li key={item.slug}>
+              <NavLink
+                to={item.slug}
+                end={item.slug === '/'}
+                onClick={() => setShow(false)}
+                className={({ isActive }) =>
+                  `block font-mono text-lg transition-colors duration-tactile ease-enter ${
+                    isActive ? 'text-primary' : 'text-text-paragraph hover:text-primary'
+                  }`
+                }
+              >
+                {item.name}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 };

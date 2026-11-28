@@ -29,7 +29,7 @@ const ResearchEntry = ({ research }) => (
         <ul className="list-inside list-disc space-y-1">
           {research.references.map((ref, i) => (
             <li key={i}>
-              <a href={ref} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:text-primary-hover">
+              <a href={ref} target="_blank" rel="noopener noreferrer" className="text-sm text-primary transition-colors duration-tactile ease-enter hover:text-primary-hover">
                 {ref}
               </a>
             </li>

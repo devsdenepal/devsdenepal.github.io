@@ -36,7 +36,7 @@ const Home = () => {
                 href={identity.canonicalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-primary hover:text-primary-hover"
+                className="font-medium text-primary transition-colors duration-tactile ease-enter hover:text-primary-hover"
               >
                 {new URL(identity.canonicalUrl).hostname}
               </a>

@@ -6,7 +6,7 @@ const TechStack = () => (
     {data.techStack.map((tech) => (
       <div
         key={tech.name}
-        className="flex flex-col items-center gap-2 rounded-lg border border-border bg-panel p-4 text-center"
+        className="flex flex-col items-center gap-2 rounded-lg border border-border bg-panel p-4 text-center transition-colors duration-state ease-enter hover:border-primary-tint"
       >
         <img
           src={tech.image}

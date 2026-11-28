@@ -22,7 +22,10 @@ const Footer = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const scrollToTop = () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
 
   return (
     <footer className="border-t border-border bg-surface">
@@ -47,7 +50,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="text-text-paragraph hover:text-primary"
+              className="icon-button"
             >
               <FaGithub size={22} />
             </a>
@@ -56,7 +59,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="text-text-paragraph hover:text-primary"
+              className="icon-button"
             >
               <FaLinkedin size={22} />
             </a>
@@ -70,7 +73,7 @@ const Footer = () => {
                 <NavLink
                   to={link.slug}
                   end={link.slug === '/'}
-                  className="text-sm text-text-muted hover:text-primary"
+                  className="text-sm text-text-muted transition-colors duration-tactile ease-enter hover:text-primary"
                 >
                   {link.name}
                 </NavLink>
@@ -78,16 +81,20 @@ const Footer = () => {
             ))}
           </ul>
 
-          {showScroll && (
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Scroll to top"
-              className="inline-flex h-10 w-10 items-center justify-center self-end rounded-full bg-primary text-primary-dark shadow-md hover:bg-primary-hover md:self-auto"
-            >
-              <FaArrowUp />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+            aria-hidden={!showScroll}
+            inert={!showScroll ? true : undefined}
+            className={`inline-flex h-10 w-10 items-center justify-center self-end rounded-full bg-primary text-primary-dark shadow-md transition-[opacity,transform,background-color] md:self-auto active:scale-[0.97] ${
+              showScroll
+                ? 'ease-enter duration-state translate-y-0 opacity-100 hover:bg-primary-hover'
+                : 'pointer-events-none ease-exit duration-tactile translate-y-1 opacity-0'
+            }`}
+          >
+            <FaArrowUp />
+          </button>
         </div>
       </div>
     </footer>
