@@ -128,8 +128,13 @@
   }
 
   .hero-reveal {
-    animation: hero-reveal var(--duration-hero) var(--ease-enter) both;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(8px);
     will-change: clip-path, transform;
+  }
+
+  .hero-reveal.is-visible {
+    animation: hero-reveal var(--duration-hero) var(--ease-enter) both;
   }
 
   .tag {

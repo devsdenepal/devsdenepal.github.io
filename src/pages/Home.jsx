@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { RiMapPin2Line } from 'react-icons/ri';
 import { NavLink } from 'react-router-dom';
 import TitleBox from '../components/TitleBox';
@@ -10,10 +10,16 @@ import experience from '../data/experience.json';
 import projects from '../data/projects.json';
 
 const Home = () => {
+  const [heroReady, setHeroReady] = useState(false);
   const currentRoles = experience.experiences.filter(
     (role) => role.status === 'current'
   );
   const featuredProjects = projects.projects.filter((project) => project.featured);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setHeroReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <>
@@ -47,7 +53,7 @@ const Home = () => {
             <img
               src={HeroImage}
               alt={identity.fullName}
-              className="hero-reveal max-h-88 w-full object-contain"
+              className={`hero-reveal max-h-88 w-full object-contain ${heroReady ? 'is-visible' : ''}`}
               loading="lazy"
             />
           </div>
