@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { motion } from 'motion/react'; // eslint-disable-line no-unused-vars
-import { useLocation } from 'react-router-dom';
 import { ScrollTrigger } from '../lib/gsap.js';
 
 // Sections
@@ -22,17 +21,15 @@ import Cursor from '../components/fx/Cursor';
 import achievements from '../data/achievements.json';
 
 export default function HomePage() {
-  const location = useLocation();
-
   // Marquee items from achievements
   const marqueeItems = achievements.achievements
     .filter((a) => a.featured)
     .map((a) => a.name);
 
-  // Re-run ScrollTrigger on route change
+  // Re-run ScrollTrigger on mount (route change remounts this component via key prop)
   useEffect(() => {
     ScrollTrigger.refresh();
-  }, [location]);
+  }, []);
 
   return (
     <motion.div
