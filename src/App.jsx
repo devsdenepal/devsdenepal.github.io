@@ -1,21 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, MotionConfig } from 'motion/react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ScrollTrigger } from './lib/gsap.js';
-import { initSmoothScroll, destroySmoothScroll, scrollTo } from './lib/smoothScroll.js';
+import { initSmoothScroll, destroySmoothScroll } from './lib/smoothScroll.js';
 import './styles/index.css'
 
-// Sections
-import HomeSection from './sections/HomeSection';
-import AboutSection from './sections/AboutSection';
-import SkillsSection from './sections/SkillsSection';
-import FocusSection from './sections/FocusSection';
-import WorkSection from './sections/WorkSection';
-import ExperienceSection from './sections/ExperienceSection';
-import WritingSection from './sections/WritingSection';
-import ContactSection from './sections/ContactSection';
-
 // Pages
+import HomePage from './pages/HomePage';
 import WorkCaseStudy from './pages/WorkCaseStudy';
 import PublicationsPage from './pages/Publications';
 import ContactPage from './pages/Contact';
@@ -26,6 +17,7 @@ import FooterComponent from './components/Footer';
 
 function App() {
   const lenisRef = useRef(null);
+  const location = useLocation();
 
   useEffect(() => {
     const lenis = initSmoothScroll();
@@ -37,32 +29,33 @@ function App() {
     };
   }, []);
 
-  const handleScrollTo = (path) => {
+  // Reset scroll to top on route change
+  useEffect(() => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(path, { offset: -80 });
+      lenisRef.current.scrollTo(0, { duration: 0 });
     } else {
-      scrollTo(path, { offset: -80 });
+      window.scrollTo(0, 0);
     }
-  };
+  }, [location]);
 
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <NavBar onScrollTo={handleScrollTo} />
-        <Routes>
-          <Route path="/" element={<HomeSection />} />
-          <Route path="/about" element={<AboutSection />} />
-          <Route path="/work" element={<WorkSection />} />
-          <Route path="/work/:slug" element={<WorkCaseStudy />} />
-          <Route path="/writing" element={<WritingSection />} />
-          <Route path="/contact" element={<ContactPage />} />
+        <NavBar />
+        <AnimatePresence mode="wait">
+          <Routes location={location}>
+            <Route path="/" element={<HomePage />} key="/" />
+            <Route path="/work/:slug" element={<WorkCaseStudy />} key="/work/:slug" />
+            <Route path="/writing" element={<PublicationsPage />} key="/writing" />
+            <Route path="/contact" element={<ContactPage />} key="/contact" />
 
-          <Route path="/tech-stack" element={<Navigate to="/about" replace />} />
-          <Route path="/organizations" element={<Navigate to="/about" replace />} />
-          <Route path="/projects" element={<Navigate to="/work" replace />} />
-          <Route path="/publications" element={<Navigate to="/writing" replace />} />
-          <Route path="/achievements-events" element={<Navigate to="/about" replace />} />
-        </Routes>
+            <Route path="/tech-stack" element={<Navigate to="/about" replace />} />
+            <Route path="/organizations" element={<Navigate to="/about" replace />} />
+            <Route path="/projects" element={<Navigate to="/work" replace />} />
+            <Route path="/publications" element={<Navigate to="/writing" replace />} />
+            <Route path="/achievements-events" element={<Navigate to="/about" replace />} />
+          </Routes>
+        </AnimatePresence>
         <FooterComponent />
       </BrowserRouter>
     </MotionConfig>

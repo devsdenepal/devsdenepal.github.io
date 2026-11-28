@@ -1,11 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { gsap, ScrollTrigger, SplitText } from '../lib/gsap.js';
-import Cursor from '../components/fx/Cursor';
-import GradientBackground from '../components/fx/GradientBackground';
-import Grain from '../components/fx/Grain';
 import Magnetic from '../components/fx/Magnetic';
-import ScrollProgress from '../components/fx/ScrollProgress';
 import identity from '../data/identity.json';
 import achievements from '../data/achievements.json';
 
@@ -114,17 +110,11 @@ export default function HomeSection() {
   ];
 
   return (
-    <>
-      <GradientBackground />
-      <Grain />
-      <ScrollProgress className="bg-accent" />
-      <Cursor />
-
-      <section
-        id="home"
-        className="page-section relative min-h-screen flex items-center justify-center px-6 pt-20"
-        style={{ backgroundColor: 'var(--color-bg)' }}
-      >
+    <section
+      id="home"
+      className="page-section relative min-h-screen flex items-center justify-center px-6 pt-20"
+      style={{ backgroundColor: 'var(--color-bg)' }}
+    >
         <div className="max-w-6xl mx-auto w-full grid items-center gap-10 lg:grid-cols-2">
           <div className="flex flex-col items-start z-10">
             <span className="section-label">Hello, I'm</span>
@@ -210,6 +200,5 @@ export default function HomeSection() {
           />
         </div>
       </section>
-    </>
   );
 }
