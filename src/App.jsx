@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, Suspense, lazy } from 'react';
 import { AnimatePresence, MotionConfig } from 'motion/react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ScrollTrigger } from './lib/gsap.js';
 import { initSmoothScroll, destroySmoothScroll } from './lib/smoothScroll.js';
 import './styles/index.css'
@@ -19,7 +19,7 @@ import FooterComponent from './components/Footer';
 
 function App() {
   const lenisRef = useRef(null);
-  const location = useLocation();
+  const pathname = window.location.pathname;
 
   useEffect(() => {
     const lenis = initSmoothScroll();
@@ -38,14 +38,14 @@ function App() {
     } else {
       window.scrollTo(0, 0);
     }
-  }, [location]);
+  }, [pathname]);
 
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <NavBar />
         <AnimatePresence mode="wait">
-          <Routes location={location}>
+          <Routes>
             <Route path="/" element={<HomePage />} key="/" />
             <Route path="/work/:slug" element={<Suspense fallback={<div className="page-section p-20 text-center">Loading case study...</div>}><WorkCaseStudy /></Suspense>} key="/work/:slug" />
             <Route path="/writing" element={<WritingSection />} key="/writing" />
