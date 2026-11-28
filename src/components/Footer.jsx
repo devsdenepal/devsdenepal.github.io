@@ -6,13 +6,10 @@ import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { EASE_ENTER, fadeUp, viewport } from '../lib/motion';
 
 const footerLinks = [
-  { name: 'Home', slug: '/' },
+  { name: 'Work', slug: '/work' },
+  { name: 'Writing', slug: '/writing' },
   { name: 'About', slug: '/about' },
-  { name: 'Tech Stack', slug: '/tech-stack' },
-  { name: 'Projects', slug: '/projects' },
-  { name: 'Organizations', slug: '/organizations' },
-  { name: 'Publications', slug: '/publications' },
-  { name: 'Achievements & Events', slug: '/achievements-events' },
+  { name: 'Contact', slug: '/contact' },
 ];
 
 const Footer = () => {
@@ -54,7 +51,6 @@ const Footer = () => {
               href="https://github.com/devsdenepal"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
               className="icon-button"
             >
               <FaGithub size={22} />

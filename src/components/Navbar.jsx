@@ -6,13 +6,10 @@ import { RiMenuFill, RiCloseLine } from 'react-icons/ri';
 import { EASE_ENTER } from '../lib/motion';
 
 const NavList = [
-  { name: 'Home', slug: '/' },
+  { name: 'Work', slug: '/work' },
+  { name: 'Writing', slug: '/writing' },
   { name: 'About', slug: '/about' },
-  { name: 'Tech Stack', slug: '/tech-stack' },
-  { name: 'Projects', slug: '/projects' },
-  { name: 'Organizations', slug: '/organizations' },
-  { name: 'Publications', slug: '/publications' },
-  { name: 'Achievements & Events', slug: '/achievements-events' },
+  { name: 'Contact', slug: '/contact' },
 ];
 
 const NavBar = () => {
@@ -57,6 +54,16 @@ const NavBar = () => {
               </NavLink>
             </li>
           ))}
+          <li>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary inline-flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-tactile ease-enter hover:bg-primary-hover"
+            >
+              Resume
+            </a>
+          </li>
         </ul>
       </div>
 
@@ -95,6 +102,17 @@ const NavBar = () => {
                   </NavLink>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setShow(false)}
+                  className="btn-primary inline-flex w-full items-center justify-center gap-1 rounded-md px-4 py-2 text-base font-medium"
+                >
+                  Resume
+                </a>
+              </li>
             </ul>
           </Motion.div>
         )}
