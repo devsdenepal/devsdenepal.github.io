@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, Suspense, lazy } from 'react';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ScrollTrigger } from './lib/gsap.js';
@@ -7,7 +7,7 @@ import './styles/index.css'
 
 // Pages
 import HomePage from './pages/HomePage';
-import WorkCaseStudy from './pages/WorkCaseStudy';
+const WorkCaseStudy = lazy(() => import('./pages/WorkCaseStudy'));
 import PublicationsPage from './pages/Publications';
 import ContactPage from './pages/Contact';
 
@@ -45,7 +45,7 @@ function App() {
         <AnimatePresence mode="wait">
           <Routes location={location}>
             <Route path="/" element={<HomePage />} key="/" />
-            <Route path="/work/:slug" element={<WorkCaseStudy />} key="/work/:slug" />
+            <Route path="/work/:slug" element={<Suspense fallback={<div className="page-section p-20 text-center">Loading case study...</div>}><WorkCaseStudy /></Suspense>} key="/work/:slug" />
             <Route path="/writing" element={<PublicationsPage />} key="/writing" />
             <Route path="/contact" element={<ContactPage />} key="/contact" />
 
