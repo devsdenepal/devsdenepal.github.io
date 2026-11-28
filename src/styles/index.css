@@ -37,6 +37,7 @@
   --duration-tactile: 140ms;
   --duration-state: 220ms;
   --duration-panel: 280ms;
+  --duration-hero: 480ms;
 
   --radius-sm: 0.375rem;
   --radius-md: 0.75rem;
@@ -133,7 +134,12 @@
   }
 
   .card {
-    @apply w-full max-w-2xl mx-auto mb-8 p-6 rounded-lg border border-border bg-panel transition-[box-shadow,border-color] duration-state ease-enter hover:border-primary-tint hover:shadow-lg;
+    @apply w-full max-w-2xl mx-auto mb-8 p-6 rounded-lg border border-border bg-panel transition-[box-shadow,border-color,transform] duration-state ease-enter hover:-translate-y-1 hover:border-primary-tint hover:shadow-lg;
+  }
+
+  .hero-reveal {
+    animation: hero-reveal var(--duration-hero) var(--ease-enter) both;
+    will-change: clip-path, transform;
   }
 
   .tag {
@@ -145,10 +151,21 @@
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-2 text-sm font-medium text-primary transition-[color,transform] duration-tactile ease-enter hover:translate-x-0.5 hover:text-primary-hover;
+    @apply inline-flex items-center gap-2 text-sm font-medium text-primary transition-[color,transform] duration-tactile ease-enter hover:translate-x-1 hover:text-primary-hover;
   }
 
   .icon-button {
     @apply inline-flex items-center justify-center rounded-md p-2 text-text-paragraph transition-[color,transform] duration-tactile ease-enter hover:text-primary active:scale-[0.97];
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(8px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
   }
 }

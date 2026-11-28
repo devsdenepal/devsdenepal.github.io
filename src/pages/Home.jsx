@@ -47,7 +47,7 @@ const Home = () => {
             <img
               src={HeroImage}
               alt={identity.fullName}
-              className="max-h-88 w-full object-contain"
+              className="hero-reveal max-h-88 w-full object-contain"
               loading="lazy"
             />
           </div>
