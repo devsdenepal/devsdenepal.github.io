@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaGithub, FaLinkedin, FaArrowUp } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaMedium, FaArrowUp } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react'; // eslint-disable-line no-unused-vars
 import logo from '/assets/logo.png';
@@ -65,6 +65,15 @@ const Footer = () => {
               className="icon-button"
             >
               <FaLinkedin size={22} />
+            </a>
+            <a
+              href="https://medium.com/@devgautamkumar"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Medium"
+              className="icon-button"
+            >
+              <FaMedium size={22} />
             </a>
           </div>
         </div>

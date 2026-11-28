@@ -8,7 +8,7 @@ export default function SkillsSection() {
   });
 
   const categoryMap = {
-    Languages: ['Python', 'JavaScript', 'Bash', 'Shell'],
+    Languages: ['Python', 'JavaScript', 'Bash', 'Shell', 'PowerShell'],
     Backend: [
       'FastAPI',
       'SQLite',
@@ -23,7 +23,7 @@ export default function SkillsSection() {
   };
 
   const skillGroups = [
-    { name: 'Languages', techs: [] },
+    { name: 'Languages', techs: ['PowerShell'] },
     { name: 'Backend', techs: [] },
     { name: 'Frontend', techs: [] },
     { name: 'Security & OSINT', techs: [] },

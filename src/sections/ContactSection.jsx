@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaMedium } from 'react-icons/fa';
 import Magnetic from '../components/fx/Magnetic';
 
 export default function ContactSection() {
@@ -20,7 +20,7 @@ export default function ContactSection() {
               gautamn7822@gmail.com
             </a>
           </Magnetic>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Magnetic>
               <a
                 href="https://github.com/devsdenepal"
@@ -43,7 +43,26 @@ export default function ContactSection() {
                 <FaLinkedin size={22} />
               </a>
             </Magnetic>
+            <Magnetic>
+              <a
+                href="https://medium.com/@devgautamkumar"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Medium"
+                className="icon-button"
+              >
+                <FaMedium size={22} />
+              </a>
+            </Magnetic>
           </div>
+          <a
+            href="https://www.holopin.io/@devsdenepal"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-medium text-text-muted transition-colors hover:text-accent"
+          >
+            Holopin badges
+          </a>
         </div>
         <p className="text-base text-text-muted">
           I am open to internships, freelance work, and collaboration.

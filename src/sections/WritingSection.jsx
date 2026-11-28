@@ -67,7 +67,16 @@ export default function WritingSection({ isPage = false }) {
         <div className="mb-8">
           <HeadingTag className="mb-3">Research and articles</HeadingTag>
           <p className="text-base text-text-muted">
-            Published research and technical articles. The full archive is on Medium.
+            Published research and technical articles. Full archive on{' '}
+            <a
+              href={publications.authorProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:text-primary-tint underline underline-offset-4"
+            >
+              Medium
+            </a>
+            .
           </p>
         </div>
 

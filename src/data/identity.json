@@ -15,6 +15,16 @@
       "platform": "LinkedIn",
       "url": "https://linkedin.com/in/devsdenepal",
       "icon": "FaLinkedin"
+    },
+    {
+      "platform": "Medium",
+      "url": "https://medium.com/@devgautamkumar",
+      "icon": "FaMedium"
+    },
+    {
+      "platform": "Holopin",
+      "url": "https://www.holopin.io/@devsdenepal",
+      "icon": null
     }
   ]
 }

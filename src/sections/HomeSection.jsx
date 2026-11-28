@@ -37,6 +37,7 @@ export default function HomeSection() {
 
   const stats = [
     { label: 'Public projects', value: '150+' },
+    { label: 'GitHub contributions', value: '4,090+' },
     { label: 'Years building', value: '4' },
     { label: 'Featured recognition', value: String(featuredAchievements.length) },
   ];
