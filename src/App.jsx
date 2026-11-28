@@ -8,8 +8,10 @@ import './styles/index.css'
 // Pages
 import HomePage from './pages/HomePage';
 const WorkCaseStudy = lazy(() => import('./pages/WorkCaseStudy'));
-import PublicationsPage from './pages/Publications';
 import ContactPage from './pages/Contact';
+
+// Sections
+import WritingSection from './sections/WritingSection';
 
 // Components
 import NavBar from './components/Navbar';
@@ -46,7 +48,7 @@ function App() {
           <Routes location={location}>
             <Route path="/" element={<HomePage />} key="/" />
             <Route path="/work/:slug" element={<Suspense fallback={<div className="page-section p-20 text-center">Loading case study...</div>}><WorkCaseStudy /></Suspense>} key="/work/:slug" />
-            <Route path="/writing" element={<PublicationsPage />} key="/writing" />
+            <Route path="/writing" element={<WritingSection />} key="/writing" />
             <Route path="/contact" element={<ContactPage />} key="/contact" />
 
             <Route path="/tech-stack" element={<Navigate to="/about" replace />} />
