@@ -7,7 +7,6 @@ import { scrollTo } from '../lib/smoothScroll.js';
 import Magnetic from '../components/fx/Magnetic';
 import identity from '../data/identity.json';
 import achievements from '../data/achievements.json';
-import projects from '../data/projects.json';
 
 export default function HomeSection() {
   const sectionRef = useRef(null);
@@ -29,25 +28,6 @@ export default function HomeSection() {
         stagger: 0.1,
         ease: 'power3.out',
       });
-
-      const statEls = statRef.current?.querySelectorAll('[data-stat]') || [];
-      statEls.forEach((el) => {
-        const final = parseInt(el.getAttribute('data-stat') || '0', 10);
-        gsap.from(el, {
-          innerText: 0,
-          duration: 1.1,
-          snap: { innerText: 1 },
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: statRef.current,
-            start: 'top 90%',
-            once: true,
-          },
-          onComplete: () => {
-            el.textContent = String(final);
-          },
-        });
-      });
     },
     { scope: sectionRef }
   );
@@ -56,9 +36,9 @@ export default function HomeSection() {
   const nameWords = identity.fullName.trim().split(/\s+/);
 
   const stats = [
-    { label: 'Public projects', value: projects.projects.length },
-    { label: 'Years building', value: 4 },
-    { label: 'Featured recognition', value: featuredAchievements.length },
+    { label: 'Public projects', value: '150+' },
+    { label: 'Years building', value: '4' },
+    { label: 'Featured recognition', value: String(featuredAchievements.length) },
   ];
 
   const handleAnchorClick = (hash, e) => {

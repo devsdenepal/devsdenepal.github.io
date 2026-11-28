@@ -124,4 +124,22 @@ test.describe('Content integrity', () => {
     await expect(contact.getByRole('link', { name: /github/i })).toBeVisible();
     await expect(contact.getByRole('link', { name: /linkedin/i })).toBeVisible();
   });
+
+  test('hero stats and experience entries are immediately visible (not 0 or opacity:0) before scroll for crawlers', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(300);
+
+    const stats = await page.locator('#home [data-stat]').allInnerTexts();
+    expect(stats[0]).toBe('150+');
+    for (const s of stats) {
+      expect(s.trim()).not.toBe('0');
+    }
+
+    const hiddenOrgs = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('#experience .org-group')).filter(
+        (el) => parseFloat(getComputedStyle(el).opacity) < 0.9
+      ).length;
+    });
+    expect(hiddenOrgs).toBe(0);
+  });
 });

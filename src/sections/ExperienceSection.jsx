@@ -49,10 +49,9 @@ export default function ExperienceSection() {
 
       const orgGroups = timelineRef.current.querySelectorAll('.org-group');
       gsap.from(orgGroups, {
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        stagger: 0.12,
+        y: 12,
+        duration: 0.5,
+        stagger: 0.1,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: timelineRef.current,
