@@ -129,7 +129,7 @@ const AboutPage = () => {
       >
         <h2 id="skills-heading">Skills</h2>
         <div className="mt-4 space-y-6">
-          {[...skillGroups.entries()].map(([category, techs]) => (
+          {skillGroups.map(({ name: category, techs }) => (
             <section key={category} aria-labelledby={`skills-${category.replace(/\s+/g, '-')}`}>
               <h3 id={`skills-${category.replace(/\s+/g, '-')}`} className="mb-2 font-medium">
                 {category}
