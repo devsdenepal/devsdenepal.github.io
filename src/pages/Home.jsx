@@ -40,8 +40,8 @@ const Home = () => {
         className="page-section"
         id="home"
         aria-labelledby="home-heading"
-        initial="hidden"
-        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+        initial="visible"
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: EASE_ENTER }}
       >
         <div className="grid items-center gap-10 lg:grid-cols-2">
