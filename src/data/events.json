@@ -7,10 +7,18 @@
       "organizer": "Graphilla Technology",
       "participationRole": "Event management and assistant lead",
       "description": "Hackathon event focused on Open Innovation with AI. Responsibilities included event coordination, design and creative management, social media and public relations, participant and team coordination, event logistics, and supporting technical activities.",
-      "topics": ["Open Innovation", "AI", "Hackathon"],
-      "relatedOrganizations": ["Graphilla Technology"],
+      "topics": [
+        "Open Innovation",
+        "AI",
+        "Hackathon"
+      ],
+      "relatedOrganizations": [
+        "Graphilla Technology"
+      ],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — community_and_leadership"],
+      "supportingSources": [
+        "profile.txt — community_and_leadership"
+      ],
       "type": "event_organization",
       "featured": true
     },
@@ -21,10 +29,15 @@
       "organizer": null,
       "participationRole": "Coordinator & contributor",
       "description": "Coordinator and contributor for Lumbini Tech Month, a regional technology community event.",
-      "topics": ["Technology", "Community"],
+      "topics": [
+        "Technology",
+        "Community"
+      ],
       "relatedOrganizations": [],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — events_and_recognition"],
+      "supportingSources": [
+        "profile.txt — events_and_recognition"
+      ],
       "type": "event_participation",
       "featured": false
     },
@@ -35,10 +48,18 @@
       "organizer": "NepTech Tribe",
       "participationRole": "Session lead",
       "description": "Led an OSINT learning session in collaboration with American Corner Bhairahawa.",
-      "topics": ["OSINT", "Open-Source Intelligence"],
-      "relatedOrganizations": ["NepTech Tribe", "American Corner Bhairahawa"],
+      "topics": [
+        "OSINT",
+        "Open-Source Intelligence"
+      ],
+      "relatedOrganizations": [
+        "NepTech Tribe",
+        "American Corner Bhairahawa"
+      ],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — community_leadership"],
+      "supportingSources": [
+        "profile.txt — community_leadership"
+      ],
       "type": "speaking_engagement",
       "featured": false
     },
@@ -49,38 +70,64 @@
       "organizer": "NepTech Tribe",
       "participationRole": "Session lead",
       "description": "Led a cybersecurity awareness session in collaboration with American Corner Bhairahawa.",
-      "topics": ["Cybersecurity", "Cyber Safety"],
-      "relatedOrganizations": ["NepTech Tribe", "American Corner Bhairahawa"],
+      "topics": [
+        "Cybersecurity",
+        "Cyber Safety"
+      ],
+      "relatedOrganizations": [
+        "NepTech Tribe",
+        "American Corner Bhairahawa"
+      ],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — community_leadership"],
+      "supportingSources": [
+        "profile.txt — community_leadership"
+      ],
       "type": "speaking_engagement",
       "featured": false
     },
     {
-      "name": "Command-Line Interface Session",
+      "name": "Surfing with CLI",
       "date": "2024",
       "location": "American Corner Bhairahawa, Lumbini Province, Nepal",
       "organizer": "NepTech Tribe",
       "participationRole": "Mentor",
-      "description": "Mentored a command-line interface session at American Corner Bhairahawa in 2024.",
-      "topics": ["CLI", "Mentorship", "Technical Education"],
-      "relatedOrganizations": ["NepTech Tribe", "American Corner Bhairahawa"],
+      "description": "Mentored NepTech Tribe's 'Surfing with CLI' community session at American Corner, Bhairahawa.",
+      "topics": [
+        "CLI",
+        "Mentorship",
+        "Technical Education"
+      ],
+      "relatedOrganizations": [
+        "NepTech Tribe",
+        "American Corner Bhairahawa"
+      ],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — community_leadership"],
+      "supportingSources": [
+        "profile.txt — community_leadership"
+      ],
       "type": "mentorship",
       "featured": false
     },
     {
       "name": "QA and Web Development Overview Session",
-      "date": null,
+      "date": "2024",
       "location": null,
       "organizer": "Another Best School Pvt. Ltd.",
       "participationRole": "Session lead",
-      "description": "Delivered a QA and web development overview session at Another Best School Pvt. Ltd.",
-      "topics": ["QA", "Web Development", "Technical Education"],
-      "relatedOrganizations": ["Another Best School Pvt. Ltd."],
+      "description": "Delivered 'QA: An overview of Web Development' at Another Best School Pvt. Ltd. as an Executive Member of NepTech Tribe.",
+      "topics": [
+        "QA",
+        "Web Development",
+        "Technical Education"
+      ],
+      "relatedOrganizations": [
+        "Another Best School Pvt. Ltd.",
+        "NepTech Tribe"
+      ],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — community_leadership"],
+      "supportingSources": [
+        "profile.txt — community_leadership"
+      ],
       "type": "speaking_engagement",
       "featured": false
     },
@@ -91,10 +138,17 @@
       "organizer": null,
       "participationRole": "Host",
       "description": "Hosted OSINT workshops at American Corner Bhairahawa.",
-      "topics": ["OSINT", "Workshops"],
-      "relatedOrganizations": ["American Corner Bhairahawa"],
+      "topics": [
+        "OSINT",
+        "Workshops"
+      ],
+      "relatedOrganizations": [
+        "American Corner Bhairahawa"
+      ],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — events_and_recognition"],
+      "supportingSources": [
+        "profile.txt — events_and_recognition"
+      ],
       "type": "workshop",
       "featured": false
     },
@@ -104,11 +158,19 @@
       "location": null,
       "organizer": null,
       "participationRole": "Administrator",
-      "description": "Administered the community Discord server during 2024, including development of a Discord utility bot with facts, memes, and reminders features.",
-      "topics": ["Community Administration", "Discord", "Bot Development"],
-      "relatedOrganizations": [],
+      "description": "Administered the NepTech Tribe community Discord server in 2024, including a utility bot with facts, memes, and reminders.",
+      "topics": [
+        "Community Administration",
+        "Discord",
+        "Bot Development"
+      ],
+      "relatedOrganizations": [
+        "NepTech Tribe"
+      ],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — community_leadership"],
+      "supportingSources": [
+        "profile.txt — community_leadership"
+      ],
       "type": "community_administration",
       "featured": false
     },
@@ -119,10 +181,17 @@
       "organizer": "Dev Community Nepal",
       "participationRole": "Mentor",
       "description": "Selected as a mentor in the Dev Community Nepal Mentors Programme 2023.",
-      "topics": ["Mentorship", "Community"],
-      "relatedOrganizations": ["DEV Community Nepal"],
+      "topics": [
+        "Mentorship",
+        "Community"
+      ],
+      "relatedOrganizations": [
+        "DEV Community Nepal"
+      ],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — community_leadership"],
+      "supportingSources": [
+        "profile.txt — community_leadership"
+      ],
       "type": "mentorship",
       "featured": false
     },
@@ -132,26 +201,151 @@
       "location": null,
       "organizer": null,
       "participationRole": "Organizer",
-      "description": "Conducted unofficial Hacktoberfest learning sessions for the community.",
-      "topics": ["Hacktoberfest", "Open Source", "Learning"],
+      "description": "Conducted three unofficial Hacktoberfest learning sessions for the community.",
+      "topics": [
+        "Hacktoberfest",
+        "Open Source",
+        "Learning"
+      ],
       "relatedOrganizations": [],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — community_leadership"],
+      "supportingSources": [
+        "profile.txt — community_leadership"
+      ],
       "type": "event_organization",
       "featured": false
     },
     {
       "name": "Git and GitHub Learning Sessions",
-      "date": null,
-      "location": null,
-      "organizer": null,
+      "date": "2023",
+      "location": "American Corner Bhairahawa, Lumbini Province, Nepal",
+      "organizer": "NepTech Tribe",
       "participationRole": "Volunteer",
-      "description": "Volunteered at Git and GitHub learning sessions.",
-      "topics": ["Git", "GitHub", "Volunteering"],
+      "description": "Volunteered at NepTech Tribe's Hacktoberfest Git and GitHub session at American Corner Bhairahawa.",
+      "topics": [
+        "Git",
+        "GitHub",
+        "Volunteering"
+      ],
+      "relatedOrganizations": [
+        "NepTech Tribe",
+        "American Corner Bhairahawa"
+      ],
+      "relatedPublications": [],
+      "supportingSources": [
+        "profile.txt — community_leadership"
+      ],
+      "type": "volunteering",
+      "featured": false
+    },
+    {
+      "name": "Provincial Level CodeFest 2025",
+      "date": "2025",
+      "location": null,
+      "organizer": "CodeFest Organizers",
+      "participationRole": "Team participant",
+      "description": "The team earned Second Runner-Up in its first hackathon, representing Graphilla Technology with guidance from Prabin Adhikari.",
+      "topics": [
+        "Hackathon",
+        "CodeFest",
+        "Team"
+      ],
+      "relatedOrganizations": [
+        "Graphilla Technology"
+      ],
+      "relatedPublications": [],
+      "supportingSources": [
+        "LinkedIn post — CodeFest 2025"
+      ],
+      "type": "hackathon",
+      "featured": true
+    },
+    {
+      "name": "Frogtoberfest 2026",
+      "date": "2026-11-03",
+      "location": null,
+      "organizer": "Leapfrog Technology, Inc.",
+      "participationRole": "Solo finalist",
+      "description": "Reached the Top 5 as a solo builder among four finalist teams, presenting Oovi physically and demonstrating it live.",
+      "topics": [
+        "Hackathon",
+        "Open Source",
+        "AI"
+      ],
+      "relatedOrganizations": [
+        "Leapfrog Technology, Inc."
+      ],
+      "relatedPublications": [],
+      "supportingSources": [
+        "https://media.licdn.com/dms/image/v2/D4D22AQFQbRyapcp5hg/feedshare-shrink_480/B4DaGiLRWyH8Ag-/0/1793722226351?e=1797465600&v=beta&t=TlDUfofc6yQga_ZTTw5ao9PrrjPd-oxO6LRj5L3qAt0"
+      ],
+      "type": "hackathon",
+      "featured": true,
+      "relatedProjects": [
+        "oovi"
+      ]
+    },
+    {
+      "name": "Virtual Mentors Meetup — Skill Sharing Series",
+      "date": "2023-10-05",
+      "location": "Virtual",
+      "organizer": "DEV Community Nepal",
+      "participationRole": "Mentor and speaker",
+      "description": "Shared guidance and insights in DEV Community Nepal's virtual mentors meetup as part of its Skill Sharing Series.",
+      "topics": [
+        "Mentorship",
+        "Skill Sharing",
+        "Community"
+      ],
+      "relatedOrganizations": [
+        "DEV Community Nepal"
+      ],
+      "relatedPublications": [],
+      "supportingSources": [
+        "https://media.licdn.com/dms/image/v2/D4D10AQG8tMkvtU9O7A/image-shrink_800/image-shrink_800/0/1696475702386?e=1796439600&v=beta&t=g9bK1DTNCEPXYcTicRqra7JfhzZS-0Ev4rf7zqrSZkA"
+      ],
+      "type": "mentorship",
+      "featured": false
+    },
+    {
+      "name": "Young Tech Minds: Inspiring Journeys and Success Stories",
+      "date": "2024-05-30",
+      "location": "Virtual",
+      "organizer": "DEV Community Nepal",
+      "participationRole": "Guest speaker",
+      "description": "Shared a personal journey and guidance with young technologists in the Young Tech Minds session.",
+      "topics": [
+        "Mentorship",
+        "Career Guidance",
+        "Community"
+      ],
+      "relatedOrganizations": [
+        "DEV Community Nepal"
+      ],
+      "relatedPublications": [],
+      "supportingSources": [
+        "https://media.licdn.com/dms/image/v2/D4D22AQFvd1xKPggUmQ/feedshare-shrink_800/feedshare-shrink_800/0/1717084354142?e=1797465600&v=beta&t=52sO9yf8ETxTbA1_Gkjkx2dQVuTYM3rdL0lX3aZLRqI"
+      ],
+      "type": "speaking_engagement",
+      "featured": false
+    },
+    {
+      "name": "Tech Conclave 2024",
+      "date": "2024",
+      "location": "Lumbini Province, Nepal",
+      "organizer": null,
+      "participationRole": "Attendee",
+      "description": "Joined Tech Conclave 2024, the largest technology event in Lumbini.",
+      "topics": [
+        "Technology",
+        "Community"
+      ],
       "relatedOrganizations": [],
       "relatedPublications": [],
-      "supportingSources": ["profile.txt — community_leadership"],
-      "type": "volunteering",
+      "supportingSources": [
+        "LinkedIn year-in-review — 2024"
+      ],
+      "type": "event_participation",
       "featured": false
     }
   ]

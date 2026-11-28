@@ -32,8 +32,13 @@
       "documentationUrl": null,
       "relatedPublications": [],
       "relatedOrganizations": [],
-      "verificationStatus": "publicly_documented",
-      "featured": true
+      "featured": true,
+      "relatedEvents": [
+        "Frogtoberfest 2026"
+      ],
+      "relatedAchievements": [
+        "Top 5 Finalist — Frogtoberfest 2026"
+      ]
     },
     {
       "name": "Project Arjuna",
@@ -70,7 +75,6 @@
         "Applied Framework for Modular and Ethical Open-Source Intelligence Research — Project Arjuna"
       ],
       "relatedOrganizations": [],
-      "verificationStatus": "publicly_documented",
       "featured": true
     },
     {
@@ -107,7 +111,6 @@
         "Who Can See Your DNS Queries Even Over HTTPS?"
       ],
       "relatedOrganizations": [],
-      "verificationStatus": "publicly_documented",
       "featured": true
     },
     {
@@ -142,7 +145,6 @@
         "Android-Predom: Bash Based ADB Exploiting Tool with Brute-Force Features"
       ],
       "relatedOrganizations": [],
-      "verificationStatus": "publicly_documented",
       "featured": false
     },
     {
@@ -181,7 +183,6 @@
       "relatedOrganizations": [
         "Krimson Squad"
       ],
-      "verificationStatus": "publicly_documented",
       "featured": false
     }
   ]

@@ -12,7 +12,6 @@
       ],
       "relatedProjects": [],
       "externalReferences": [],
-      "verificationStatus": "publicly_documented",
       "source": "data/data.json workexperience"
     },
     {
@@ -25,7 +24,6 @@
       "responsibilities": [],
       "relatedProjects": [],
       "externalReferences": [],
-      "verificationStatus": "publicly_documented",
       "note": "Progressive responsibilities across content, optimization, and frontend development at Graphilla Technology."
     },
     {
@@ -40,7 +38,6 @@
       ],
       "relatedProjects": [],
       "externalReferences": [],
-      "verificationStatus": "publicly_documented",
       "source": "data/data.json workexperience"
     },
     {
@@ -52,8 +49,7 @@
       "endDate": null,
       "responsibilities": [],
       "relatedProjects": [],
-      "externalReferences": [],
-      "verificationStatus": "publicly_documented"
+      "externalReferences": []
     },
     {
       "role": "Social Media Manager",
@@ -64,8 +60,7 @@
       "endDate": null,
       "responsibilities": [],
       "relatedProjects": [],
-      "externalReferences": [],
-      "verificationStatus": "publicly_documented"
+      "externalReferences": []
     },
     {
       "role": "DevOps Intern",
@@ -79,47 +74,64 @@
       ],
       "relatedProjects": [],
       "externalReferences": [],
-      "verificationStatus": "publicly_documented",
       "source": "data/data.json workexperience"
     },
     {
-      "role": "Content Developer",
+      "role": "Content Creator and Moderator",
       "organization": "Technology Media",
       "involvementType": "employment",
       "status": "historical",
       "startDate": "May 2023",
       "endDate": "Apr 2024",
       "responsibilities": [
-        "Worked remotely on content development."
+        "Created technology content and moderated community channels.",
+        "Developed an SQL injection video tutorial presentation."
       ],
       "relatedProjects": [],
       "externalReferences": [],
-      "verificationStatus": "publicly_documented",
       "source": "data/data.json workexperience"
     },
     {
-      "role": "Community Expert",
+      "role": "Group Expert / Community Expert",
       "organization": "DEV Community Nepal",
       "involvementType": "community",
       "status": "historical",
       "startDate": "2022",
       "endDate": "2024",
-      "responsibilities": [],
+      "responsibilities": [
+        "Mentored in the DEV Community Nepal Mentors Programme 2023.",
+        "Shared guidance in the Skill Sharing Series and Young Tech Minds sessions."
+      ],
       "relatedProjects": [],
-      "externalReferences": [],
-      "verificationStatus": "publicly_documented"
+      "externalReferences": []
     },
     {
-      "role": "Founder / Creator / Analyst",
+      "role": "Founder and Creator",
       "organization": "Krimson Squad",
       "involvementType": "community",
       "status": "historical",
       "startDate": null,
       "endDate": null,
-      "responsibilities": [],
+      "responsibilities": [
+        "Launched the Shadow Cipher CLI tool under the Krimson Squad GitHub organization.",
+        "Collaborated with TechnologyMedia and Zeroday Exploit on Krimson Squad projects."
+      ],
+      "relatedProjects": [],
+      "externalReferences": []
+    },
+    {
+      "role": "Moderator and Community Manager",
+      "organization": "0d4y3xploit (Zeroday Exploit)",
+      "involvementType": "community",
+      "status": "historical",
+      "startDate": "2023",
+      "endDate": null,
+      "responsibilities": [
+        "Moderated community channels and managed community operations."
+      ],
       "relatedProjects": [],
       "externalReferences": [],
-      "verificationStatus": "publicly_documented"
+      "source": "LinkedIn year-in-review — 2023"
     }
   ]
 }

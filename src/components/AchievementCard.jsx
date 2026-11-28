@@ -7,9 +7,6 @@ const typeConfig = {
 
 const AchievementCard = ({ achievement }) => {
   const config = typeConfig[achievement.type] || typeConfig.individual;
-  const verified = achievement.verificationStatus === 'independently_verified';
-  const badgeColor = verified ? 'var(--color-primary)' : 'var(--color-text-muted)';
-  const badgeBg = verified ? 'var(--color-primary-wash)' : 'var(--color-panel)';
 
   return (
     <article className="jobContainer" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', height: '100%' }}>
@@ -28,21 +25,6 @@ const AchievementCard = ({ achievement }) => {
           }}
         >
           {config.label}
-        </span>
-        <span
-          style={{
-            fontSize: '0.7rem',
-            padding: '0.15rem 0.5rem',
-            border: '1px solid',
-            borderColor: badgeColor,
-            borderRadius: '9999px',
-            color: badgeColor,
-            background: badgeBg,
-            textTransform: 'uppercase',
-            letterSpacing: '0.05rem',
-          }}
-        >
-          {achievement.verificationStatus.replace('_', ' ')}
         </span>
       </div>
       <h4 style={{ margin: 0, fontSize: '1.125rem', color: 'var(--color-ink)', lineHeight: 1.3 }}>

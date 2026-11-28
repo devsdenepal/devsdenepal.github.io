@@ -24,7 +24,6 @@
         "OSINT session with American Corner Bhairahawa"
       ],
       "relatedProjects": [],
-      "verificationStatus": "publicly_documented",
       "source": "profile.txt — professional_roles; data/data.json workexperience; GitHub organization page",
       "note": "Publicly identified as Tech Lead in NepTech Tribe's public OSINT and cybersecurity session announcements."
     },
@@ -37,7 +36,7 @@
       "socialLinks": {},
       "logo": null,
       "location": null,
-      "relationship": "Professional affiliation. Role progression includes Web Content Writer, Web Optimization Associate, Frontend Developer, SEO, Quality Assurance, and Associate Project Manager. Current role: Associate Project Manager (Aug 2025 – Present).",
+      "relationship": "Professional affiliation. Role progression includes Web Content Writer, Web Optimization Associate, Frontend Developer, SEO, Quality Assurance, and Associate Project Manager. Current role: Associate Project Manager (Aug 2025 – Present). The company team was represented at Provincial Level CodeFest 2025, earning Second Runner-Up.",
       "relatedRoles": [
         "Associate Project Manager",
         "Frontend Web Developer",
@@ -47,10 +46,10 @@
         "Quality Assurance"
       ],
       "relatedEvents": [
-        "Hacktoberfest Hack Day Bhairahawa × Graphilla Technology"
+        "Hacktoberfest Hack Day Bhairahawa × Graphilla Technology",
+        "Provincial Level CodeFest 2025"
       ],
       "relatedProjects": [],
-      "verificationStatus": "publicly_documented",
       "source": "profile.txt — professional_roles; data/data.json workexperience",
       "note": "Progressive roles across content, frontend development, SEO, QA, and project management."
     },
@@ -75,7 +74,6 @@
       "relatedProjects": [
         "PhantomBlitz"
       ],
-      "verificationStatus": "publicly_documented",
       "source": "profile.txt — organizations; GitHub organization page"
     },
     {
@@ -94,26 +92,31 @@
       ],
       "relatedEvents": [],
       "relatedProjects": [],
-      "verificationStatus": "publicly_documented",
       "source": "data/data.json workexperience; profile.txt — professional_and_community_roles",
-      "note": "Historical internship/residency role."
+      "note": "Completed the Product Engineer Bootcamp and served as a DevOps Resident / Platform Lab participant."
     },
     {
       "name": "DEV Community Nepal",
       "slug": "dev-community-nepal",
-      "description": "Technology community in Nepal. Dev Gautam Kumar served as Community Expert (2022–2024).",
+      "description": "Technology community where Dev Gautam Kumar served as Group Expert / Community Expert, mentor, and speaker.",
       "organizationType": "technology community",
       "website": null,
       "socialLinks": {},
       "logo": null,
       "location": null,
-      "relationship": "Community Expert at DEV Community Nepal (2022–2024). Historical community involvement.",
+      "relationship": "Group Expert / Community Expert (2022–2024), mentor in the 2023 Mentors Programme, and speaker in the Skill Sharing Series and Young Tech Minds.",
       "relatedRoles": [
-        "Community Expert"
+        "Group Expert",
+        "Community Expert",
+        "Mentor",
+        "Speaker"
       ],
-      "relatedEvents": [],
+      "relatedEvents": [
+        "Dev Community Nepal Mentors Programme 2023",
+        "Virtual Mentors Meetup — Skill Sharing Series",
+        "Young Tech Minds: Inspiring Journeys and Success Stories"
+      ],
       "relatedProjects": [],
-      "verificationStatus": "publicly_documented",
       "source": "profile.txt — professional_and_community_roles"
     },
     {
@@ -133,7 +136,6 @@
         "OSINT workshops"
       ],
       "relatedProjects": [],
-      "verificationStatus": "publicly_documented",
       "source": "profile.txt — community_leadership"
     },
     {
@@ -151,7 +153,6 @@
         "i-CES Hacktoberfest 2025"
       ],
       "relatedProjects": [],
-      "verificationStatus": "independently_verified",
       "source": "profile.txt — achievements_and_credentials; Certopus credential page",
       "note": "Credential independently verifiable via Certopus."
     },
@@ -166,14 +167,14 @@
       },
       "logo": null,
       "location": null,
-      "relationship": "Technology Content Creator and Moderator (historical involvement, 2023 onwards).",
+      "relationship": "Moderator and Community Manager from 2023, alongside technology content creation.",
       "relatedRoles": [
-        "Technology Content Creator",
-        "Moderator"
+        "Moderator",
+        "Community Manager",
+        "Technology Content Creator"
       ],
       "relatedEvents": [],
       "relatedProjects": [],
-      "verificationStatus": "publicly_documented",
       "source": "profile.txt — professional_roles; GitHub organization page"
     },
     {
@@ -191,7 +192,6 @@
       "relatedRoles": [],
       "relatedEvents": [],
       "relatedProjects": [],
-      "verificationStatus": "publicly_documented",
       "source": "GitHub organizations list",
       "note": "Organization membership visible on GitHub profile."
     },
@@ -210,7 +210,6 @@
       "relatedRoles": [],
       "relatedEvents": [],
       "relatedProjects": [],
-      "verificationStatus": "publicly_documented",
       "source": "GitHub organizations list",
       "note": "Organization membership visible on GitHub profile."
     },
@@ -229,9 +228,25 @@
       "relatedRoles": [],
       "relatedEvents": [],
       "relatedProjects": [],
-      "verificationStatus": "publicly_documented",
       "source": "GitHub organizations list",
       "note": "Organization membership visible on GitHub profile."
+    },
+    {
+      "name": "Leapfrog Technology, Inc.",
+      "slug": "leapfrog-technology",
+      "description": "Technology company that hosted Frogtoberfest 2026.",
+      "organizationType": "technology company",
+      "website": null,
+      "socialLinks": {},
+      "logo": null,
+      "location": null,
+      "relationship": "Hosted Frogtoberfest 2026, where Dev Gautam Kumar presented Oovi as a solo finalist and placed in the Top 5.",
+      "relatedRoles": [],
+      "relatedEvents": [
+        "Frogtoberfest 2026"
+      ],
+      "relatedProjects": [],
+      "source": "LinkedIn post — Frogtoberfest 2026"
     }
   ]
 }

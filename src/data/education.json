@@ -10,8 +10,7 @@
       "endDate": null,
       "location": "Bhairahawa (Siddharthanagar), Lumbini Province, Nepal",
       "description": "Current undergraduate program in Computer Science and Information Technology.",
-      "source": "profile.txt — identity.education.current_program / current_institution",
-      "verificationStatus": "publicly_documented"
+      "source": "profile.txt — identity.education.current_program / current_institution"
     },
     {
       "institution": "Bhairahawa Model Higher Secondary School",
@@ -24,7 +23,6 @@
       "location": "Bhairahawa, Lumbini Province, Nepal",
       "description": "Higher secondary education (+2) at Bhairahawa Model Higher Secondary School.",
       "source": "profile.txt — education[] (period_listed 2024-2026); identity.previous_institution",
-      "verificationStatus": "publicly_documented",
       "note": "Previous institution listed alongside the current 2024–2026 programme."
     }
   ]

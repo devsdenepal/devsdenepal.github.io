@@ -5,27 +5,6 @@ import OrganizationCard from '../components/OrganizationCard';
 import Layout from '../components/Layout';
 
 const OrganizationsPage = () => {
-  const verified = organizations.organizations.filter(
-    (o) => o.verificationStatus === 'independently_verified'
-  );
-  const publicDoc = organizations.organizations.filter(
-    (o) => o.verificationStatus === 'publicly_documented'
-  );
-  const renderSection = (title, items, intro) => {
-    if (items.length === 0) return null;
-    return (
-      <section className="page-section" aria-labelledby={title.toLowerCase().replace(/\s+/g, '-')}>
-        <h2 id={title.toLowerCase().replace(/\s+/g, '-')}>{title}</h2>
-        {intro && <p style={{ marginBottom: '2rem', color: 'var(--color-text-paragraph)', fontSize: '1rem' }}>{intro}</p>}
-        <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
-          {items.map((org) => (
-            <OrganizationCard key={org.slug} org={org} />
-          ))}
-        </div>
-      </section>
-    );
-  };
-
   return (
     <Layout>
       <Container>
@@ -35,8 +14,14 @@ const OrganizationsPage = () => {
           Employment relationships are distinguished from volunteer and community participation.
         </p>
 
-        {renderSection('Independently Verified', verified, 'Organizations with independently verifiable relationships or credentials.')}
-        {renderSection('Publicly Documented', publicDoc, 'Organizations documented on public platforms such as GitHub and LinkedIn.')}
+        <section className="page-section" aria-labelledby="organizations-list-heading">
+          <h2 id="organizations-list-heading">Organizations</h2>
+          <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+            {organizations.organizations.map((org) => (
+              <OrganizationCard key={org.slug} org={org} />
+            ))}
+          </div>
+        </section>
       </Container>
     </Layout>
   );

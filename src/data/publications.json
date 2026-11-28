@@ -11,11 +11,16 @@
       "originalUrl": "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf",
       "platform": "LinkedIn",
       "featuredImage": null,
-      "relatedProjects": ["project-arjuna"],
-      "relatedTechnologies": ["SQLite", "Python", "AI-guided search"],
+      "relatedProjects": [
+        "project-arjuna"
+      ],
+      "relatedTechnologies": [
+        "SQLite",
+        "Python",
+        "AI-guided search"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": true
     },
     {
@@ -28,11 +33,17 @@
       "originalUrl": "https://www.linkedin.com/pulse/who-can-see-your-dns-queries-even-over-https-dev-gautam-kumar-183nf",
       "platform": "LinkedIn",
       "featuredImage": null,
-      "relatedProjects": ["gdns"],
-      "relatedTechnologies": ["DNS", "DoH", "Python", "FastAPI"],
+      "relatedProjects": [
+        "gdns"
+      ],
+      "relatedTechnologies": [
+        "DNS",
+        "DoH",
+        "Python",
+        "FastAPI"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": true
     },
     {
@@ -46,10 +57,12 @@
       "platform": "Medium",
       "featuredImage": null,
       "relatedProjects": [],
-      "relatedTechnologies": ["OSINT", "Cybersecurity"],
+      "relatedTechnologies": [
+        "OSINT",
+        "Cybersecurity"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false
     },
     {
@@ -63,10 +76,11 @@
       "platform": "Medium",
       "featuredImage": null,
       "relatedProjects": [],
-      "relatedTechnologies": ["OSINT"],
+      "relatedTechnologies": [
+        "OSINT"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false
     },
     {
@@ -80,10 +94,12 @@
       "platform": "Medium",
       "featuredImage": null,
       "relatedProjects": [],
-      "relatedTechnologies": ["GitHub Actions", "CI/CD"],
+      "relatedTechnologies": [
+        "GitHub Actions",
+        "CI/CD"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false
     },
     {
@@ -97,10 +113,12 @@
       "platform": "Medium",
       "featuredImage": null,
       "relatedProjects": [],
-      "relatedTechnologies": ["Bash", "Linux"],
+      "relatedTechnologies": [
+        "Bash",
+        "Linux"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false
     },
     {
@@ -114,10 +132,12 @@
       "platform": "Medium",
       "featuredImage": null,
       "relatedProjects": [],
-      "relatedTechnologies": ["CLI", "Linux"],
+      "relatedTechnologies": [
+        "CLI",
+        "Linux"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false
     },
     {
@@ -131,10 +151,12 @@
       "platform": "Medium",
       "featuredImage": null,
       "relatedProjects": [],
-      "relatedTechnologies": ["Programming", "Software Engineering"],
+      "relatedTechnologies": [
+        "Programming",
+        "Software Engineering"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false
     },
     {
@@ -148,10 +170,12 @@
       "platform": "Medium",
       "featuredImage": null,
       "relatedProjects": [],
-      "relatedTechnologies": ["Password Security", "Cybersecurity"],
+      "relatedTechnologies": [
+        "Password Security",
+        "Cybersecurity"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false
     },
     {
@@ -165,10 +189,12 @@
       "platform": "Medium",
       "featuredImage": null,
       "relatedProjects": [],
-      "relatedTechnologies": ["Python", "Security Research"],
+      "relatedTechnologies": [
+        "Python",
+        "Security Research"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false,
       "note": "Documented for educational and authorized security research purposes only."
     },
@@ -182,11 +208,16 @@
       "originalUrl": "https://medium.com/@devgautamkumar/android-predom-bash-based-adb-exploiting-tool-with-features-like-brute-force-58530354c089",
       "platform": "Medium",
       "featuredImage": null,
-      "relatedProjects": ["andro-predom"],
-      "relatedTechnologies": ["Bash", "ADB", "Security Research"],
+      "relatedProjects": [
+        "andro-predom"
+      ],
+      "relatedTechnologies": [
+        "Bash",
+        "ADB",
+        "Security Research"
+      ],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false,
       "note": "Documented for educational and authorized security research purposes only."
     },
@@ -204,7 +235,6 @@
       "relatedTechnologies": [],
       "relatedOrganizations": [],
       "author": "Dev Gautam Kumar",
-      "verificationStatus": "publicly_documented",
       "featured": false
     }
   ],
@@ -219,8 +249,9 @@
         "https://www.linkedin.com/pulse/applied-framework-modular-ethical-open-source-research-kumar-s9jtf"
       ],
       "publicationStatus": "described",
-      "relatedProjects": ["project-arjuna"],
-      "verificationStatus": "publicly_documented",
+      "relatedProjects": [
+        "project-arjuna"
+      ],
       "featured": false
     },
     {
@@ -233,8 +264,9 @@
         "https://www.linkedin.com/pulse/who-can-see-your-dns-queries-even-over-https-dev-gautam-kumar-183nf"
       ],
       "publicationStatus": "published",
-      "relatedProjects": ["gdns"],
-      "verificationStatus": "publicly_documented",
+      "relatedProjects": [
+        "gdns"
+      ],
       "featured": false
     }
   ]

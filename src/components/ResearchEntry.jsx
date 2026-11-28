@@ -19,21 +19,6 @@ const ResearchEntry = ({ research }) => {
         >
           {research.publicationStatus}
         </span>
-        <span
-          style={{
-            fontSize: '0.7rem',
-            padding: '0.15rem 0.5rem',
-            border: '1px solid',
-            borderColor: 'var(--color-primary)',
-            borderRadius: '9999px',
-            color: 'var(--color-primary)',
-            background: 'var(--color-primary-wash)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05rem',
-          }}
-        >
-          {research.verificationStatus.replace('_', ' ')}
-        </span>
       </div>
       <h4 style={{ margin: 0, fontSize: '1.125rem', color: 'var(--color-ink)', lineHeight: 1.3 }}>
         {research.title}
